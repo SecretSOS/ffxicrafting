@@ -345,8 +345,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <tr><td>Land a worthless item (base price 0)</td><td>0</td></tr>
    <tr><td>Land a cheap item (base price &lt; 97g)</td><td>25</td></tr>
    <tr><td>Land an expensive item (base price &ge; 97g)</td><td>400</td></tr>
-   <tr><td>Land a small fish (within 17 levels of your skill)</td><td>25</td></tr>
-   <tr><td>Land a big fish (within 17 levels of your skill)</td><td>50</td></tr>
+   <tr><td>Land a small fish (under 17 levels above your skill)</td><td>25</td></tr>
+   <tr><td>Land a big fish (under 17 levels above your skill)</td><td>50</td></tr>
    <tr><td>Land a small fish (17+ levels above you)</td><td>100 (doubled)</td></tr>
    <tr><td>Land a big fish (17+ levels above you)</td><td>200 (doubled)</td></tr>
    <tr><td>Land a legendary fish</td><td>140</td></tr>
@@ -356,6 +356,14 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <tr><td class="free"><b>Give up voluntarily</b></td><td class="free"><b>0 (free!)</b></td></tr>
   </tbody>
  </table>
+
+ <div class="guide-tip">
+  <b>"Your skill" includes gear and food.</b> The 17-level and 40-level checks compare the fish&#8217;s level with your
+  fishing skill in whole levels <i>plus</i> any fishing skill bonus from gear or food, not your bare level.
+  So a +skill piece pushes both penalty lines up. Both meters are tracked <b>per character</b> and reset at
+  JP midnight (7&nbsp;AM Pacific standard time).
+  <span style="opacity:.7">Source: Phoenix fishingutils.cpp, GetFishingSkill / CatchFatigue.</span>
+ </div>
 
  <div class="guide-tip">
   <b>Giving up is free.</b> If the sense message looks bad, bail. You lose the bait but zero fatigue.
