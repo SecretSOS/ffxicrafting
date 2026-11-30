@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.0ccbad75.css">
-<script src="/site.f189c77d.js"></script>
+<script src="/site.acce916b.js"></script>
 <script>(function(){
 var u=new URL(location.href);
 if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
@@ -37,7 +37,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
  <section class="panel pad">
   <h2>The source</h2>
-  <p>The data comes from commit <a href="https://github.com/LandSandBoat/server/tree/c2826b6a0b9a2c9bd374a7344181a7e53f680b1c" rel="noopener"><code>c2826b6a0b</code></a> of the LandSandBoat project, an open-source FFXI server emulator. A build script (<code>tools/build_db.py</code>) parses the server's SQL, Lua, YAML, and C++ files into a SQLite database. A second set of scripts generates this site's pages from that database.</p>
+  <p>The data comes from commit <a href="https://github.com/LandSandBoat/server/tree/72d0ff1ee0fc6a468ae79b12aec0511fdf12e845" rel="noopener"><code>72d0ff1ee0</code></a> of the LandSandBoat project, an open-source FFXI server emulator. A build script (<code>tools/build_db.py</code>) parses the server's SQL, Lua, YAML, and C++ files into a SQLite database. A second set of scripts generates this site's pages from that database.</p>
   <p>Nothing is hand-written. If a number appears on an item or zone page, it was read from a specific file in the server source, and that file path is shown alongside it.</p>
  </section>
 
@@ -46,16 +46,15 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <table>
    <thead><tr><th>Source type</th><th style="text-align:right">Rows</th></tr></thead>
    <tbody>
-<tr><td><code>battlefield</code></td><td style="text-align:right">4,714</td></tr>
+<tr><td><code>battlefield</code></td><td style="text-align:right">4,745</td></tr>
 <tr><td><code>besieged_vendor</code></td><td style="text-align:right">6</td></tr>
 <tr><td><code>chocobo_dig</code></td><td style="text-align:right">419</td></tr>
 <tr><td><code>clamming</code></td><td style="text-align:right">72</td></tr>
 <tr><td><code>conquest_vendor</code></td><td style="text-align:right">106</td></tr>
 <tr><td><code>curio_vendor</code></td><td style="text-align:right">94</td></tr>
-<tr><td><code>desynthesis</code></td><td style="text-align:right">1,184</td></tr>
+<tr><td><code>desynthesis</code></td><td style="text-align:right">1,192</td></tr>
 <tr><td><code>excavation</code></td><td style="text-align:right">50</td></tr>
 <tr><td><code>field_casket</code></td><td style="text-align:right">1,451</td></tr>
-<tr><td><code>fishing</code></td><td style="text-align:right">1,236</td></tr>
 <tr><td><code>gardening</code></td><td style="text-align:right">2,418</td></tr>
 <tr><td><code>guild_points</code></td><td style="text-align:right">8</td></tr>
 <tr><td><code>guild_shop</code></td><td style="text-align:right">2,877</td></tr>
@@ -63,11 +62,10 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><code>harvesting</code></td><td style="text-align:right">75</td></tr>
 <tr><td><code>logging</code></td><td style="text-align:right">128</td></tr>
 <tr><td><code>mining</code></td><td style="text-align:right">107</td></tr>
-<tr><td><code>mob_crystal</code></td><td style="text-align:right">856</td></tr>
-<tr><td><code>mob_drop</code></td><td style="text-align:right">16,077</td></tr>
-<tr><td><code>mob_steal</code></td><td style="text-align:right">1,801</td></tr>
-<tr><td><code>npc_shop</code></td><td style="text-align:right">1,237</td></tr>
-<tr><td><code>quest</code></td><td style="text-align:right">210</td></tr>
+<tr><td><code>mob_drop</code></td><td style="text-align:right">16,069</td></tr>
+<tr><td><code>mob_steal</code></td><td style="text-align:right">1,894</td></tr>
+<tr><td><code>npc_shop</code></td><td style="text-align:right">1,504</td></tr>
+<tr><td><code>quest</code></td><td style="text-align:right">211</td></tr>
 <tr><td><code>regional_vendor</code></td><td style="text-align:right">76</td></tr>
 <tr><td><code>synthesis</code></td><td style="text-align:right">6,151</td></tr>
 <tr><td><code>treasure_chest</code></td><td style="text-align:right">183</td></tr>
@@ -75,7 +73,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
    </tbody>
   </table>
-  <p style="margin-top:1em">Total: <strong>41,857</strong> source rows across <strong>7,204</strong> items and <strong>4,443</strong> recipes.</p>
+  <p style="margin-top:1em">Total: <strong>40,157</strong> source rows across <strong>7,207</strong> items and <strong>4,446</strong> recipes.</p>
  </section>
 
  <section class="panel pad">
@@ -143,7 +141,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
  <section class="panel pad">
   <h2>Verify it yourself</h2>
-  <p>The full source is at <a href="https://github.com/LandSandBoat/server" rel="noopener">github.com/LandSandBoat/server</a>. Every item has its own page with sources, recipes, and prices. All data was parsed from commit <a href="https://github.com/LandSandBoat/server/tree/c2826b6a0b9a2c9bd374a7344181a7e53f680b1c" rel="noopener"><code>c2826b6a0b</code></a>.</p>
+  <p>The full source is at <a href="https://github.com/LandSandBoat/server" rel="noopener">github.com/LandSandBoat/server</a>. Every item has its own page with sources, recipes, and prices. All data was parsed from commit <a href="https://github.com/LandSandBoat/server/tree/72d0ff1ee0fc6a468ae79b12aec0511fdf12e845" rel="noopener"><code>72d0ff1ee0</code></a>.</p>
  </section>
 <footer id="siteFooter"></footer>
 </main>

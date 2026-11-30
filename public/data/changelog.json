@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-25",
+    "title": "Data audit: recipe yield & NPC sell price fixes",
+    "desc": "Fixed Tonosama Rice Ball NQ yield (was x4, now correct x2 matching live server). Added recipe override system for live-server hotfixes not yet in repo SQL. Fixed 208 item NPC sell prices via Phoenix baseSell overlays.",
+    "tags": ["data"]
+  },
+  {
     "date": "2026-11-23",
     "title": "All base job guides added",
     "desc": "Added job guides for Warrior, Monk, White Mage, Black Mage, Red Mage, and Thief. Jobs dropdown now separates base jobs from advanced jobs. Race Gear (RSE) guide also added.",

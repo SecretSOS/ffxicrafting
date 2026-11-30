@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port San Doria · Phoenix era 75</title>
+<meta name="description" content="Port San Doria: every mob drop, vendor, gathering point, and chest in this zone with exact rates from the server source.">
+<meta property="og:title" content="Port San Doria · Phoenix era 75">
+<meta property="og:description" content="Port San Doria: every mob drop, vendor, gathering point, and chest in this zone with exact rates from the server source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ffxicrafting.com/zone/port-san-doria">
+<meta name="theme-color" content="#0c1728">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.0ccbad75.css">
+<style>
+.zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
+.zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
+.zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
+.map-dots{position:absolute;inset:0;pointer-events:none}
+.map-dot{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:auto;cursor:help;border:1px solid rgba(255,255,255,.7);box-sizing:border-box}
+.map-dot.npc{background:var(--accent)}
+.map-dot.obj{background:#5ba8c8}
+.map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
+.map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
+@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+.pct{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge-nm{border-color:var(--gil);color:var(--gil)}
+.badge-wotg{border-color:var(--lightning);color:var(--lightning)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
+.jump a:hover{border-color:var(--frame);color:var(--ink)}
+details.mob{margin-bottom:2px}
+details.mob summary{cursor:pointer;font-size:.92rem;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--ink);list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+details.mob summary::-webkit-details-marker{display:none}
+details.mob summary::before{content:"\25B6";display:inline-block;margin-right:4px;font-size:.6em;transition:transform .15s;color:var(--ink-faint)}
+details.mob[open] summary::before{transform:rotate(90deg)}
+details.mob .mob-body{padding:6px 0 14px 18px}
+.mob-name{font-family:var(--font-display);font-weight:400}
+.mob-lv{color:var(--ink-faint);font-size:.82rem}
+.mob-flags{font-size:.76rem;color:var(--ink-faint)}
+.mob-spawns{font-size:.82rem;color:var(--ink-faint)}
+.drop{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:.88rem}
+.drop-rate{min-width:55px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.vendor-row{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:.88rem}
+.vendor-price{margin-left:auto;white-space:nowrap}
+.note{color:var(--ink-faint);font-size:.85rem;font-style:italic;margin:.6em 0}
+</style>
+<script src="/site.acce916b.js"></script>
+<script>(function(){
+var u=new URL(location.href);
+if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
+else if(u.searchParams.get('sos')==='0')try{localStorage.removeItem('phoenix-pt')}catch(e){}
+try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
+})();</script>
+</head>
+<body>
+<nav class="top-bar" id="topBar"></nav>
+<nav class="guild-bar" id="guildBar"></nav>
+<script>initChrome()</script>
+<div class="site-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main">
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Port San Doria</nav>
+<header class="panel pad"><h1>Port San Doria</h1>
+<div class="zone-hero">
+<div class="zone-map"><img src="/img/maps/port_san_doria.png" alt="Map of Port San Doria" loading="lazy"><div class="map-dots"><span class="map-dot npc" style="left:5.1%;top:68.1%" data-name="Avandale"></span><span class="map-dot npc" style="left:13.6%;top:63.2%" data-name="Callort"></span><span class="map-dot npc" style="left:16.1%;top:63.9%" data-name="Esca"></span><span class="map-dot npc" style="left:13.7%;top:64.5%" data-name="Miene"></span><span class="map-dot npc" style="left:15.4%;top:63.2%" data-name="Altiret"></span><span class="map-dot npc" style="left:14.9%;top:65.7%" data-name="Morjean"></span><span class="map-dot obj" style="left:8.2%;top:60.2%" data-name="Thierride"></span><span class="map-dot npc" style="left:8.1%;top:60.9%" data-name="Ilgusin"></span><span class="map-dot npc" style="left:7.8%;top:61.2%" data-name="Antreneau"></span><span class="map-dot npc" style="left:7.9%;top:60.5%" data-name="Nogelle"></span><span class="map-dot npc" style="left:8.4%;top:60.5%" data-name="Croumangue"></span><span class="map-dot obj" style="left:12.8%;top:67.8%" data-name="Fontoumant"></span><span class="map-dot npc" style="left:11.9%;top:66.6%" data-name="Portaure"></span><span class="map-dot npc" style="left:19.3%;top:63.9%" data-name="Regine"></span><span class="map-dot npc" style="left:19.5%;top:63.9%" data-name="Rugiette"></span><span class="map-dot npc" style="left:12.3%;top:55.7%" data-name="Anton"></span><span class="map-dot npc" style="left:11.8%;top:56.7%" data-name="Leonora"></span><span class="map-dot npc" style="left:11.9%;top:55.4%" data-name="Anoki"></span><span class="map-dot npc" style="left:12.1%;top:56.4%" data-name="Meta"></span><span class="map-dot npc" style="left:13.1%;top:70.7%" data-name="Apstaule"></span><span class="map-dot npc" style="left:13.1%;top:70.0%" data-name="Comittie"></span><span class="map-dot npc" style="left:13.0%;top:69.8%" data-name="Meinemelle"></span><span class="map-dot npc" style="left:13.8%;top:70.0%" data-name="Gournaie"></span><span class="map-dot obj" style="left:13.9%;top:70.2%" data-name="Auction Counter"></span><span class="map-dot obj" style="left:12.5%;top:70.2%" data-name="Auction Counter"></span><span class="map-dot obj" style="left:12.9%;top:70.9%" data-name="Auction Counter"></span><span class="map-dot obj" style="left:13.4%;top:70.9%" data-name="Auction Counter"></span><span class="map-dot npc" style="left:5.9%;top:68.3%" data-name="Coullave"></span><span class="map-dot npc" style="left:9.4%;top:56.3%" data-name="Fiva"></span><span class="map-dot npc" style="left:11.5%;top:58.0%" data-name="Milva"></span><span class="map-dot npc" style="left:8.5%;top:61.4%" data-name="Deguerendars"></span><span class="map-dot npc" style="left:9.9%;top:63.0%" data-name="Nimia"></span><span class="map-dot npc" style="left:9.0%;top:64.7%" data-name="Patolle"></span><span class="map-dot npc" style="left:11.9%;top:67.8%" data-name="Bonmaurieut"></span><span class="map-dot npc" style="left:20.3%;top:68.8%" data-name="Phersula"></span><span class="map-dot npc" style="left:8.0%;top:65.9%" data-name="Laucimercen"></span><span class="map-dot npc" style="left:8.0%;top:67.0%" data-name="Rielle"></span><span class="map-dot npc" style="left:18.3%;top:66.7%" data-name="Coribalgeant"></span><span class="map-dot npc" style="left:17.4%;top:66.8%" data-name="Noquerelle"></span><span class="map-dot npc" style="left:18.0%;top:66.1%" data-name="Meuxtajean"></span><span class="map-dot npc" style="left:5.8%;top:67.4%" data-name="Marquie"></span><span class="map-dot npc" style="left:9.9%;top:64.5%" data-name="Crilde"></span><span class="map-dot npc" style="left:16.0%;top:64.0%" data-name="Eaugouint"></span><span class="map-dot npc" style="left:10.3%;top:58.8%" data-name="Liloune"></span><span class="map-dot npc" style="left:10.6%;top:62.2%" data-name="Pomilla"></span><span class="map-dot npc" style="left:12.7%;top:70.1%" data-name="Parcarin"></span><span class="map-dot npc" style="left:12.9%;top:70.0%" data-name="Solgierte"></span><span class="map-dot npc" style="left:11.1%;top:63.3%" data-name="Bricorsant"></span><span class="map-dot npc" style="left:12.1%;top:68.5%" data-name="Sheridan"></span><span class="map-dot npc" style="left:6.9%;top:66.1%" data-name="Teilsa"></span><span class="map-dot npc" style="left:16.6%;top:61.6%" data-name="Jaireto"></span><span class="map-dot npc" style="left:17.1%;top:61.6%" data-name="Diraulate"></span><span class="map-dot npc" style="left:19.9%;top:68.4%" data-name="Answald"></span><span class="map-dot npc" style="left:13.6%;top:67.9%" data-name="Arminibit"></span><span class="map-dot npc" style="left:13.6%;top:67.7%" data-name="Ceraulian"></span><span class="map-dot npc" style="left:12.1%;top:63.7%" data-name="Artinien"></span><span class="map-dot npc" style="left:12.1%;top:63.9%" data-name="Brifalien"></span><span class="map-dot obj" style="left:14.1%;top:65.7%" data-name="Bellue"></span><span class="map-dot npc" style="left:12.5%;top:65.7%" data-name="Bonarpant"></span><span class="map-dot npc" style="left:12.6%;top:65.7%" data-name="Prietta"></span><span class="map-dot npc" style="left:10.6%;top:54.5%" data-name="Auvare"></span><span class="map-dot npc" style="left:11.8%;top:70.0%" data-name="Maunadolace"></span><span class="map-dot obj" style="left:11.9%;top:70.1%" data-name="Chocobo"></span><span class="map-dot obj" style="left:10.6%;top:63.0%" data-name="Home Point #1"></span><span class="map-dot obj" style="left:17.6%;top:66.4%" data-name="Home Point #2"></span><span class="map-dot obj" style="left:13.2%;top:70.1%" data-name="Home Point #3"></span><span class="map-dot obj" style="left:13.7%;top:57.7%" data-name="Moogle"></span><span class="map-dot obj" style="left:13.9%;top:58.5%" data-name="Symphonic Curator"></span><span class="map-dot obj" style="left:9.1%;top:60.8%" data-name="Door:&quot;Rusty Anchor&quot;"></span><span class="map-dot obj" style="left:14.0%;top:65.9%" data-name="Door:Cargo Room A"></span><span class="map-dot obj" style="left:12.4%;top:65.9%" data-name="Door:Cargo Room B"></span><span class="map-dot obj" style="left:14.0%;top:68.2%" data-name="Door:Cargo Room A"></span><span class="map-dot obj" style="left:12.4%;top:68.2%" data-name="Door:Cargo Room B"></span><span class="map-dot obj" style="left:19.3%;top:64.5%" data-name="Door:Regine's Magicmart"></span><span class="map-dot obj" style="left:12.5%;top:56.5%" data-name="Door:Arrivals Entrance"></span><span class="map-dot obj" style="left:11.5%;top:56.9%" data-name="Door:Arrivals Exit"></span><span class="map-dot obj" style="left:10.8%;top:55.6%" data-name="Door:Departures Entrance"></span><span class="map-dot obj" style="left:12.5%;top:55.6%" data-name="Door:Departures Exit"></span><span class="map-dot obj" style="left:13.5%;top:56.2%" data-name="_6gs"></span><span class="map-dot obj" style="left:11.1%;top:54.2%" data-name="Nazar"></span><span class="map-dot obj" style="left:10.6%;top:55.4%" data-name="Louis"></span><span class="map-dot npc" style="left:18.7%;top:65.6%" data-name="Cevat"></span><span class="map-dot npc" style="left:12.5%;top:61.4%" data-name="Gallijaux"></span><span class="map-dot npc" style="left:12.3%;top:61.4%" data-name="Joulet"></span><span class="map-dot npc" style="left:12.4%;top:61.8%" data-name="Ufanne"></span><span class="map-dot npc" style="left:13.6%;top:63.5%" data-name="World Shifter"></span><span class="map-dot npc" style="left:8.8%;top:60.3%" data-name="Perdiouvilet"></span><span class="map-dot npc" style="left:8.9%;top:61.2%" data-name="Raqtibahl"></span><span class="map-dot obj" style="left:19.5%;top:67.6%" data-name="Festive Moogle"></span><span class="map-dot obj" style="left:14.9%;top:65.0%" data-name="Bonanza Moogle"></span><span class="map-dot obj" style="left:14.8%;top:65.0%" data-name="Dealer Moogle"></span><span class="map-dot obj" style="left:14.8%;top:65.1%" data-name="Dealer Moogle"></span><span class="map-dot npc" style="left:10.7%;top:65.4%" data-name="Synergy Engineer"></span><span class="map-dot npc" style="left:11.8%;top:66.2%" data-name="Synergy Engineer"></span><span class="map-dot obj" style="left:11.1%;top:65.4%" data-name="Synergy Furnace"></span><span class="map-dot obj" style="left:10.4%;top:65.4%" data-name="Synergy Furnace"></span><span class="map-dot obj" style="left:11.6%;top:65.9%" data-name="Synergy Furnace"></span><span class="map-dot obj" style="left:11.6%;top:66.4%" data-name="Synergy Furnace"></span><span class="map-dot npc" style="left:10.0%;top:65.2%" data-name="Synergy Enthusiast"></span><span class="map-dot obj" style="left:13.5%;top:68.5%" data-name="Treasure Coffer"></span><span class="map-dot obj" style="left:18.9%;top:68.2%" data-name="Moogle"></span><span class="map-dot obj" style="left:14.4%;top:29.1%" data-name="Fireworks"></span><span class="map-dot npc" style="left:14.3%;top:63.2%" data-name="Gilburt"></span><span class="map-dot npc" style="left:14.4%;top:63.2%" data-name="Ivan"></span><span class="map-dot obj" style="left:18.8%;top:68.2%" data-name="Greeter Moogle"></span><span class="map-dot obj" style="left:15.5%;top:62.0%" data-name="Mog Dinghy"></span><span class="map-dot obj" style="left:15.8%;top:62.1%" data-name="Skipper Moogle"></span><span class="map-dot obj" style="left:17.9%;top:67.2%" data-name="Curio Vendor Moogle"></span><span class="map-dot npc" style="left:19.1%;top:68.6%" data-name="A.M.A.N. Liaison"></span><span class="map-dot obj" style="left:13.1%;top:66.6%" data-name="Tales' Beginning"></span><span class="map-dot obj" style="left:19.8%;top:67.8%" data-name="Ancestry Moogle"></span><span class="map-dot npc" style="left:26.0%;top:70.1%" data-name="Previous Race"></span></div></div>
+<div class="infobox"><div class="infobox-head">Zone Information</div>
+<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">3 NPCs, 35 items</span></div>
+<div class="infobox-row"><span class="infobox-label">Sources</span><span class="infobox-val">35 rows</span></div>
+</div>
+</div>
+</header>
+<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
+<h3>Albinie <span class="badge">10 items</span></h3>
+<div class="vendor-row"><a href="/item/640" data-item="640" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:3;--isz:20px"></span> Chunk Of Copper Ore</a><span class="vendor-price gil">12g</span></div>
+<div class="vendor-row"><a href="/item/833" data-item="833" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:6;--isz:20px"></span> Clump Of Moko Grass</a><span class="vendor-price gil">20g</span></div>
+<div class="vendor-row"><a href="/item/4570" data-item="4570" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:30;--isz:20px"></span> Bird Egg</a><span class="vendor-price gil">56g</span></div>
+<div class="vendor-row"><a href="/item/698" data-item="698" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:41;--ir:4;--isz:20px"></span> Ash Log</a><span class="vendor-price gil">96g</span></div>
+<div class="vendor-row"><a href="/item/835" data-item="835" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:6;--isz:20px"></span> Flax Flower</a><span class="vendor-price gil">250g</span></div>
+<div class="vendor-row"><a href="/item/643" data-item="643" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:3;--isz:20px"></span> Chunk Of Iron Ore</a><span class="vendor-price gil">900g</span></div>
+<div class="vendor-row"><a href="/item/1" data-item="1" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:0;--isz:20px"></span> Pile Of Chocobo Bedding</a><span class="vendor-price gil">2,000g</span></div>
+<div class="vendor-row"><a href="/item/644" data-item="644" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:3;--isz:20px"></span> Chunk Of Mythril Ore</a><span class="vendor-price gil">2,000g</span></div>
+<div class="vendor-row"><a href="/item/694" data-item="694" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:4;--isz:20px"></span> Chestnut Log</a><span class="vendor-price gil">2,826g</span></div>
+<div class="vendor-row"><a href="/item/699" data-item="699" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:4;--isz:20px"></span> Oak Log</a><span class="vendor-price gil">6,320g</span></div>
+<h3>Coullave <span class="badge">14 items</span></h3>
+<div class="vendor-row"><a href="/item/704" data-item="704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:4;--isz:20px"></span> Bamboo Stick</a><span class="vendor-price gil">144g</span></div>
+<div class="vendor-row"><a href="/item/4148" data-item="4148" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:25;--isz:20px"></span> Antidote</a><span class="vendor-price gil">316g</span></div>
+<div class="vendor-row"><a href="/item/12968" data-item="12968" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:23;--isz:20px;--is:1"></span> Kyahan</a><span class="vendor-price gil">635g</span></div>
+<div class="vendor-row"><a href="/item/12712" data-item="12712" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:20;--isz:20px;--is:1"></span> Tekko</a><span class="vendor-price gil">685g</span></div>
+<div class="vendor-row"><a href="/item/4151" data-item="4151" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:25;--isz:20px"></span> Flask Of Echo Drops</a><span class="vendor-price gil">800g</span></div>
+<div class="vendor-row"><a href="/item/12456" data-item="12456" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:17;--isz:20px;--is:1"></span> Hachimaki</a><span class="vendor-price gil">825g</span></div>
+<div class="vendor-row"><a href="/item/4112" data-item="4112" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:24;--isz:20px"></span> Potion</a><span class="vendor-price gil">910g</span></div>
+<div class="vendor-row"><a href="/item/12840" data-item="12840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:22;--isz:20px;--is:1"></span> Sitabaki</a><span class="vendor-price gil">995g</span></div>
+<div class="vendor-row"><a href="/item/17313" data-item="17313" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:29;--isz:20px;--is:2"></span> Grenade</a><span class="vendor-price gil">1,204g</span></div>
+<div class="vendor-row"><a href="/item/12584" data-item="12584" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:23;--ir:19;--isz:20px;--is:1"></span> Kenpogi</a><span class="vendor-price gil">1,245g</span></div>
+<div class="vendor-row"><a href="/item/13327" data-item="13327" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:28;--isz:20px;--is:1"></span> Silver Earring</a><span class="vendor-price gil">1,250g</span></div>
+<div class="vendor-row"><a href="/item/13469" data-item="13469" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:30;--isz:20px;--is:1"></span> Leather Ring</a><span class="vendor-price gil">1,250g</span></div>
+<div class="vendor-row"><a href="/item/4150" data-item="4150" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:25;--isz:20px"></span> Flask Of Eye Drops</a><span class="vendor-price gil">2,595g</span></div>
+<div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,832g</span></div>
+<h3>Croumangue <span class="badge">11 items</span></h3>
+<div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
+<div class="vendor-row"><a href="/item/4364" data-item="4364" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:27;--isz:20px"></span> Loaf Of Black Bread</a><span class="vendor-price gil">120g</span></div>
+<div class="vendor-row"><a href="/item/4356" data-item="4356" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:27;--isz:20px"></span> Loaf Of White Bread</a><span class="vendor-price gil">200g</span></div>
+<div class="vendor-row"><a href="/item/4455" data-item="4455" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:29;--isz:20px"></span> Bowl Of Pebble Soup</a><span class="vendor-price gil">200g</span></div>
+<div class="vendor-row"><a href="/item/4423" data-item="4423" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:41;--ir:28;--isz:20px"></span> Bottle Of Apple Juice</a><span class="vendor-price gil">300g</span></div>
+<div class="vendor-row"><a href="/item/4535" data-item="4535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:30;--isz:20px"></span> Boiled Crayfish</a><span class="vendor-price gil">400g</span></div>
+<div class="vendor-row"><a href="/item/4537" data-item="4537" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:19;--ir:30;--isz:20px"></span> Roast Carp</a><span class="vendor-price gil">520g</span></div>
+<div class="vendor-row"><a href="/item/4404" data-item="4404" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:28;--isz:20px"></span> Roast Trout</a><span class="vendor-price gil">600g</span></div>
+<div class="vendor-row"><a href="/item/4441" data-item="4441" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:28;--isz:20px"></span> Bottle Of Grape Juice</a><span class="vendor-price gil">930g</span></div>
+<div class="vendor-row"><a href="/item/4560" data-item="4560" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:30;--isz:20px"></span> Bowl Of Vegetable Soup</a><span class="vendor-price gil">1,506g</span></div>
+<div class="vendor-row"><a href="/item/4419" data-item="4419" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:28;--isz:20px"></span> Bowl Of Mushroom Soup</a><span class="vendor-price gil">7,000g</span></div>
+</section>
+<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<footer id="siteFooter"></footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
+window.AH=null;
+function load(){
+ try{
+  var c=JSON.parse(localStorage.getItem(CACHE_KEY));
+  if(c&&c.prices&&(Date.now()/1000-c.fetched)<MAX_AGE){window.AH=c.prices;show(c);return;}
+ }catch(e){}
+ var x=new XMLHttpRequest();
+ x.open('GET','/data/ah-prices.json');
+ x.onload=function(){
+  if(x.status===200){
+   try{
+    var d=JSON.parse(x.responseText);
+    window.AH=d.prices;
+    try{localStorage.setItem(CACHE_KEY,x.responseText);}catch(e){}
+    show(d);
+   }catch(e){}
+  }
+ };
+ x.send();
+}
+function show(d){
+ if(!window.PT)return;
+ var el=document.getElementById('ahStatus');
+ if(!el)return;
+ var ago=Math.floor((Date.now()/1000-d.fetched)/60);
+ var t=ago<60?ago+'m ago':Math.floor(ago/60)+'h ago';
+ el.innerHTML='<span class="ah-dot"></span>AH: '+d.count+' items ('+t+')';
+ el.title='Prices from PSXI.gg for PhoenixXI';
+ el.style.display='';
+}
+load();
+})();</script>
+<script>window._iconPos={};
+(function(){
+  var x=new XMLHttpRequest();
+  x.open('GET','/icon-positions.json',true);
+  x.onload=function(){if(x.status===200)try{window._iconPos=JSON.parse(x.responseText)}catch(e){}};
+  x.send();
+})();
+function iconSpan(id,sz){
+  sz=sz||20;
+  var p=window._iconPos[id];
+  if(!p)return '';
+  var s='--ic:'+p[1]+';--ir:'+p[2]+';--isz:'+sz+'px';
+  if(p[0])s+=';--is:'+p[0];
+  return '<span class="icon" style="'+s+'"></span> ';
+}</script>
+<script src="/table-tools.34610db5.js" defer></script>
+</body>
+</html>

@@ -3,14 +3,22 @@
 <url><loc>https://ffxicrafting.com/</loc></url>
 <url><loc>https://ffxicrafting.com/calculator</loc></url>
 <url><loc>https://ffxicrafting.com/profit</loc></url>
-<url><loc>https://ffxicrafting.com/shopping</loc></url>
 <url><loc>https://ffxicrafting.com/about-the-data</loc></url>
 <url><loc>https://ffxicrafting.com/bcnm</loc></url>
-<url><loc>https://ffxicrafting.com/bcnm/profit</loc></url>
 <url><loc>https://ffxicrafting.com/desynth</loc></url>
 <url><loc>https://ffxicrafting.com/guides/fishing-101</loc></url>
 <url><loc>https://ffxicrafting.com/guides/fishing-cooking</loc></url>
 <url><loc>https://ffxicrafting.com/guild-points</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/beastmaster</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/black-mage</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/monk</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/ninja</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/paladin</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/red-mage</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/rse</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/thief</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/warrior</loc></url>
+<url><loc>https://ffxicrafting.com/guides/jobs/white-mage</loc></url>
 <url><loc>https://ffxicrafting.com/nm/</loc></url>
 <url><loc>https://ffxicrafting.com/crafts</loc></url>
 <url><loc>https://ffxicrafting.com/crafts/alchemy</loc></url>
@@ -230,6 +238,7 @@
 <url><loc>https://ffxicrafting.com/fishing-lookup/bait/worm-lure</loc></url>
 <url><loc>https://ffxicrafting.com/zone/</loc></url>
 <url><loc>https://ffxicrafting.com/zone/aht-urhgan-whitegate</loc></url>
+<url><loc>https://ffxicrafting.com/zone/al-zahbi</loc></url>
 <url><loc>https://ffxicrafting.com/zone/altaieu</loc></url>
 <url><loc>https://ffxicrafting.com/zone/alzadaal-undersea-ruins</loc></url>
 <url><loc>https://ffxicrafting.com/zone/arrapago-reef</loc></url>
@@ -258,6 +267,7 @@
 <url><loc>https://ffxicrafting.com/zone/castle-zvahl-baileys</loc></url>
 <url><loc>https://ffxicrafting.com/zone/castle-zvahl-keep-s</loc></url>
 <url><loc>https://ffxicrafting.com/zone/castle-zvahl-keep</loc></url>
+<url><loc>https://ffxicrafting.com/zone/chocobo-circuit</loc></url>
 <url><loc>https://ffxicrafting.com/zone/crawlers-nest-s</loc></url>
 <url><loc>https://ffxicrafting.com/zone/crawlers-nest</loc></url>
 <url><loc>https://ffxicrafting.com/zone/dangruf-wadi</loc></url>
@@ -312,6 +322,7 @@
 <url><loc>https://ffxicrafting.com/zone/norg</loc></url>
 <url><loc>https://ffxicrafting.com/zone/north-gustaberg-s</loc></url>
 <url><loc>https://ffxicrafting.com/zone/north-gustaberg</loc></url>
+<url><loc>https://ffxicrafting.com/zone/northern-san-doria</loc></url>
 <url><loc>https://ffxicrafting.com/zone/nyzul-isle</loc></url>
 <url><loc>https://ffxicrafting.com/zone/oldton-movalpolos</loc></url>
 <url><loc>https://ffxicrafting.com/zone/open-sea-route-to-al-zahbi</loc></url>
@@ -325,6 +336,7 @@
 <url><loc>https://ffxicrafting.com/zone/phomiuna-aqueducts</loc></url>
 <url><loc>https://ffxicrafting.com/zone/port-bastok</loc></url>
 <url><loc>https://ffxicrafting.com/zone/port-jeuno</loc></url>
+<url><loc>https://ffxicrafting.com/zone/port-san-doria</loc></url>
 <url><loc>https://ffxicrafting.com/zone/port-windurst</loc></url>
 <url><loc>https://ffxicrafting.com/zone/promyvion-dem</loc></url>
 <url><loc>https://ffxicrafting.com/zone/promyvion-holla</loc></url>

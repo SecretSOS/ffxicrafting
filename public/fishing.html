@@ -169,10 +169,14 @@
 .rod-stat .rsv{font-family:var(--font-mono);font-size:.95rem;font-weight:700}
 
 /* ── Tool navigation ── */
-.tool-nav{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
-.tool-btn{padding:10px 18px;border-radius:8px;font-size:.84rem;font-weight:700;color:var(--ink-faint);background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .15s;font-family:var(--font-body)}
-.tool-btn:hover{border-color:var(--fish);color:var(--fish)}
-.tool-btn.active{background:color-mix(in srgb,var(--fish) 12%,transparent);color:var(--fish);border-color:var(--fish)}
+.tool-nav{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.tool-btn{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;color:var(--ink-faint);background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .15s}
+.tool-btn:hover{border-color:var(--fish);background:color-mix(in srgb,var(--fish) 6%,transparent)}
+.tool-btn.active{background:color-mix(in srgb,var(--fish) 12%,transparent);border-color:var(--fish)}
+.tool-btn .tb-name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);white-space:nowrap;min-width:130px}
+.tool-btn.active .tb-name{color:var(--fish)}
+.tool-btn:hover .tb-name{color:var(--fish)}
+.tool-btn .tb-desc{font-size:.82rem;color:var(--ink-faint);line-height:1.4}
 .tool-pane{display:none}
 .tool-pane.active{display:block}
 .tool-form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
@@ -228,7 +232,9 @@
   .cdx-stats{grid-template-columns:repeat(3,1fr)}
   .cdx-sec-body{padding:0 12px 10px}
   .rod-tbl{font-size:.72rem}
-  .tool-btn{padding:8px 12px;font-size:.78rem}
+  .tool-btn{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}
+  .tool-btn .tb-name{min-width:0;font-size:.9rem}
+  .tool-btn .tb-desc{font-size:.76rem}
   .tool-tbl{font-size:.74rem}
 }
 </style>
@@ -256,11 +262,11 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </header>
 
 <div class="tool-nav" id="toolNav">
-  <div class="tool-btn active" data-tool="codex">Codex</div>
-  <div class="tool-btn" data-tool="pools">Catch Pools</div>
-  <div class="tool-btn" data-tool="skillup">Skill-Up Advisor</div>
-  <div class="tool-btn" data-tool="profit">Profit Calculator</div>
-  <div class="tool-btn" data-tool="isolate">Isolation</div>
+  <div class="tool-btn active" data-tool="codex"><span class="tb-name">Codex</span><span class="tb-desc">Browse all 138 fish, 39 baits, and 20 rods with zones, conditions, and recipes</span></div>
+  <div class="tool-btn" data-tool="pools"><span class="tb-name">Catch Pools</span><span class="tb-desc">See every fish in a zone and what bait to use — plan your fishing trips</span></div>
+  <div class="tool-btn" data-tool="skillup"><span class="tb-name">Skill-Up Advisor</span><span class="tb-desc">Find the best fish to target at your skill level with break and skill-up rates</span></div>
+  <div class="tool-btn" data-tool="profit"><span class="tb-name">Profit Calculator</span><span class="tb-desc">Compare gil per hour across fish using AH prices, stack sizes, and desynths</span></div>
+  <div class="tool-btn" data-tool="isolate"><span class="tb-name">Isolation</span><span class="tb-desc">Find the bait and zone combo that catches only the fish you want</span></div>
 </div>
 
 <div class="tool-pane active" id="tool-codex">

@@ -60,6 +60,27 @@ for m in re.finditer(r"^INSERT INTO `synth_recipes` VALUES \(([^;]*)\);", rd(P('
     for it, n in ing.items(): cur.execute("INSERT INTO recipe_ingredients VALUES (?,?,?)", (rid, it, n))
     craft_items |= set(ing) | set(res) | {int(p[11]), int(p[12])}
 craft_items.discard(0)
+# ---------- recipe overrides (live-server hotfixes not in repo SQL)
+_ovr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recipe_overrides.json')
+if os.path.exists(_ovr_path):
+    _COL = {'ResultQty':'result_qty','ResultHQ1Qty':'hq1_qty','ResultHQ2Qty':'hq2_qty','ResultHQ3Qty':'hq3_qty',
+            'Result':'result','ResultHQ1':'hq1','ResultHQ2':'hq2','ResultHQ3':'hq3'}
+    _ovr = json.load(open(_ovr_path, encoding='utf-8'))
+    _ovr_n = 0
+    for rid_s, patches in _ovr.items():
+        sets = []
+        vals = []
+        for field, val in patches.items():
+            if field == 'comment': continue
+            col = _COL.get(field)
+            if col:
+                sets.append(f'{col}=?')
+                vals.append(val)
+        if sets:
+            vals.append(int(rid_s))
+            cur.execute(f"UPDATE recipes SET {','.join(sets)} WHERE id=?", vals)
+            _ovr_n += cur.rowcount
+    print(f"  Recipe overrides: {_ovr_n} recipes patched from recipe_overrides.json")
 for i in craft_items:
     if i in items: cur.execute("INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?)", items[i])
 CI = craft_items
@@ -194,15 +215,26 @@ for bm in re.finditer(r"\[xi\.skill\.(\w+)\]\s*=\s*\{(.*?)\n    \},", sh[i0:i1],
     for m in re.finditer(r"\{\s*xi\.item\.(\w+),\s*(\d+),\s*xi\.craftRank\.(\w+)\s*\}", bm[2]):
         S(enum.get(m[1]), 'guild_vendor', None, bm[1].lower() + ' guild vendor', None, gate='rank ' + m[3].lower(), price=int(m[2]), file='scripts/globals/shop.lua')
 # ---------- 6. NPC shops (any npc script with a stock table)
+def shop_fame(s):
+    """Which fame area sets this shop's price (shop.lua): xi.shop.nation(..., xi.nation.X) uses nation X;
+    xi.shop.general(player, stock, xi.fameArea.X) uses X; general without a fame area = fixed price (None)."""
+    m = re.search(r"xi\.shop\.nation\(\s*player\s*,\s*\w+\s*,\s*xi\.nation\.(\w+)", s) or \
+        re.search(r"xi\.shop\.general\(\s*player\s*,\s*\w+\s*,\s*xi\.fameArea\.(\w+)", s)
+    # Readable (the site shows notes); PowerTool reads it back to apply your price rank.
+    return 'fame price: ' + FAME_NAMES.get(m[1], m[1].replace('_', ' ').title()) if m else None
+FAME_NAMES = {'SANDORIA': "San d'Oria", 'BASTOK': 'Bastok', 'WINDURST': 'Windurst', 'JEUNO': 'Jeuno',
+              'NORG': 'Norg', 'SELBINA_RABAO': 'Selbina/Rabao'}
 for f in glob.glob(P('scripts/zones/*/npcs/*.lua')):
     s = rd(f)
     if 'xi.shop.' not in s: continue
     zone = f.replace('\\', '/').split('/')[-3].lower(); npc = os.path.basename(f)[:-4]
     nation = 'nation' if 'xi.shop.nation' in s else None
-    for m in re.finditer(r"\{\s*xi\.item\.(\w+),\s*(\d+)\s*(?:,\s*(\d+))?\s*\}", s):
+    fame = shop_fame(s)
+    # ,? : stock lines may end with a trailing comma ({ xi.item.X, 185, 3, }); without it those shops were skipped
+    for m in re.finditer(r"\{\s*xi\.item\.(\w+),\s*(\d+)\s*(?:,\s*(\d+))?\s*,?\s*\}", s):
         g = None
         if nation and m[3]: g = {'1': 'own nation 1st in conquest', '2': 'nation top-2 in conquest', '3': None}.get(m[3])
-        S(enum.get(m[1]), 'npc_shop', zone, npc, None, gate=g, price=int(m[2]), file=rel(f))
+        S(enum.get(m[1]), 'npc_shop', zone, npc, None, gate=g, price=int(m[2]), notes=fame, file=rel(f))
 # ---------- Phoenix NPC vendor overrides (complete shop replacements)
 if PXI:
     _pxi_vendor_done = set()
@@ -212,7 +244,7 @@ if PXI:
             zone = om[1].lower()
             npc = om[2].lower()
             block = om[3]
-            stock = re.findall(r"\{\s*xi\.item\.(\w+),\s*(\d+)(?:,\s*(\d+))?\s*\}", block)
+            stock = re.findall(r"\{\s*xi\.item\.(\w+),\s*(\d+)(?:,\s*(\d+))?\s*,?\s*\}", block)
             if not stock: continue
             if (zone, npc) not in _pxi_vendor_done:
                 cur.execute("DELETE FROM sources WHERE type='npc_shop' AND zone=? AND where_=?", (zone, npc))
@@ -222,7 +254,7 @@ if PXI:
             for ic, pr, cq in stock:
                 g = None
                 if nation and cq: g = {'1': 'own nation 1st in conquest', '2': 'nation top-2 in conquest', '3': None}.get(cq)
-                S(enum.get(ic), 'npc_shop', zone, npc, None, gate=g, price=int(pr), file=pf)
+                S(enum.get(ic), 'npc_shop', zone, npc, None, gate=g, price=int(pr), notes=shop_fame(block), file=pf)
     print(f"  Phoenix: replaced {len(_pxi_vendor_done)} NPC vendor stocks")
 # ---------- 7. HELM
 hs = rd(P('scripts/globals/hobbies/helm/data.lua'))
@@ -483,8 +515,8 @@ for m in re.finditer(r"INSERT INTO `fishing_bait` VALUES \((\d+),'([^']*)',(\d+)
 for m in re.finditer(r"INSERT INTO `fishing_bait_affinity` VALUES \((\d+),(\d+),(\d+)\)", rd(P('sql/fishing_bait_affinity.sql'))):
     cur.execute("INSERT INTO fishing_bait_for VALUES (?,?,?)", (int(m[1]), int(m[2]), int(m[3])))
 groups = collections.defaultdict(list)
-for m in re.finditer(r"INSERT INTO `fishing_group` VALUES \((\d+),(\d+),(\d+),(\d+),(\d+)\)", rd(P('sql/fishing_group.sql'))):
-    groups[int(m[1])].append((int(m[2]), int(m[3]), int(m[4]), int(m[5])))
+for m in re.finditer(r"INSERT INTO `fishing_group` VALUES \((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?\)", rd(P('sql/fishing_group.sql'))):
+    groups[int(m[1])].append((int(m[2]), int(m[3]), int(m[4] or 0), int(m[5] or 0)))
 areas = {(int(m[0]), int(m[1])): m[2] for m in re.findall(r"INSERT INTO `fishing_area` VALUES \((\d+),(\d+),'([^']*)'", rd(P('sql/fishing_area.sql')))}
 for m in re.finditer(r"INSERT INTO `fishing_catch` VALUES \((\d+),(\d+),(\d+)\)", rd(P('sql/fishing_catch.sql'))):
     z, a, g = int(m[1]), int(m[2]), int(m[3])
@@ -520,13 +552,22 @@ if PXI:
     print("Applying Phoenix module overlays...")
     _pxi = lambda *a: os.path.join(PXI, *a)
     _pxi_rd = lambda *a: rd(_pxi(*a))
-    # --- fishing rods ---
-    rod_sql = _pxi_rd('phoenix/sql/fishing_rod.sql')
-    _rod_n = 0
-    for m in re.finditer(r"SET max_rank = (\d+) where name = '([^']+)'", rod_sql):
-        cur.execute("UPDATE fishing_rods SET max_rank=? WHERE name=?", (int(m[1]), m[2]))
-        _rod_n += cur.rowcount
-    print(f"  fishing_rods: {_rod_n} max_rank updates")
+    # --- fishing rods (full table in phoenix-server/sql/fishing_rod.sql since Nov 2026) ---
+    _pxi_rod_path = os.path.join(PXI, '..', 'sql', 'fishing_rod.sql')
+    if os.path.exists(_pxi_rod_path):
+        rod_sql = rd(_pxi_rod_path)
+        _rod_n = 0
+        for m in re.finditer(r"INSERT INTO `fishing_rod` VALUES \((\d+),'((?:[^'\\]|\\.)*)',(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)", rod_sql):
+            g = m.groups(); iid = int(g[0]); add_item(iid)
+            rod_name = g[1].replace("\\'", "'")
+            cur.execute("INSERT OR REPLACE INTO fishing_rods VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (iid, rod_name, SIZE.get(int(g[3]), str(g[3])),
+                int(g[5]), int(g[6]), int(g[7]), int(g[9]), int(g[10]), int(g[17]), int(g[18]),
+                int(g[20]), int(g[2]), int(g[8]), int(g[11]), int(g[12]), int(g[13]), int(g[14]), int(g[15]),
+                int(g[16]), int(g[4]), int(g[21])))
+            _rod_n += 1
+        print(f"  fishing_rods: {_rod_n} rods replaced from Phoenix fishing_rod.sql")
+    else:
+        print(f"  fishing_rods: SKIPPED — {_pxi_rod_path} not found")
     # --- GP turn-ins (abyssea era corrections, then rov /3) ---
     GUILDS_I = {0:'fishing',1:'woodworking',2:'smithing',3:'goldsmithing',4:'clothcraft',5:'leathercraft',6:'bonecraft',7:'alchemy',8:'cooking'}
     gp_sql = _pxi_rd('era/sql/abyssea/guild_item_points.sql')

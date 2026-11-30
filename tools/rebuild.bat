@@ -4,13 +4,13 @@ REM Usage: rebuild.bat
 REM Prereqs: pip install pyyaml
 setlocal
 
-set LSB=C:\Users\MEE87\Documents\lsb-server
+set LSB=C:\Users\MEE87\Documents\phoenix-server
 set PXI=C:\Users\MEE87\Documents\phoenix-server\modules
 set SITE=C:\Users\MEE87\Documents\ffxicrafting
 set DB=%SITE%\data\ffxi_crafting.db
 set TOOLS=%SITE%\tools
 
-echo === Pulling latest LandSandBoat ===
+echo === Pulling latest Phoenix server code ===
 cd /d %LSB%
 git pull --ff-only
 

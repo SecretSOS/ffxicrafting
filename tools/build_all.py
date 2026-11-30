@@ -16,7 +16,8 @@ TOOLS = os.path.join(ROOT, 'tools')
 DB = os.path.join(ROOT, 'data', 'ffxi_crafting.db')
 PUBLIC = os.path.join(ROOT, 'public')
 
-LSB = os.environ.get('LSB_ROOT', r'C:\Users\MEE87\Documents\lsb-server')
+# Source = the Phoenix fork (what the server actually runs), not upstream LandSandBoat. Pull it before a rebuild.
+LSB = os.environ.get('LSB_ROOT', r'C:\Users\MEE87\Documents\phoenix-server')
 PXI = os.environ.get('PXI_ROOT', r'C:\Users\MEE87\Documents\phoenix-server\modules')
 
 # Ordered build steps (after DB). Each is a script basename without build_ prefix and .py suffix.

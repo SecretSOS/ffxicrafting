@@ -1,0 +1,3371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paladin Holy Bulwark Compendium</title>
+<meta name="description" content="Complete PLD guide: Sentinel, enmity, shield blocking, 1-75 leveling, gear, AF.">
+<meta property="og:title" content="Paladin Holy Bulwark Compendium">
+<meta property="og:description" content="Complete PLD guide: Sentinel, enmity, shield blocking, 1-75 leveling, gear, AF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ffxicrafting.com/guides/jobs/paladin">
+<meta name="theme-color" content="#0c1728">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.0ccbad75.css">
+<style>
+.guide-content{
+ /* layout: printed strategy-guide spreads — masthead, chapter bands, boxed callouts, dense tables */
+ --paper:#f6f3ec; --ink:#1d2333; --muted:#5b6275; --rule:#d8d2c4;
+ --accent:#b3202f; --gold:#d9a521; --band:#161a26;
+ --tip:#0f766e; --warn:#c2410c; --gil:#3f7d20; --code:#5b3fa6; --chal:#b45309; --check:#1d5fb8;
+ --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+ color-scheme:light}.guide-content *{box-sizing:border-box}.guide-content{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}.guide-content main{max-width:960px;margin:0 auto;padding:0 20px 80px}.guide-content .cover{background:var(--band);color:#fff;margin:0 -20px;padding:48px 28px 36px;border-bottom:8px solid var(--gold);position:relative;overflow:hidden}.guide-content .cover:after{content:"PLD";position:absolute;right:-10px;bottom:-40px;font:200px/1 var(--display);color:rgba(255,255,255,.06)}.guide-content .cover .kick{font:600 13px/1 var(--body);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}.guide-content .cover h1{font:clamp(48px,9vw,96px)/.95 var(--display);margin:12px 0 8px;letter-spacing:.01em;text-wrap:balance}.guide-content .cover p{margin:0;font-size:18px;color:#d6dbe6;max-width:60ch}.guide-content .cover .seal{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;font:700 12px/1 var(--body);letter-spacing:.12em;padding:8px 12px;text-transform:uppercase}.guide-content h1.mast{display:none}.guide-content main>h2:first-of-type{display:none}.guide-content h2{font:28px/1.1 var(--display);letter-spacing:.02em;margin:40px 0 12px;text-transform:uppercase;text-wrap:balance}.guide-content h3{font:600 19px/1.3 var(--body);margin:28px 0 8px;padding-left:10px;border-left:5px solid var(--accent)}.guide-content p,.guide-content li{max-width:72ch}.guide-content em{color:var(--muted)}.guide-content .band{background:var(--band);color:#fff;margin:56px -20px 20px;padding:22px 28px 18px;border-left:14px solid var(--accent);display:flex;flex-direction:column;gap:4px}.guide-content .band .num{font:700 12px/1 var(--body);letter-spacing:.25em;color:var(--gold)}.guide-content .band h2.ch{margin:0;font-size:clamp(28px,5vw,44px);color:#fff}.guide-content .band+p em{font-size:17px}.guide-content .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;background:#fff;border:2px solid var(--ink);padding:18px 20px;margin:28px 0}.guide-content .toc b{grid-column:1/-1;font:20px var(--display);letter-spacing:.08em}.guide-content .toc a{color:var(--ink);text-decoration:none;font-size:14px;border-bottom:1px dotted var(--rule);padding:3px 0}.guide-content .toc a:hover,.guide-content .toc a:focus{color:var(--accent)}.guide-content a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.guide-content .tw{overflow-x:auto;margin:14px 0 18px;border:2px solid var(--ink);background:#fff}.guide-content table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.guide-content th{background:var(--ink);color:#fff;text-align:left;font:600 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:9px 10px;white-space:nowrap}.guide-content td{padding:7px 10px;border-top:1px solid var(--rule);vertical-align:top}.guide-content tr:nth-child(even) td{background:#f6f8fa}.guide-content code{font:13px var(--mono);background:#e3e8ef;padding:1px 5px;border-radius:3px}.guide-content pre{background:var(--ink);color:#e9edf5;padding:14px 16px;overflow-x:auto;border-left:6px solid var(--gold)}.guide-content pre code{background:none;color:inherit;padding:0}.guide-content .box{margin:18px 0;padding:14px 18px 12px;background:#fff;border:2px solid var(--c);border-left-width:10px;position:relative}.guide-content .box p{margin:4px 0}.guide-content .box ul{margin:6px 0;padding-left:20px}.guide-content .box>p:first-child strong:first-child,.guide-content .box>ul:first-child{}.guide-content .box strong:first-child{color:var(--c);letter-spacing:.06em}.guide-content .tip{--c:var(--tip)}.guide-content .warn{--c:var(--warn)}.guide-content .gil{--c:var(--gil)}.guide-content .code{--c:var(--code);background:#f5f2fc}.guide-content .chal{--c:var(--chal)}.guide-content .check{--c:var(--check)}.guide-content .recap{--c:var(--ink);background:var(--ink);color:#fff}.guide-content .recap strong:first-child{color:var(--gold)!important}.guide-content .legend{--c:var(--gold);background:#fffaf0}.guide-content .legend ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 18px}.guide-content .legend li strong{color:var(--ink)!important}.guide-content .st{color:var(--accent)}.guide-content .st.off{color:var(--rule)}.guide-content .q{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:var(--warn);color:#fff;font-weight:700;border-radius:50%;font-size:12px}.guide-content .ok{color:#15803d;font-weight:800;font-size:1.15em}.guide-content .edge{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;font-size:1.05em;line-height:1;vertical-align:middle;background:radial-gradient(circle,#fff 30%,#e7f6ec 100%);border:2px solid #22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.15),0 0 10px rgba(34,163,90,.55)}.guide-content .edge2{background:radial-gradient(circle,#fff 25%,#fff3c4 100%);border:2px solid #d4a017;box-shadow:0 0 0 3px #fff,0 0 0 5px #d4a017,0 0 14px 3px rgba(240,180,20,.75)}.guide-content .fx{font-size:1.35em;line-height:1;white-space:nowrap}.guide-content .curechart{margin:18px 0;background:#fff;border:2px solid var(--ink);padding:14px 10px 8px}.guide-content .curechart svg{width:100%;height:auto;display:block}.guide-content .curechart .bn{fill:#0f766e}.guide-content .curechart .bo{fill:#d9a521}.guide-content .curechart .bs{fill:#b3202f}.guide-content .curechart .bp{fill:#1d5fb8}.guide-content .curechart .bb{fill:#d9a521}.guide-content .curechart .cl{font:600 13px var(--body);fill:var(--ink)}.guide-content .curechart .cv{font:600 12px var(--mono);fill:var(--ink)}.guide-content .curechart .ct{font:11px var(--mono);fill:var(--muted)}.guide-content .curechart .gl{stroke:var(--rule);stroke-width:1}.guide-content .curechart .lg{font:600 12px var(--body);fill:var(--ink)}.guide-content .curechart figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}.guide-content details{background:#fff;border:2px solid var(--ink);padding:10px 16px;margin:14px 0}.guide-content details summary{cursor:pointer;font-weight:600}.guide-content .foodchain{margin:18px 0;background:#fff;border:2px solid var(--ink);padding:14px 10px 8px}.guide-content .foodchain svg{width:100%;height:auto;display:block}.guide-content .foodchain .fp{font-size:14px}.guide-content .foodchain .fn{font:17px var(--display);fill:#fff;letter-spacing:.04em}.guide-content .foodchain .fs{font:600 11px var(--body);fill:#fff;opacity:.9}.guide-content .foodchain .ft{font:700 13px var(--body);letter-spacing:.2em;fill:var(--muted)}.guide-content .foodchain .fa{stroke:#d9381e;stroke-width:3}.guide-content .foodchain .fl{font:600 11px var(--body);fill:#d9381e;text-transform:uppercase;letter-spacing:.1em}.guide-content .foodchain figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}.guide-content .set-tp{--s:#b3202f}.guide-content .set-ws{--s:#b45309}.guide-content .set-eva{--s:#1d4ed8}.guide-content .set-nin{--s:#0f766e}.guide-content .curechart .sa{stroke:#1d5fb8}.guide-content .curechart .sb{stroke:#b3202f}.guide-content .curechart .lsa{fill:#1d5fb8}.guide-content .curechart .lsb{fill:#b3202f}.guide-content .set{margin:40px 0;border:3px solid var(--s);background:#fff;padding:0 18px 6px;position:relative}.guide-content .sethead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 -18px 14px;padding:14px 18px;background:var(--s);color:#fff}.guide-content .sethead h2{margin:0;color:#fff;font-size:clamp(24px,4vw,34px)}.guide-content .setnum{font:700 12px/1 var(--body);letter-spacing:.25em;background:#fff;color:var(--s);padding:5px 8px}.guide-content .seticon{font-size:26px;line-height:1}.guide-content .settag{margin-left:auto;font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.9}.guide-content .set .tw{border-color:var(--s)}.guide-content .set th{background:var(--s)}.guide-content .set td:first-child{font-weight:600;white-space:nowrap;background:#f9fafb}.guide-content .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:18px 0 24px;counter-reset:f}.guide-content .fstep{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 26px 14px 16px;background:var(--s);color:#fff;text-decoration:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}.guide-content .fstep:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}.guide-content .fstep b{font-size:22px;line-height:1}.guide-content .fstep span{font:700 11px/1 var(--body);letter-spacing:.2em;opacity:.85}.guide-content .fstep em{font:22px/1.1 var(--display);font-style:normal;text-transform:uppercase;color:#fff!important}.guide-content .fstep small{font-size:12px;opacity:.9}.guide-content .fstep:hover,.guide-content .fstep:focus-visible{filter:brightness(1.1)}
+
+@media (max-width:700px){
+.guide-content .flow{grid-template-columns:1fr 1fr;gap:6px}.guide-content .fstep,.guide-content .fstep:first-child{clip-path:none}}
+
+@media (max-width:520px){
+.guide-content .band,.guide-content .cover{margin-left:-16px;margin-right:-16px}.guide-content main{padding:0 16px 60px}}
+
+@media (prefers-reduced-motion:reduce){
+.guide-content *{transition:none!important}}
+.guide-content{max-width:960px;margin:0 auto}
+</style>
+<script src="/site.acce916b.js"></script>
+<script>(function(){
+var u=new URL(location.href);
+if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
+else if(u.searchParams.get('sos')==='0')try{localStorage.removeItem('phoenix-pt')}catch(e){}
+try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
+})();</script>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<nav class="top-bar" id="topBar"></nav>
+<nav class="guild-bar" id="guildBar"></nav>
+<script>initChrome()</script>
+<div class="site-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main">
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Guides<span class="sep">&rsaquo;</span>Paladin Holy Bulwark Compendium</nav>
+<div class="guide-content">
+<main>
+<section class="cover"><div class="kick">Phoenix Edition · Level 75 Era · Official-style Strategy Guide</div><h1>Paladin</h1><p>The holy bulwark compendium: Sentinel, Rampart, Cover and the enmity rules straight from the server code, the shield-block formula, a tank report for every classic camp, four gear sets, AF, Savage Blade and merits.</p><span class="seal">Built from Phoenix's server code</span></section>
+<h1 class="mast">PALADIN</h1>
+<h2>The Holy Bulwark Compendium — Phoenix Edition</h2>
+<p><em>Somebody has to stand in front. Make sure it's someone who can take it.</em></p>
+
+<nav class="toc"><b>CONTENTS</b><a href="#chapter-1">CHAPTER 1 · MEET THE PALADIN</a><a href="#chapter-2">CHAPTER 2 · BECOMING A PALADIN</a><a href="#chapter-3">CHAPTER 3 · CHOOSE YOUR SIDEKICK (SUBJOBS)</a><a href="#chapter-4">CHAPTER 4 · THE ARSENAL (SKILLS AND WEAPON SKILLS)</a><a href="#chapter-5">CHAPTER 5 · PALADIN MATH (HATE, BLOCKS AND SENTINEL)</a><a href="#chapter-6">CHAPTER 6 · THE ROAD TO 75 (LEVELING WALKTHROUGH)</a><a href="#chapter-7">CHAPTER 7 · THE ARMORY (GEAR PROGRESSION)</a><a href="#chapter-8">CHAPTER 8 · LEGENDARY QUESTS (ARTIFACT ARMOR)</a><a href="#chapter-9">CHAPTER 9 · MERITS AT 75 (ToAU RULES)</a><a href="#chapter-10">CHAPTER 10 · THE ENDGAME PALADIN</a><a href="#appendix-a">APPENDIX A · MACRO CHEAT SHEET</a><a href="#appendix-b">APPENDIX B · LEVEL-BY-LEVEL CHECKLIST</a><a href="#appendix-c">APPENDIX C · SOURCES</a></nav><h2>HOW TO USE THIS GUIDE</h2>
+<p>Most Paladin guides on the web describe the game after 2009: Reprisal, Majesty, Palisade, Enlight, Phalanx on Paladin, Atonement spam and level-99 Ochain builds. <strong>None of that is on Phoenix.</strong> This guide uses Phoenix's own server code (github.com/phoenixffxi/Phoenix) with its era-revert modules applied. Ability values, the enmity rules, the shield-block formula, skill caps, gear stats and drops all come from that code. Quest walkthroughs were read straight from the quest scripts and checked against BG Wiki, because the code can't tell you where an NPC stands.</p>
+<p>Look for these boxes:</p>
+<aside class="box legend">
+<ul>
+<li><strong>PRO TIP</strong> — technique that saves time, MP or a wipe</li>
+<li><strong>WARNING</strong> — a common way to die or waste gil</li>
+<li><strong>MONEY MAKER</strong> — gil on the side</li>
+<li><strong>FROM THE CODE</strong> — mechanics read straight from Phoenix's scripts</li>
+<li><strong>KNIGHT'S CHALLENGE</strong> — optional, harder goals</li>
+<li><strong>CHECKPOINT</strong> — what you should have before moving on</li>
+</ul>
+</aside>
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — three things this guide can't settle from the code.</strong></p>
+<ul>
+<li><strong>Sentinel with Valor Leggings.</strong> In the code the leggings push Sentinel's start to −100% damage, but the decay then overshoots and settles at −44% instead of −50% (Chapter 5). It's still better on average. If it behaves differently in game, the server has changed it.</li>
+<li><strong>Live server settings</strong> such as the enmity cap (30,000 by default) and resting MP aren't public. The numbers here are the code defaults.</li>
+<li><strong>Mob TP moves</strong> in the tank report come from the server's skill lists. They're right for each family, but individual mobs can have extras.</li>
+</ul>
+</aside>
+
+<h2>PALADIN AT A GLANCE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Main tank. Backup healer, puller, Raise for emergencies</td>
+</tr>
+<tr>
+<td><strong>Party rating</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st">★</span> — the safest tank of the era. Every party wants one</td>
+</tr>
+<tr>
+<td><strong>Solo rating</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st off">☆</span><span class="st off">☆</span> — Cure, Protect and a shield. Slow kills, but very hard to kill</td>
+</tr>
+<tr>
+<td><strong>Gil rating</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st off">☆</span><span class="st off">☆</span><span class="st off">☆</span> — tanking gear is expensive, and you don't farm fast</td>
+</tr>
+<tr>
+<td><strong>Difficulty</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st off">☆</span><span class="st off">☆</span> — simple buttons, real skill in timing them and holding hate through AoE</td>
+</tr>
+<tr>
+<td><strong>Main weapons</strong></td>
+<td>Sword (A+), Club (A), Staff (A), Shield (A+)</td>
+</tr>
+<tr>
+<td><strong>Key stats</strong></td>
+<td>HP, VIT, DEF, Enmity, MND (Cure)</td>
+</tr>
+<tr>
+<td><strong>Gear-up cost</strong></td>
+<td>Medium to 60. The enmity and damage-taken pieces at 70+ are the big spend</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="chapter-1"><span class="num">CHAPTER 1</span><h2 class="ch">MEET THE PALADIN</h2></header>
+<p><em>Other tanks dodge. You stand there and let it hit the shield.</em></p>
+<p>On Phoenix a PLD does four things, in this order of importance:</p>
+<ol>
+<li><strong>Hold hate.</strong> Flash, Provoke from /WAR, Shield Bash, Cure on your party. Enmity gear on top.</li>
+<li><strong>Take the hit.</strong> Sentinel, Rampart, Defense Bonus, a shield that blocks and absorbs, and more HP than anyone but a Galka Warrior.</li>
+<li><strong>Save the healer.</strong> Cover, Cure III and IV, Protect, Shell and Raise when the White Mage is down.</li>
+<li><strong>Add damage when it's safe.</strong> Savage Blade and Swift Blade close skillchains, and Spirits Within hits harder the more HP you have.</li>
+</ol>
+<h3>Job abilities on Phoenix (era-reverted)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Ability</th>
+<th>Recast</th>
+<th>What it does on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Invincible</strong> (2-hour)</td>
+<td>2:00:00</td>
+<td>Physical damage taken drops to zero for 30 seconds. Magic still hurts.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Holy Circle</strong></td>
+<td>10:00</td>
+<td>Party in range gets <strong>Undead Killer +15%</strong> for <strong>60 seconds</strong> (+5% if you're /PLD).</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Shield Bash</strong></td>
+<td>5:00</td>
+<td>Small hit and a <strong>Stun</strong> of about 4–6 seconds. Needs a shield. Big enmity.</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>Sentinel</strong></td>
+<td>5:00</td>
+<td><strong>Physical damage −90%</strong>, decaying to −50%, and <strong>Enmity +100</strong> for 30 seconds.</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>Cover</strong></td>
+<td>3:00</td>
+<td>Stand between a party member and the mob: melee hits on them hit you instead.</td>
+</tr>
+<tr>
+<td>62</td>
+<td><strong>Rampart</strong></td>
+<td>5:00</td>
+<td>Party in range: <strong>Defense +23</strong> and a magic barrier equal to your VIT, for 30 seconds.</td>
+</tr>
+<tr>
+<td>75</td>
+<td><strong>Fealty</strong> (merit)</td>
+<td>20:00</td>
+<td>60 seconds of immunity to enfeebling magic and status TP moves.</td>
+</tr>
+<tr>
+<td>75</td>
+<td><strong>Chivalry</strong> (merit)</td>
+<td>20:00</td>
+<td>Turns all your TP into MP. MND adds to it.</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — the era Rampart.</strong> Modern Rampart is a flat damage-taken reduction. Phoenix's era module (<code>modules/era/lua/globals/job_utils/paladin.lua</code>) puts back the pre-2020 version: every party member in range gets <strong>Defense + ((level − 1) ÷ 4 + 5)</strong> (that's +23 at 75) and a <strong>magic-damage barrier</strong> of <code>VIT × (1 + 0.5 × (members − 1))</code>. With 80 VIT and six people in range, each one absorbs <strong>280 magic damage</strong> before it touches their HP. It soaks magic before Stoneskin does. 30 seconds, 5-minute recast.</p>
+</aside>
+<!-- -->
+
+<aside class="box code">
+<p><strong>FROM THE CODE — era Holy Circle, Chivalry and Fealty.</strong> Holy Circle lasts <strong>60 seconds</strong> on a <strong>10-minute</strong> recast (the 2012 patch made it 3 minutes on 5), and the later "damage dealt/taken" bonus is removed, so it's purely Undead Killer. Chivalry and Fealty are back on <strong>20-minute</strong> recasts, and each merit rank after the first cuts <strong>2:30</strong> off. Chivalry gives <code>TP × 0.05 + 0.0015 × TP × MND</code> MP: at 100% TP and 65 MND that's about <strong>150 MP</strong>, at 300% TP about <strong>440 MP</strong>.</p>
+</aside>
+<h3>Job traits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Trait</th>
+<th>Value on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Undead Killer</td>
+<td>8% chance an undead mob freezes up instead of acting on you</td>
+</tr>
+<tr>
+<td>10 / 30 / 50 / 70</td>
+<td><strong>Defense Bonus</strong></td>
+<td>DEF +10 / +22 / +35 / +48</td>
+</tr>
+<tr>
+<td>20 / 40 / 60 / 75</td>
+<td>Resist Sleep</td>
+<td>+10 / +15 / +20 / +25</td>
+</tr>
+<tr>
+<td>25 / 50 / 75</td>
+<td><strong>Shield Mastery</strong></td>
+<td>+10 / +20 / +30 TP (1–3%) every time you block</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>Auto Refresh</strong></td>
+<td>+1 MP every tick</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Iron Will, Guardian (merit)</td>
+<td>Spell interruption down during Rampart; Sentinel loses less enmity when you're hit</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What's NOT on Phoenix</h3>
+<aside class="box warn">
+<p><strong>WARNING — skip these sections of any modern guide.</strong> Phoenix runs pre-Wings of the Goddess, and the server switches off content by expansion tag.</p>
+<ul>
+<li><strong>Reprisal, Divine Emblem, Sepulcher, Palisade, Majesty, Intervene</strong> — later expansions. Not in your ability list.</li>
+<li><strong>Enlight, Phalanx and Crusade on Paladin</strong> — later. You have no Phalanx of your own; ask the Red Mage for Phalanx II.</li>
+<li><strong>Max HP Boost trait</strong> — tagged Seekers of Adoulin. Your HP comes from your race, gear and merits only.</li>
+<li><strong>Atonement and Burtgang</strong> — the mythic. There's no source for it on Phoenix.</li>
+<li><strong>Ochain, Aegis rework, Priwen, Srivatsa</strong> — later shields. Aegis exists in its original relic form (Chapter 7).</li>
+<li><strong>ZNM gear</strong> (Simba Buckler, Ritterhentzes, Legion Scutum, Muse Tariqah) — Phoenix hides the ZNM pop NPCs. See "Not on Phoenix" in Chapter 7.</li>
+<li><strong>Einherjar gear</strong> (Ritter Gorget, Valhalla set) — Phoenix hides the Einherjar NPC in Nashmau.</li>
+<li><strong>/RUN, /DNC, /SCH</strong> subjobs — those jobs don't exist yet.</li>
+</ul>
+</aside>
+<h3>Base stats at 75 by race (PLD75 / WAR37, no gear, no merits)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Race</th>
+<th>HP</th>
+<th>MP</th>
+<th>STR</th>
+<th>VIT</th>
+<th>MND</th>
+<th>CHR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hume</td>
+<td>1236</td>
+<td>342</td>
+<td>72</td>
+<td>70</td>
+<td>64</td>
+<td>65</td>
+</tr>
+<tr>
+<td>Elvaan</td>
+<td>1327</td>
+<td>266</td>
+<td>77</td>
+<td>73</td>
+<td>69</td>
+<td>65</td>
+</tr>
+<tr>
+<td>Tarutaru</td>
+<td>1040</td>
+<td>525</td>
+<td>66</td>
+<td>67</td>
+<td>61</td>
+<td>65</td>
+</tr>
+<tr>
+<td>Mithra</td>
+<td>1236</td>
+<td>342</td>
+<td>69</td>
+<td>67</td>
+<td>61</td>
+<td>59</td>
+</tr>
+<tr>
+<td>Galka</td>
+<td><strong>1448</strong></td>
+<td>143</td>
+<td>75</td>
+<td><strong>77</strong></td>
+<td>64</td>
+<td>59</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — every race tanks.</strong> Galka has the most HP and VIT (Rampart's barrier, Cover duration), but only 143 MP, which is barely four Flashes. Elvaan has the best mix: lots of HP, the best MND for Cure, and STR for Savage Blade. A Tarutaru Paladin gives up 400 HP and gets nearly four times the MP. That's a real trade: more Cures and Flashes, fewer hits before you drop.</p>
+</aside>
+<!-- -->
+
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Sentinel, Rampart and Cover are your three big buttons. Learn when each one matters.</li>
+<li>Rampart is the old version on Phoenix: party Defense and a magic barrier.</li>
+<li>No Reprisal, no Phalanx, no Max HP Boost. Plan around it.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-2"><span class="num">CHAPTER 2</span><h2 class="ch">BECOMING A PALADIN</h2></header>
+<p><em>Three tests from the Knights of San d'Oria, and the king's own shield at the end.</em></p>
+<p>Paladin is an advanced job. The unlock is a three-quest chain from <strong>Balasiel</strong> in <strong>Southern San d'Oria</strong> (near the West Gate). Any nation can do it.</p>
+<h3>Step 1 · A Squire's Test (any level)</h3>
+<ol>
+<li>Talk to <strong>Balasiel</strong> in Southern San d'Oria and accept.</li>
+<li>Bring him a <strong>Revival Tree Root</strong>. The undead in <strong>King Ranperre's Tomb</strong> drop them, and so do skeletons in most zones. The Auction House usually has them cheap.</li>
+<li>Trade the root to Balasiel. <strong>Reward:</strong> a <strong>Spatha</strong> and the title <em>Knight in Training</em>.</li>
+</ol>
+<h3>Step 2 · A Squire's Test II (level 10+)</h3>
+<ol>
+<li>Talk to Balasiel again at level 10 or higher.</li>
+<li>Go to <strong>Ordelle's Caves</strong> (south of La Theine Plateau). Touch the <strong>pool</strong> (<code>!pos -94 1 273</code>), then reach the <strong>stalactite drip</strong> (<code>!pos -139 0 264</code>) <strong>within 30 seconds</strong> for the <em>Stalactite Dew</em>.</li>
+<li>Return to Balasiel. <strong>Reward:</strong> the <em>Squire Certificate</em> key item.</li>
+</ol>
+<aside class="box code">
+<p><strong>FROM THE CODE — the 30-second dash.</strong> Touching the pool starts a 30-second timer; the drip only gives you the dew if you reach it before it runs out (<code>scripts/quests/sandoria/A_Squires_Test_II.lua</code>). If it "slips through your fingers", go back to the pool and try again. Sneak and Invisible help: the caves have bats and Goblins.</p>
+</aside>
+<h3>Step 3 · A Knight's Test (level 30+)</h3>
+<ol>
+<li>Talk to <strong>Balasiel</strong> at level 30+. You get the <em>Book of Tasks</em>.</li>
+<li>Talk to <strong>Cahaurme</strong> and <strong>Baunise</strong> in Southern San d'Oria for the <em>Book of the East</em> and <em>Book of the West</em>.</li>
+<li>Go to <strong>Davoi</strong> and check the <strong>Disused Well</strong> (<code>!pos -221 2 -293</code>) with both books for the <em>Knight's Soul</em>.</li>
+<li>Return to Balasiel. <strong>Reward:</strong> Paladin unlocked, a <strong>Kite Shield</strong> and the title <em>Tried and Tested Knight</em>.</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — Davoi at 30.</strong> The Orcs in Davoi aggro by sight and the well is deep inside. Bring Sneak and Invisible, or a friend. If you're doing this on a level-30 Warrior, you'll want both.</p>
+</aside>
+<h3>Your first shopping list (levels 1–20)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Item</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td><strong>Spatha</strong> (your reward) → Degen / Tuck</td>
+<td>One-handed swords. Swords are your best weapon skill</td>
+</tr>
+<tr>
+<td>Sub</td>
+<td><strong>Kite Shield</strong> (your reward)</td>
+<td>A kite shield's block chance starts at 45% and moves with your shield skill; a blocked hit loses about half its damage. Keep it until 28+</td>
+</tr>
+<tr>
+<td>Head/body/hands/legs/feet</td>
+<td>Brass or Bronze +1 set</td>
+<td>Cheap crafted defense</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td>Bounding Boots (Lv7)</td>
+<td>Leaping Lizzy NM in South Gustaberg</td>
+</tr>
+<tr>
+<td>Spells</td>
+<td>Cure (5), Banish (7), Protect (10)</td>
+<td>White Magic scrolls from any nation's magic shop</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — level Paladin from 1 on a Warrior's back.</strong> The unlock needs a level-30 job. If that job is Warrior, you've already got /WAR leveled for Provoke at 18. That's the classic Paladin subjob.</p>
+</aside>
+<!-- -->
+
+<aside class="box check">
+<p><strong>CHECKPOINT — level 18</strong></p>
+<ul>
+<li>Subjob quest done (Chapter 3), /WAR at least 10 for Provoke.</li>
+<li>Cure, Banish and Protect scrolls learned.</li>
+<li>A shield in your sub slot, always.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-3"><span class="num">CHAPTER 3</span><h2 class="ch">CHOOSE YOUR SIDEKICK (SUBJOBS)</h2></header>
+<p><em>Your subjob is a second enmity tool. Pick the one you'll press most.</em></p>
+<p>Unlock subjobs at 18 with <em>The Old Lady</em> (starts in Mhaura) or <em>Elder Memories</em> (starts in Selbina). Both are in Phoenix's quest scripts; any nation can do either.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sub</th>
+<th>You get at 37</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>/WAR</strong></td>
+<td><strong>Provoke</strong>, Berserk, Defender, Warcry, Double Attack, Attack Bonus</td>
+<td><strong>Default. Every level.</strong> Provoke is your second enmity button on its own timer</td>
+</tr>
+<tr>
+<td><strong>/NIN</strong></td>
+<td>Utsusemi: Ichi (Ni at 74), Dual Wield II, Evasion Bonus</td>
+<td>Mobs that hit hard and often. Shadows mean many hits do nothing at all. Weaker hate than /WAR</td>
+</tr>
+<tr>
+<td><strong>/WHM</strong></td>
+<td>Cure III, Protectra, Raise, -na spells, Erase at 64</td>
+<td>Soloing, or a party with a weak healer. More MP</td>
+</tr>
+<tr>
+<td><strong>/RDM</strong></td>
+<td>Refresh (RDM 41 = your 82, so no), Phalanx at 66, Fast Cast</td>
+<td>Mostly for Phalanx after 66 and Fast Cast. Rare</td>
+</tr>
+<tr>
+<td><strong>/BLU</strong></td>
+<td>Cocoon (DEF up), Healing Breeze, Sheep Song, Power Attack</td>
+<td>A Treasures of Aht Urhgan option. Interesting, never standard</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — why /WAR.</strong> Provoke adds a fixed <strong>1,800 volatile enmity</strong> on a 30-second recast, and your enmity gear multiplies it. Flash is <strong>180 cumulative + 1,280 volatile</strong> on a 45-second recast. Two buttons on two timers means you always have one ready when a mage over-cures.</p>
+</aside>
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — /NIN shadows and your shield.</strong> A hit that takes a shadow never reaches your shield, so you don't block it and don't get Shield Mastery TP. That's fine: a hit that does nothing beats a blocked hit every time.</p>
+</aside>
+<h3>When you're the sub: /PLD on other jobs</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sub level</th>
+<th>They get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Holy Circle (5% Undead Killer), Cure, Undead Killer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Protect, Defense Bonus +10</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Shield Bash</strong> (damage divided by 2.5 off-main), Cure II at 17</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Shell, Resist Sleep</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Shield Mastery (TP on block)</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>Sentinel</strong> (Enmity +50 when not main PLD), Cure III, Protect II, Defense Bonus +22</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>Cover</strong>, Auto Refresh</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>/WAR from 18 to 75. Provoke is the reason.</li>
+<li>/NIN for hard-hitting mobs where shadows are worth more than hate.</li>
+<li>/WHM for soloing and backup healing.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-4"><span class="num">CHAPTER 4</span><h2 class="ch">THE ARSENAL (SKILLS AND WEAPON SKILLS)</h2></header>
+<p><em>A sword in one hand, a shield in the other. Everything else is a bonus.</em></p>
+<h3>Your skills at 75 (era caps)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Grade</th>
+<th>Cap at 75</th>
+<th>Reaches 200 at</th>
+<th>Reaches 240 at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sword</strong></td>
+<td><strong>A+</strong></td>
+<td><strong>276</strong></td>
+<td>Lv60</td>
+<td>Lv65</td>
+</tr>
+<tr>
+<td><strong>Shield</strong></td>
+<td><strong>A+</strong></td>
+<td><strong>276</strong></td>
+<td>Lv60</td>
+<td>Lv65</td>
+</tr>
+<tr>
+<td>Club</td>
+<td>A</td>
+<td>269</td>
+<td>Lv60</td>
+<td>Lv66</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>A</td>
+<td>269</td>
+<td>Lv60</td>
+<td>Lv66</td>
+</tr>
+<tr>
+<td><strong>Divine Magic</strong></td>
+<td>B+</td>
+<td>256</td>
+<td>Lv62</td>
+<td>Lv68</td>
+</tr>
+<tr>
+<td>Great Sword</td>
+<td>B</td>
+<td>250</td>
+<td>Lv62</td>
+<td>Lv69</td>
+</tr>
+<tr>
+<td>Healing Magic</td>
+<td>C</td>
+<td>225</td>
+<td>Lv65</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Evasion, Parry</td>
+<td>C</td>
+<td>225</td>
+<td>Lv65</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dagger</td>
+<td>C−</td>
+<td>220</td>
+<td>Lv65</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Enhancing Magic</td>
+<td>D</td>
+<td>210</td>
+<td>Lv70</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Polearm</td>
+<td>E</td>
+<td>200</td>
+<td>Lv75</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — where the caps come from.</strong> Phoenix's era override of <code>data/skills.yaml</code> sets Paladin's Sword and Shield to A+, Club and Staff to A, Divine to B+. The cap curve is the classic one. Divine Magic B+ is why your Flash lands: Flash is a Divine spell, and its accuracy comes from Divine skill.</p>
+</aside>
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — skill your shield on purpose.</strong> Shield skill only rises when you block. Between parties, fight easy mobs with your shield on and no /NIN shadows. A shield 30 points under cap blocks about 7% less often (Chapter 5).</p>
+</aside>
+<h3>Sword weapon skills (era values)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>WS</th>
+<th>Skill</th>
+<th>Hits</th>
+<th>fTP at 100 / 200 / 300%</th>
+<th>Stat mods</th>
+<th>Skillchain</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast Blade</td>
+<td>5</td>
+<td>2</td>
+<td>1.0 / 1.5 / 2.0</td>
+<td>STR 20%, DEX 20%</td>
+<td>Scission</td>
+<td></td>
+</tr>
+<tr>
+<td>Burning Blade</td>
+<td>30</td>
+<td>magic</td>
+<td>1.0 / 2.0 / 2.5</td>
+<td>STR 20%, INT 20%</td>
+<td>Liquefaction</td>
+<td>Fire damage</td>
+</tr>
+<tr>
+<td>Red Lotus Blade</td>
+<td>50</td>
+<td>magic</td>
+<td>1.0 / 2.375 / 3.0</td>
+<td>STR 30%, INT 20%</td>
+<td>Liquefaction, Detonation</td>
+<td>Fire damage</td>
+</tr>
+<tr>
+<td>Flat Blade</td>
+<td>75</td>
+<td>1</td>
+<td>1.0</td>
+<td>STR 30%</td>
+<td>Impaction</td>
+<td>Stun</td>
+</tr>
+<tr>
+<td>Shining Blade</td>
+<td>100</td>
+<td>magic</td>
+<td>1.0 / 2.0 / 2.5</td>
+<td>STR 20%, MND 20%</td>
+<td>Scission</td>
+<td>Light damage</td>
+</tr>
+<tr>
+<td>Seraph Blade</td>
+<td>125</td>
+<td>magic</td>
+<td>1.0 / 2.5 / 3.0</td>
+<td>STR 30%, MND 30%</td>
+<td>Scission</td>
+<td>Light damage, uses your MND</td>
+</tr>
+<tr>
+<td>Circle Blade</td>
+<td>150</td>
+<td>1</td>
+<td>1.0</td>
+<td>STR 35%</td>
+<td>Reverberation, Impaction</td>
+<td>Hits everything around the target</td>
+</tr>
+<tr>
+<td><strong>Spirits Within</strong></td>
+<td>175</td>
+<td>—</td>
+<td>a share of your <strong>current HP</strong></td>
+<td>—</td>
+<td>none</td>
+<td>More HP, more damage. Ignores defense</td>
+</tr>
+<tr>
+<td>Vorpal Blade</td>
+<td>200</td>
+<td>4</td>
+<td>1.0</td>
+<td>STR 30%</td>
+<td>Scission, Impaction</td>
+<td>Crit chance 15 / 30 / 50% with TP</td>
+</tr>
+<tr>
+<td><strong>Swift Blade</strong></td>
+<td>225</td>
+<td>3</td>
+<td>1.5 / 1.5 / 1.5</td>
+<td>STR 30%, MND 30%</td>
+<td><strong>Gravitation</strong></td>
+<td>Paladin main job only. TP raises accuracy, not damage. No quest. Sword 225 = level 60</td>
+</tr>
+<tr>
+<td><strong>Savage Blade</strong></td>
+<td>240</td>
+<td>2</td>
+<td>1.0 / 1.75 / 3.5</td>
+<td>STR 30%, <strong>MND 50%</strong></td>
+<td>Fragmentation, Scission</td>
+<td>Quest <em>Old Wounds</em>. Main job only. You need the level-71 Sapara of Trials, so level 71</td>
+</tr>
+<tr>
+<td>Knights of the Round</td>
+<td>relic</td>
+<td>1</td>
+<td>3.0 / 3.0 / 3.0</td>
+<td>STR 40%, MND 40%</td>
+<td>Light, Fusion</td>
+<td>Excalibur only</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Club and staff weapon skills worth knowing</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>WS</th>
+<th>Skill</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seraph Strike</td>
+<td>40</td>
+<td>Light magic damage, STR 30% / MND 30%. Your best early club WS</td>
+</tr>
+<tr>
+<td>True Strike</td>
+<td>175</td>
+<td>One big hit, always a critical, STR 50%</td>
+</tr>
+<tr>
+<td><strong>Judgment</strong></td>
+<td>200</td>
+<td>fTP 2.0 / 2.5 / <strong>4.0</strong>, STR 32% / MND 32%, Impaction. Strong with a club</td>
+</tr>
+<tr>
+<td>Black Halo</td>
+<td>230</td>
+<td>Quest <em>Orastery Woes</em> (Windurst). Main job only. Needs the level-71 Club of Trials, so level 71</td>
+</tr>
+<tr>
+<td>Retribution</td>
+<td>230</td>
+<td>Staff. Quest <em>Blood and Glory</em> (Windurst). Main job only. Needs the level-71 Pole of Trials</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — Spirits Within is a hate tool.</strong> It doesn't care about the mob's defense or your attack, just your current HP and TP. A Galka Paladin at full HP with 300% TP throws a big, reliable number, and all that damage turns into enmity. Use it when a DD gets too close to hate.</p>
+</aside>
+<h3>Skillchains that matter</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opener → Closer</th>
+<th>Skillchain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Savage Blade → Decimation / Mistral Axe / Tachi: Kasha / Wheeling Thrust</td>
+<td><strong>Light</strong></td>
+</tr>
+<tr>
+<td>Decimation / Mistral Axe / Tachi: Kasha → Savage Blade</td>
+<td><strong>Light</strong></td>
+</tr>
+<tr>
+<td>Swift Blade → Spinning Slash / Ground Strike (anything with Distortion)</td>
+<td><strong>Darkness</strong></td>
+</tr>
+<tr>
+<td>Vorpal Blade (Impaction) → anything with Liquefaction</td>
+<td>Liquefaction (fire)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Sword A+ and Shield A+: keep both near cap.</li>
+<li>Swift Blade at 60, no quest. Savage Blade at 71 with <em>Old Wounds</em>.</li>
+<li>Divine B+ is why Flash lands.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-5"><span class="num">CHAPTER 5</span><h2 class="ch">PALADIN MATH (HATE, BLOCKS AND SENTINEL)</h2></header>
+<p><em>Tanking is arithmetic. Here's the arithmetic.</em></p>
+<h3>How enmity works on Phoenix</h3>
+<p>Every mob keeps two numbers for each player:</p>
+<ul>
+<li><strong>Cumulative enmity (CE)</strong> stays until something removes it.</li>
+<li><strong>Volatile enmity (VE)</strong> fades by <strong>60 points every second</strong>.</li>
+</ul>
+<p>The mob attacks whoever has the highest CE + VE. Both are capped at <strong>30,000</strong> each (the default <code>ENMITY_CAP</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>CE</th>
+<th>VE</th>
+<th>Recast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flash</strong> (25 MP, 0.5 s cast)</td>
+<td>180</td>
+<td><strong>1,280</strong></td>
+<td>45 s</td>
+</tr>
+<tr>
+<td><strong>Provoke</strong> (/WAR)</td>
+<td>—</td>
+<td><strong>1,800</strong></td>
+<td>30 s</td>
+</tr>
+<tr>
+<td><strong>Shield Bash</strong></td>
+<td>1</td>
+<td>900, plus the damage it does</td>
+<td>5:00</td>
+</tr>
+<tr>
+<td><strong>Sentinel</strong></td>
+<td>1</td>
+<td>1,800</td>
+<td>5:00</td>
+</tr>
+<tr>
+<td><strong>Rampart</strong></td>
+<td>1</td>
+<td>300</td>
+<td>5:00</td>
+</tr>
+<tr>
+<td><strong>Cure</strong> on a level-75 player</td>
+<td>0.73 × HP healed</td>
+<td><strong>4.4 × HP healed</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — Cure is a hate spell.</strong> Cure enmity is <code>40 ÷ M × HP healed</code> cumulative and <code>240 ÷ M × HP healed</code> volatile, where M is 55 for a level-75 target (<code>src/map/utils/battleutils.cpp</code>, <code>GetEnmityModCure</code>). So a 400-HP Cure IV gives about <strong>290 CE and 1,745 VE</strong>: more than a Flash. Cure the person who's actually hurt and you hold hate <em>and</em> save them.</p>
+</aside>
+<!-- -->
+
+<aside class="box code">
+<p><strong>FROM THE CODE — getting hit costs you hate.</strong> Every hit you take removes <code>1,800 × damage ÷ your max HP</code> from your cumulative enmity (<code>UpdateEnmityFromAttack</code>). A 300-damage hit on a 1,400-HP Paladin costs 386 CE. That's why <strong>max HP is an enmity stat</strong>, and why the <strong>Guardian</strong> merit (less loss during Sentinel) is worth having.</p>
+</aside>
+<h3>Enmity gear and its cap</h3>
+<p>Each point of <strong>Enmity+</strong> gear multiplies all the enmity you generate by 1%. The total bonus is <strong>capped at +100%</strong> (and at −50%).</p>
+<aside class="box code">
+<p><strong>FROM THE CODE — Sentinel fills the cap by itself.</strong> On a main-job Paladin, Sentinel adds <strong>Enmity +100</strong> for 30 seconds (<code>scripts/effects/sentinel.lua</code>). The bonus caps at +100 (<code>CalculateEnmityBonus</code>), so <strong>while Sentinel is up, your enmity gear does nothing.</strong> Swap to your damage-taken set during Sentinel instead. Your enmity set is for the other 4½ minutes.</p>
+</aside>
+<h3>Sentinel, tick by tick</h3>
+<figure class="curechart sent"><svg viewBox="0 0 760 330" role="img" aria-label="Sentinel physical damage reduction over 30 seconds, with and without Valor Leggings"><line class="gl" x1="60" x2="740" y1="270" y2="270"/><text class="ct" x="52" y="274" text-anchor="end">0%</text><line class="gl" x1="60" x2="740" y1="210" y2="210"/><text class="ct" x="52" y="214" text-anchor="end">−25%</text><line class="gl" x1="60" x2="740" y1="150" y2="150"/><text class="ct" x="52" y="154" text-anchor="end">−50%</text><line class="gl" x1="60" x2="740" y1="90" y2="90"/><text class="ct" x="52" y="94" text-anchor="end">−75%</text><line class="gl" x1="60" x2="740" y1="30" y2="30"/><text class="ct" x="52" y="34" text-anchor="end">−100%</text><text class="ct" x="60" y="288" text-anchor="middle">0s</text><text class="ct" x="196" y="288" text-anchor="middle">6s</text><text class="ct" x="332" y="288" text-anchor="middle">12s</text><text class="ct" x="468" y="288" text-anchor="middle">18s</text><text class="ct" x="604" y="288" text-anchor="middle">24s</text><text class="ct" x="740" y="288" text-anchor="middle">30s</text><path class="sa" d="M60,54 H128 V73 H196 V92 H264 V112 H332 V131 H400 V150 H468 V150 H536 V150 H604 V150 H672 V150 H740 V150" fill="none" stroke-width="3"/><path class="sb" d="M60,30 H128 V49 H196 V68 H264 V88 H332 V107 H400 V126 H468 V145 H536 V164 H604 V164 H672 V164 H740 V164" fill="none" stroke-width="3"/><line x1="60" x2="740" y1="150" y2="150" stroke="#1d2333" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="460" y="8" width="14" height="4" class="lsa"/><text class="lg" x="480" y="14">Sentinel</text><rect x="570" y="8" width="14" height="4" class="lsb"/><text class="lg" x="590" y="14">+ Valor Leggings</text></svg><figcaption>Sentinel's physical damage reduction, every 3-second tick, from <code>scripts/effects/sentinel.lua</code>. Plain Sentinel holds at −50% from 15 seconds on. With Valor Leggings it starts at −100% but overshoots to −44%. Averaged over 30 seconds: −62% plain, −66% with the leggings.</figcaption></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Plain Sentinel</th>
+<th>With Valor Leggings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damage taken −% at 0 s</td>
+<td>−90%</td>
+<td>−100%</td>
+</tr>
+<tr>
+<td>Drops by</td>
+<td>8 points every 3 s</td>
+<td>8 points every 3 s</td>
+</tr>
+<tr>
+<td>Settles at</td>
+<td><strong>−50%</strong> (after 15 s)</td>
+<td><strong>−44%</strong> (after 21 s)</td>
+</tr>
+<tr>
+<td>Average over 30 s</td>
+<td>−62%</td>
+<td>−66%</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — Sentinel stacks on top of your gear.</strong> Sentinel uses a separate, uncapped "physical damage taken" modifier. Your gear's damage-taken total is capped at −50%, and the two multiply. With −30% gear and Sentinel at −50%, a 400-damage hit does 400 × 0.5 × 0.7 = <strong>140</strong>.</p>
+</aside>
+<h3>Shields: block chance and absorption</h3>
+<aside class="box code">
+<p><strong>FROM THE CODE — the block formula.</strong> <code>scripts/combat/physical_utilities.lua</code>: <strong>block chance = shield-size base + (your Shield skill − the mob's weapon skill) × 0.2325</strong>, held between 5% and 100%. A blocked hit loses its <strong>absorption</strong> percentage: <code>shield DEF ÷ 2 + the size bonus</code> (<code>src/map/items/item_equipment.cpp</code>).</p>
+</aside>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Shield size</th>
+<th>Block base</th>
+<th>Absorb bonus</th>
+<th>Example</th>
+<th>Absorbs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buckler</td>
+<td><strong>55%</strong></td>
+<td>22%</td>
+<td>Spiked Buckler (DEF 15)</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>Round</td>
+<td>40%</td>
+<td>40%</td>
+<td>Round Shield +1 (DEF 10)</td>
+<td>45%</td>
+</tr>
+<tr>
+<td><strong>Kite</strong></td>
+<td>45%</td>
+<td>50%</td>
+<td><strong>Koenig Shield</strong> (DEF 22)</td>
+<td><strong>61%</strong></td>
+</tr>
+<tr>
+<td><strong>Tower</strong></td>
+<td>30%</td>
+<td><strong>55%</strong></td>
+<td>Tower Shield +1 (DEF 19)</td>
+<td>64%</td>
+</tr>
+<tr>
+<td>Aegis (relic)</td>
+<td>50%</td>
+<td>55%</td>
+<td>Aegis (DEF 40)</td>
+<td><strong>75%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What that means:</strong> a level-75 mob has roughly the same weapon skill as your capped shield, so your block chance is close to the base number. Every 10 points of Shield skill over the mob's weapon skill adds about 2.3%.</p>
+<aside class="box tip">
+<p><strong>PRO TIP — kite for tanking, buckler for blocks.</strong> A kite shield blocks a bit less than a buckler but takes off twice as much per block. For a tank, the <strong>kite</strong> wins: Koenig/Kaiser also add VIT, CHR and Enmity +3/+4. Tower shields absorb most but block least; they're for the mob that only hits a few times, very hard.</p>
+</aside>
+<h3>Cover, Rampart, Holy Circle and Shield Bash</h3>
+<ul>
+<li><strong>Cover.</strong> You must be within melee range of the mob, closer to it than your Cover target, and <strong>in a straight line between them</strong> (<code>GetCoverAbilityUser</code> in <code>battleutils.cpp</code>). Duration is <strong>15 s + (your VIT + MND − 2 × their VIT) ÷ 4</strong>, up to +15 s, plus 4 s per Cover merit and +5 s from the Gallant Coronet. Cover only takes <strong>melee</strong> hits for them, unless you wear the <strong>Gallant Coronet</strong>, which adds magic and ranged.</li>
+<li><strong>Rampart.</strong> +23 DEF and a VIT-based magic barrier for everyone in range (Chapter 1). Use it <strong>before</strong> the mob's big AoE, not after.</li>
+<li><strong>Holy Circle.</strong> Undead Killer +15%: undead mobs have a 15% chance to freeze up instead of acting on your party. Only worth pressing against undead (Eldieme, Garlaige's ghosts, Dynamis).</li>
+<li><strong>Shield Bash.</strong> Damage is <code>level × 0.28</code> (21 at 75) plus gear bonuses (Valor Gauntlets +10, Knightly Earring +10). The stun lasts about <strong>4.2–6.2 seconds</strong>. Use it to stop a spell or a TP move: it's on a 5-minute timer, so save it for the one that matters.</li>
+</ul>
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Cure is real hate. Flash and Provoke are your timers.</li>
+<li>Enmity gear is capped at +100%, and Sentinel alone hits that cap.</li>
+<li>Kite shield, capped Shield skill, and a lot of HP.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-6"><span class="num">CHAPTER 6</span><h2 class="ch">THE ROAD TO 75 (LEVELING WALKTHROUGH)</h2></header>
+<p><em>The same camps as everyone. You're the one standing in front.</em></p>
+<h2>THE TANK REPORT</h2>
+<p>For every classic camp in the project's leveling-camps guide, this table shows how the main mobs take your damage, whether Flash and Shield Bash land, and which TP moves will hurt the tank. Read from Phoenix's mob data (<code>data/ecosystems.yaml</code> and the mob skill lists). "—" means normal damage. <strong>✓</strong> = normal, <strong>½</strong> = the mob resists (expect partial or failed stuns and Flashes).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Camp</th>
+<th>Mob</th>
+<th>Family</th>
+<th>Sword (slash)</th>
+<th>Club (blunt)</th>
+<th>Flash / Banish</th>
+<th>Shield Bash stun</th>
+<th>Watch for (TP moves)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Hill Lizard</td>
+<td>lizard</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Baleful Gaze); Silence (Brain Crush); Stun (Tail Blow)</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Damselfly</td>
+<td>fly</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Brutal Sheep</td>
+<td>sheep</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Sleep (Sheep Song (AoE))</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Snipper</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Beach Pugil</td>
+<td>pugil</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Thread Leech</td>
+<td>leech</td>
+<td>—</td>
+<td>×0.75</td>
+<td>✓</td>
+<td>✓</td>
+<td>Stun (Suction)</td>
+</tr>
+<tr>
+<td>13-16</td>
+<td>Buburimu Peninsula</td>
+<td>Carnivorous Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14-21</td>
+<td>Korroloka / Qufim worms</td>
+<td>Land Worm</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Silence (Sound Vacuum)</td>
+</tr>
+<tr>
+<td>18-21</td>
+<td>Sauromugue Champaign</td>
+<td>Diving Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Land Worm</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Silence (Sound Vacuum)</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Clipper</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Greater Pugil</td>
+<td>pugil</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20-25</td>
+<td>Yhoator Jungle</td>
+<td>Yhoator Mandragora</td>
+<td>mandragora</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24-27</td>
+<td>Yuhtunga Jungle</td>
+<td>Yuhtunga Mandragora</td>
+<td>mandragora</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Sleep (Dream Flower (AoE))</td>
+</tr>
+<tr>
+<td>24-27</td>
+<td>Yuhtunga Jungle</td>
+<td>Goblin Smithy</td>
+<td>goblin</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Catoblepas</td>
+<td>dhalmel</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Silence (Cold Stare (AoE))</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Eft</td>
+<td>eft</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Dispel (Geist Wall (AoE)); Stun (Numbing Noise (AoE))</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Raven</td>
+<td>bird</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Stun (Damnation Dive (AoE))</td>
+</tr>
+<tr>
+<td>30-35</td>
+<td>Eastern Altepa</td>
+<td>Sand Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Fortalice Bats</td>
+<td>flock bat</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Citadel Bats</td>
+<td>flock bat</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Warden Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-37</td>
+<td>Eldieme Necropolis</td>
+<td>Gazer</td>
+<td>hecteyes</td>
+<td>—</td>
+<td>×0.75</td>
+<td>✓</td>
+<td>✓</td>
+<td>Paralyze (Hex Eye (AoE))</td>
+</tr>
+<tr>
+<td>34-44</td>
+<td>Attohwa Chasm</td>
+<td>Ogrefly</td>
+<td>fly</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>34-44</td>
+<td>Attohwa Chasm</td>
+<td>Master Coeurl</td>
+<td>coeurl</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Paralyze (Blaster); Silence (Chaotic Eye)</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Worker Crawler CN</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Nest Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Rumble Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Soldier Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>38-41</td>
+<td>Gustav Tunnel</td>
+<td>Hawker</td>
+<td>fly</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Helm Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Antican Hastatus</td>
+<td>antica</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Sand Trap (AoE)); Silence (Jamming Wave (AoE))</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Antican Princeps</td>
+<td>antica</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Sand Trap (AoE)); Silence (Jamming Wave (AoE))</td>
+</tr>
+<tr>
+<td>52-55</td>
+<td>Kuftal Tunnel</td>
+<td>Robber Crab</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-58</td>
+<td>Wajaom Woodlands</td>
+<td>Lesser Colibri</td>
+<td>colibri</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-60</td>
+<td>Bhaflau Thickets</td>
+<td>Aht Urhgan Attercop</td>
+<td>spider</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-60</td>
+<td>Bhaflau Thickets</td>
+<td>Lesser Colibri</td>
+<td>colibri</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>55-60</td>
+<td>Caedarva Mire</td>
+<td>Marsh Murre</td>
+<td>bird</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60-65</td>
+<td>Kuftal Tunnel</td>
+<td>Sand Lizard</td>
+<td>lizard</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60-65</td>
+<td>Kuftal Tunnel</td>
+<td>Kuftal Digger</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Puk M</td>
+<td>puk</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Dispel (Ill Wind (AoE))</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Carpophagous Puk</td>
+<td>puk</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Hunting Raptor</td>
+<td>raptor</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Stun (Scythe Tail)</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Ziz</td>
+<td>cockatrice</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>½</td>
+<td>Petrify (Baleful Gaze); Silence (Sound Vacuum (AoE))</td>
+</tr>
+<tr>
+<td>67-75</td>
+<td>Caedarva Mire</td>
+<td>Heraldic Imp CM</td>
+<td>imp</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Amnesia (Abrasive Tantara (AoE)); Silence (Deafening Tantara (AoE))</td>
+</tr>
+<tr>
+<td>67-75</td>
+<td>Caedarva Mire</td>
+<td>Spongilla Fly</td>
+<td>fly</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Ebony Pudding</td>
+<td>flan</td>
+<td>×0.75</td>
+<td>×0.625</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Hilltroll Warrior</td>
+<td>troll</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Rock Smash)</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Hilltroll Paladin</td>
+<td>troll</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Rock Smash)</td>
+</tr>
+<tr>
+<td>72-75</td>
+<td>Lufaise Meadows</td>
+<td>Abraxas</td>
+<td>greater bird</td>
+<td>×0.75</td>
+<td>×0.75</td>
+<td>½</td>
+<td>½</td>
+<td>Stun (Dread Dive)</td>
+</tr>
+<tr>
+<td>72-75</td>
+<td>Lufaise Meadows</td>
+<td>Tavnazian Ram</td>
+<td>ram</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>Petrify (Petribreath (AoE))</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — reading the report.</strong> Nearly every camp takes normal damage from your sword, and Flash and Shield Bash land everywhere except the odd ½. The column that matters is <strong>Watch for</strong>. <strong>Silence</strong> stops Flash and Cure, so carry Echo Drops. <strong>Petrify</strong> and <strong>Stun</strong> stop everything, so that's when the healer needs to step in. <strong>Sleep</strong> is mostly an AoE on your party, and the mob comes looking for whoever it lands near.</p>
+</aside>
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — the silence camps.</strong> Land Worms (Korroloka, Qufim), Catoblepas (Bibiki Bay), Master Coeurls (Attohwa), Anticans (Quicksand Caves), Ziz (Mamook) and Heraldic Imps (Caedarva) can all silence you. A silenced Paladin has Provoke, Shield Bash and Sentinel, and nothing else. Keep a stack of <strong>Echo Drops</strong> on you from 20 to 75.</p>
+</aside>
+<h3>Bracket by bracket</h3>
+<p><strong>Levels 1–10 — home nation.</strong> Spatha and Kite Shield from your unlock quests. Cure from 5 means you can solo: fight Even Match mobs, Cure yourself, rest. Banish at 7 does real damage to undead.</p>
+<p><strong>Levels 10–20 — Valkurm Dunes, Buburimu Peninsula, Korroloka.</strong> Parties start here, and most of them will want you to <strong>pull</strong>. You have Cure, Protect and a shield: you survive the walk back. At 15, <strong>Shield Bash</strong> stops the Hill Lizards' Baleful Gaze if you time it. <strong>Bloodbead Amulet</strong> (Lv20, HP+15, Bloodpool Vorax in Pashhow) is a cheap HP piece.</p>
+<p><strong>Levels 18–20 — subjob.</strong> Do <em>The Old Lady</em> or <em>Elder Memories</em>, then level <strong>WAR</strong> to at least 10 for Provoke. From here on, Provoke and Cure are your hate.</p>
+<p><strong>Levels 20–30 — Qufim, Yhoator and Yuhtunga jungles, Bibiki Bay.</strong> You're the tank now. Flash isn't here yet, so hate is Provoke + Cure + Shield Bash. <strong>Mandragoras</strong> sleep the party with Dream Flower: Cure whoever's asleep near you to wake them and pull hate back. Pick up <strong>Spirits Within</strong> practice: your sword hits 175 around 50.</p>
+<aside class="box tip">
+<p><strong>PRO TIP — Race Specific Equipment (RSE) at level 25.</strong> Every race has its own four-piece set (Lv27–33) from <em>The Goblin Tailor</em> (Guttrix, Lower Jeuno). You can only get it during your race's 7 h 41 m "week", in one of three dungeons, with that dungeon's chest key — so <strong>farm the key before your week starts</strong>. For Paladins, the pieces with <strong>HP, VIT or DEF</strong> are the ones to chase.
+Full walkthrough: <a href="/guides/jobs/rse">Race Specific Equipment guide</a>. Live race and dungeon schedule: <a href="https://phoenix-xi.com/world-info?tab=calendar">Phoenix RSE calendar</a>.</p>
+</aside>
+<p><strong>Levels 30–37 — Garlaige Citadel, Eastern Altepa, Eldieme Necropolis.</strong> <strong>Sentinel at 30</strong> is your first real tanking cooldown: −90% physical damage, and +100 enmity. Use it on the pull, when hate is weakest. <strong>Bloodbead Earring</strong> (Lv32, HP+25, Leech King in the Maze of Shakhrami). In <strong>Eldieme</strong>, the Gazers' Hex Eye paralyzes the whole party; the undead there are why Holy Circle exists.</p>
+<p><strong>Levels 37–50 — Crawlers' Nest, Attohwa Chasm, Gustav Tunnel.</strong> <strong>Flash at 37</strong> changes the job. Buy the scroll in Al Zahbi (27,000 gil) or Rabao (35,000 gil), so save up, and put it on a macro with your enmity gear. <strong>Resentment Cape</strong> (Lv40, Enmity+2, Bright-handed Kunberry in Yhoator Jungle) and the AF1 <strong>Honor Sword</strong> at 40 (Chapter 8). The Master Coeurls in Attohwa silence and paralyze: Echo Drops in hand.</p>
+<aside class="box gil">
+<p><strong>MONEY MAKER — Crawlers' Nest keys.</strong> The Nest Coffer Keys and silk sell well, and you'll need a Crawlers' Nest visit for <em>A Boy's Dream</em> at 50 anyway.</p>
+</aside>
+<p><strong>Levels 50–60 — Quicksand Caves, Kuftal Tunnel, Wajaom Woodlands, Bhaflau Thickets, Caedarva Mire.</strong> <strong>Raise and Cure IV.</strong> AF2 <em>A Boy's Dream</em> (Gallant Leggings) and AF3 <em>Under Oath</em> (Gallant Surcoat) at 50 (Chapter 8), then Borghertz for the gauntlets and the two coffers. The <strong>Anticans</strong> in Quicksand Caves petrify and silence with AoE TP moves, so Shield Bash the Princeps when it readies a move. <strong>Wivre Shield +1</strong> (Lv58, Enmity+6, Smithing 58 / Leathercraft 81) is the best enmity shield in the game.</p>
+<p><strong>Levels 60–70 — Kuftal Tunnel, Mamook, Caedarva Mire.</strong> <strong>Swift Blade at 60</strong> (no quest) and Rampart at 62. The <strong>Darksteel set +1</strong> at 63–65 (−13% physical damage taken over five pieces) is your defensive core until 73. <strong>Jelly Ring</strong> (−5% physical, Sewer Syrup NM in Bostaunieux Oubliette). Puks in Mamook use <strong>Ill Wind</strong>, which dispels your Protect and Shell: recast them.</p>
+<p><strong>Levels 70–75 — Mount Zhayolm, Caedarva Mire, Lufaise Meadows.</strong> <strong>Savage Blade</strong> at 71 (Chapter 8). <strong>Durandal</strong> (Lv71, VIT+7, KSNM <em>Double Dragonian</em>) or <strong>Joyeuse</strong> (Charybdis) as your 75 sword. <strong>Koenig / Kaiser Shield</strong> (Goldsmithing 97) at 73. The <strong>Abraxas</strong> in Lufaise stun with Dread Dive and resist your stun; Hilltrolls petrify with Rock Smash.</p>
+<aside class="box check">
+<p><strong>CHECKPOINT — level 75</strong></p>
+<ul>
+<li>Sword and Shield at 276 (cap).</li>
+<li>Savage Blade quest done (Chapter 8).</li>
+<li>Three sets on macros: enmity (Flash), damage-taken (Sentinel), Cure.</li>
+</ul>
+</aside>
+
+<header class="band" id="chapter-7"><span class="num">CHAPTER 7</span><h2 class="ch">THE ARMORY (GEAR PROGRESSION)</h2></header>
+<p><em>HP and damage-taken while you hold. Enmity when you grab. MND when you Cure.</em></p>
+<h3>How this chapter is laid out</h3>
+<p>The four sets below are for level 75. Each slot lists a <strong>realistic pick</strong> (crafted, quest, or a common NM drop) and a <strong>best pick</strong> (harder content). Every stat and source was read from Phoenix's item and drop data. The item directory at the end lists everything worth wearing from level 20 to 75.</p>
+<h2>THE FOUR SETS</h2><div class="flow" role="list"><a role="listitem" href="#set-tp" class="fstep set-tp"><b>✦</b><span>SET 1</span><em>Enmity</em><small>Grabbing hate</small></a><a role="listitem" href="#set-eva" class="fstep set-eva"><b>◈</b><span>SET 2</span><em>Defense</em><small>Taking the hits</small></a><a role="listitem" href="#set-nin" class="fstep set-nin"><b>✚</b><span>SET 3</span><em>Cure & Flash</em><small>Casting</small></a><a role="listitem" href="#set-ws" class="fstep set-ws"><b>⚔</b><span>SET 4</span><em>Weapon Skill</em><small>The weapon skill</small></a></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>When you're wearing it</th>
+<th>Priorities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enmity</strong></td>
+<td>The instant you Flash, Provoke or Shield Bash (macro swap)</td>
+<td>Enmity+, then HP</td>
+</tr>
+<tr>
+<td><strong>Defense</strong></td>
+<td>Standing there taking hits. Your idle set, and the one you wear during Sentinel</td>
+<td>Physical damage taken −, HP, DEF, VIT</td>
+</tr>
+<tr>
+<td><strong>Cure &amp; Flash</strong></td>
+<td>Casting, so the spell isn't interrupted</td>
+<td>Spell interruption −, MND, Cure potency, Enmity</td>
+</tr>
+<tr>
+<td><strong>Weapon skill</strong></td>
+<td>Savage Blade or Swift Blade</td>
+<td>STR, MND (Savage), Attack</td>
+</tr>
+</tbody>
+</table></div>
+<section class="set set-tp" id="set-tp"><header class="sethead"><span class="setnum">SET 1</span><span class="seticon" aria-hidden="true">✦</span><h2>ENMITY</h2><span class="settag">Grabbing hate</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td><strong>Durandal</strong> (Enmity+1, VIT+7)</td>
+<td>Durandal</td>
+</tr>
+<tr>
+<td>Sub</td>
+<td><strong>Wivre Shield +1</strong> (Enmity+6)</td>
+<td>Wivre Shield +1. Nothing on Phoenix has more</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Valor Coronet</strong> (Enmity+3) or Gem Barbuta (+3)</td>
+<td><strong>Bahamut's Mask</strong> (+8) or Aegishjalmr (+7)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Harmonia's Torque</strong> (+3)</td>
+<td>Harmonia's Torque</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Hades Earring +1</strong> ×2 (+2 each)</td>
+<td>Hades Earring +1 ×2</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Valor Surcoat</strong> (+4) or Gem Cuirass (+4)</td>
+<td><strong>Hydra Haubert</strong> (+9)</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Valor Gauntlets</strong> (+3) or Gem Gauntlets (+3)</td>
+<td><strong>Hydra Moufles</strong> (+6)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Hercules Ring</strong> (+3) + <strong>Sattva Ring</strong> (+3)</td>
+<td>Hercules Ring + Sattva Ring</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Cerberus Mantle +1</strong> (+4)</td>
+<td>Toreador's Cape (+4, Evasion+9)</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Warwolf Belt</strong> (+3)</td>
+<td><strong>Trance Belt</strong> (+4)</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Valor Breeches</strong> (+3) or Gem Cuisses (+4)</td>
+<td><strong>Hydra Brayettes</strong> (+6)</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td>Gem Sabatons (+2)</td>
+<td><strong>Hydra Sollerets</strong> (+4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Enmity in this set: <strong>about +43%</strong> realistic, <strong>about +61%</strong> best. Both are under the +100% cap.</p>
+<aside class="box warn">
+<p><strong>WARNING — the Hydra pieces cost HP.</strong> Hydra Haubert, Moufles, Brayettes and Sollerets each trade 18–35 HP for MP. Wear them for the Flash and swap straight back out. They drop (rarely) from Nightmare Taurus in Dynamis – Tavnazia.</p>
+</aside>
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — Sattva Ring is a choice.</strong> At Chains of Promathia mission 8-4 <em>Dawn</em> you choose <strong>one</strong> of Rajas, Sattva or Tamas Ring. A Paladin takes <strong>Sattva</strong> (HP+15, VIT+2, Enmity+3). Tamas has <strong>Enmity −3</strong>, the wrong direction.</p>
+</aside>
+</section><section class="set set-eva" id="set-eva"><header class="sethead"><span class="setnum">SET 2</span><span class="seticon" aria-hidden="true">◈</span><h2>DEFENSE (YOUR IDLE AND SENTINEL SET)</h2><span class="settag">Taking the hits</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td><strong>Durandal</strong> (VIT+7)</td>
+<td><strong>Hauteclaire</strong> (physical damage taken −7%, Divine+8)</td>
+</tr>
+<tr>
+<td>Sub</td>
+<td><strong>Koenig Shield</strong> (DEF 22, VIT+5, Enmity+3)</td>
+<td><strong>Kaiser Shield</strong> (DEF 23, VIT+6, Enmity+4) or <strong>Aegis</strong> (relic)</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Darksteel Cap +1</strong> (−2%)</td>
+<td><strong>Kaiser Schaller</strong> (DEF 41, HP+32, VIT+11)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Tempered Chain</strong> (HP+20)</td>
+<td>Shield Torque (Shield skill +7)</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Ethereal Earring</strong> + <strong>Colossus's Earring</strong> (−1%)</td>
+<td>Ethereal + Colossus's</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Darksteel Harness +1</strong> (−4%)</td>
+<td><strong>Kaiser Cuirass</strong> (DEF 66, HP+62, VIT+21)</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Heavy Gauntlets</strong> (−3%) or Darksteel Mittens +1 (−2%)</td>
+<td><strong>Kaiser Handschuhs</strong> (HP+22, VIT+11)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Jelly Ring</strong> (−5%) + <strong>Bomb Queen Ring</strong> (HP+75)</td>
+<td><strong>Defending Ring</strong> (−10%) + Jelly Ring</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Gigant Mantle</strong> (HP+80) or Valor Cape</td>
+<td><strong>Shadow Mantle</strong> (6% of physical hits do nothing)</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Lieutenant's Sash</strong> (−2% magic and breath, HP+15)</td>
+<td>Lieutenant's Sash</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Darksteel Subligar +1</strong> (−3%)</td>
+<td><strong>Kaiser Diechlings</strong> (HP+42, VIT+11, Evasion+11)</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>Darksteel Leggings +1</strong> (−2%)</td>
+<td><strong>Kaiser Schuhs</strong> (HP+22, VIT+11)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Physical damage taken in the realistic column: about <strong>−20%</strong>. In the best column: <strong>−23%</strong> from Hauteclaire, Defending Ring, Jelly Ring and Colossus's, plus a huge pile of HP, DEF and VIT from the Kaiser set.</p>
+<aside class="box code">
+<p><strong>FROM THE CODE — two ways to stop a hit.</strong> Your gear's "damage taken" total is capped at <strong>−50%</strong> (<code>PhysicalDmgTaken</code> in <code>battleutils.cpp</code>). Sentinel and Invincible sit <strong>outside</strong> that cap and multiply on top. Shadow Mantle and Shadow Ring work differently again: they give a flat chance for a hit to do <strong>zero</strong>. They stack with everything.</p>
+</aside>
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — Darksteel or Kaiser?</strong> The Darksteel +1 set reduces every hit by 13%. The five Kaiser armor pieces add about 180 HP, 65 VIT and lots of DEF instead. Against many small hits, Darksteel. Against one big hitter that might two-shot you, Kaiser: HP is what keeps you alive through a spike, and VIT feeds Rampart and Cover.</p>
+</aside>
+</section><section class="set set-nin" id="set-nin"><header class="sethead"><span class="setnum">SET 3</span><span class="seticon" aria-hidden="true">✚</span><h2>CURE &amp; FLASH (CASTING)</h2><span class="settag">Casting</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td>Durandal (keep your shield on)</td>
+<td><strong>Templar Mace</strong> (Cure +10%, MND+5)</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Valor Coronet</strong> (Healing skill +10, Enmity+3)</td>
+<td>Valor Coronet</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Promise Badge</strong> (MND+5)</td>
+<td>Promise Badge</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Knightly Earring</strong> (spell interruption −9%) + Hospitaler Earring (Cure +5%)</td>
+<td>Knightly + Hospitaler</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Gem Cuirass</strong> (MND+5, Enmity+4)</td>
+<td>Gem Cuirass</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Valor Gauntlets</strong> (Enmity+3)</td>
+<td>Valor Gauntlets</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Celestial Ring</strong> ×2 (MND+5 each)</td>
+<td>Celestial Ring ×2</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Valor Cape (HP+40, Enmity+3)</td>
+<td>Valor Cape</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Resolute Belt</strong> (spell interruption −8%)</td>
+<td>Resolute Belt</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Valor Breeches</strong> (spell interruption −10%, Enmity+3)</td>
+<td>Valor Breeches</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>Valor Leggings</strong> (MND+3)</td>
+<td>Valor Leggings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spell interruption in this set: <strong>−27%</strong> (Knightly Earring, Resolute Belt, Valor Breeches).</p>
+<aside class="box tip">
+<p><strong>PRO TIP — don't swap to a staff to Cure while you're tanking.</strong> Apollo's Staff has Cure +10% too, but it's two-handed: your shield comes off and every hit lands unblocked until you swap back. The Templar Mace keeps the shield on. Save the staff for Curing between fights.</p>
+</aside>
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — the Iron Will merit only works during Rampart.</strong> On Phoenix the era module ties Iron Will's interruption bonus to the Rampart effect (<code>modules/era/lua/globals/job_utils/paladin.lua</code>). Outside Rampart, the gear in this set is all you have.</p>
+</aside>
+</section><section class="set set-ws" id="set-ws"><header class="sethead"><span class="setnum">SET 4</span><span class="seticon" aria-hidden="true">⚔</span><h2>WEAPON SKILL</h2><span class="settag">The weapon skill</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head</td>
+<td><strong>Wivre Mask +1</strong> (STR+3, VIT+3)</td>
+<td><strong>Maat's Cap</strong> (all stats +7)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Promise Badge</strong> (MND+5, for Savage Blade)</td>
+<td>Chivalrous Chain (STR+3, Acc+5)</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Harmonius Earring</strong> (STR+2) + Celestial Earring (MND+3)</td>
+<td>Brutal Earring + Harmonius</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Byrnie +1</strong> (STR+5, Attack+25)</td>
+<td>Byrnie +1</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Enkelados's Bracelets</strong> (STR+7)</td>
+<td><strong>Alkyoneus's Bracelets</strong> (STR+11)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Triumph Ring +1</strong> (STR+5) + Celestial Ring (MND+5)</td>
+<td>Rajas Ring + Triumph Ring +1</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Amemet Mantle +1</strong> (STR+2, Attack+15)</td>
+<td>Forager's Mantle (STR+3, Attack+15)</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Warwolf Belt</strong> (STR, DEX, VIT +5)</td>
+<td>Warwolf Belt</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Valor Breeches</strong> (STR+5)</td>
+<td>Valor Breeches</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>Rutter Sabatons</strong> (STR+3, Attack+5)</td>
+<td>Rutter Sabatons</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — Savage Blade loves MND.</strong> It's 30% STR and <strong>50% MND</strong>, so a Celestial Ring is worth as much as a Triumph Ring here. Swift Blade is 30% / 30%: lean on STR.</p>
+</aside>
+</section><h2>AF &amp; RELIC AT A GLANCE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Artifact (Gallant)</th>
+<th>Relic (Valor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head</td>
+<td>Gallant Coronet — HP+12, MND+3, Enmity+2, <strong>Cover also takes magic and ranged</strong>, Cover +5 s</td>
+<td>Valor Coronet — HP+18, Enmity+3, Healing skill +10, Rampart +15 s</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Gallant Surcoat — HP+20, VIT+4, Enmity+2, Divine skill +5</td>
+<td>Valor Surcoat — HP+23, DEX+3, Enmity+4, 20% of Cover damage becomes MP</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td>Gallant Gauntlets — HP+11, DEX+3, Enmity+2</td>
+<td>Valor Gauntlets — HP+16, VIT+5, Enmity+3, Shield Bash +10</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td>Gallant Breeches — HP+15, AGI+3, Enmity+2, Enhancing skill +5</td>
+<td>Valor Breeches — HP+20, STR+5, Enmity+3, spell interruption −10%</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td>Gallant Leggings — HP+15, CHR+5, <strong>Shield skill +10</strong>, Holy Circle +90 s</td>
+<td>Valor Leggings — HP+18, MND+3, Enmity+1, <strong>Sentinel −10% more</strong></td>
+</tr>
+<tr>
+<td>Weapon</td>
+<td>Honor Sword (AF1, VIT+2, MND+2)</td>
+<td>Excalibur (relic)</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>—</td>
+<td>Valor Cape — HP+40, VIT+6, Enmity+3</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — Gallant Coronet is a real tanking piece.</strong> Without it, Cover only redirects <strong>melee</strong> hits (<code>IsMagicCovered</code> in <code>battleutils.cpp</code> checks for its <code>COVER_MAGIC_AND_RANGED</code> mod). With it, you take the spell the mob aimed at your White Mage. Put it in your Cover macro.</p>
+</aside>
+<p>AF +1 upgrades come from <strong>Sagheera</strong> (Port Jeuno): the AF piece + Snowy Cermet + White Rivet + one more material + 20–30 Ancient Beastcoins. Relic +1 (Valor ... +1) is also Sagheera: the relic piece + its matching "−1" piece + one material + 20–30 Ordelle Bronzepieces.</p>
+<h2>THE ITEM DIRECTORY</h2>
+<p><em>Stats from <code>item_mods</code> and <code>item_latents</code>. Sources from each zone's <code>mobs.yaml</code>, battlefield loot scripts, NPC and quest scripts, and <code>synth_recipes</code>. Abjuration pieces come from trading the abjuration plus the right materials to the abjuration NPC; the Kaiser version is the high-quality result.</em></p>
+<h3>Swords</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spatha</strong></td>
+<td>9</td>
+<td>Main/Sub</td>
+<td>DMG 11 / Delay 240</td>
+<td>Quest <em>A Squire's Test</em>; Smithing 25</td>
+</tr>
+<tr>
+<td><strong>Honor Sword</strong></td>
+<td>42</td>
+<td>Main/Sub</td>
+<td>DMG 28 / Delay 240, VIT+2, MND+2</td>
+<td>AF1 <em>Sharpening the Sword</em></td>
+</tr>
+<tr>
+<td><strong>Knight's Sword +1</strong></td>
+<td>47</td>
+<td>Main/Sub</td>
+<td>DMG 32 / Delay 233</td>
+<td>Smithing 49 HQ</td>
+</tr>
+<tr>
+<td><strong>Darksteel Sword +1</strong></td>
+<td>51</td>
+<td>Main/Sub</td>
+<td>DMG 32 / Delay 242</td>
+<td>Smithing 55 HQ</td>
+</tr>
+<tr>
+<td><strong>Gluttony Sword</strong></td>
+<td>57</td>
+<td>Main/Sub</td>
+<td>DMG 44 / Delay 295, STR-1, DEX-1, VIT+7, AGI-1, INT-1, MND-1, CHR-1</td>
+<td>Skull of Gluttony NM, Eldieme Necropolis (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Save the Queen</strong></td>
+<td>65</td>
+<td>Main/Sub</td>
+<td>DMG 40 / Delay 240, Cover +5 s</td>
+<td>Antican Praefectus NM, Quicksand Caves (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Espadon +1</strong></td>
+<td>66</td>
+<td>Main/Sub</td>
+<td>DMG 44 / Delay 257, VIT+3, MND+3, Atk+7</td>
+<td>Alchemy 90 HQ</td>
+</tr>
+<tr>
+<td><strong>Tutelary</strong></td>
+<td>68</td>
+<td>Main/Sub</td>
+<td>DMG 35 / Delay 226, HP+30, Atk-10</td>
+<td>Ouryu, Riverne – Site #A01</td>
+</tr>
+<tr>
+<td><strong>Joyeuse</strong></td>
+<td>70</td>
+<td>Main/Sub</td>
+<td>DMG 35 / Delay 224</td>
+<td>Charybdis NM, Sea Serpent Grotto</td>
+</tr>
+<tr>
+<td><strong>Durandal</strong></td>
+<td>71</td>
+<td>Main/Sub</td>
+<td>DMG 40 / Delay 240, VIT+7, Enmity+1</td>
+<td>KSNM <em>Double Dragonian</em> (Horlais Peak) and others</td>
+</tr>
+<tr>
+<td><strong>Hauteclaire</strong></td>
+<td>71</td>
+<td>Main/Sub</td>
+<td>DMG 46 / Delay 240, Acc+7, Divine skill+8, Phys. dmg taken -7%</td>
+<td>Khimaira, Caedarva Mire (rare)</td>
+</tr>
+<tr>
+<td><strong>Sapara of Trials</strong></td>
+<td>71</td>
+<td>Main/Sub</td>
+<td>DMG 38 / Delay 236, HP+20</td>
+<td>Quest <em>Old Wounds</em> (Savage Blade)</td>
+</tr>
+<tr>
+<td><strong>Sanguine Sword</strong></td>
+<td>74</td>
+<td>Main/Sub</td>
+<td>DMG 41 / Delay 240, HP+20, MP+20, VIT+4</td>
+<td>Assault reward (appraisal)</td>
+</tr>
+<tr>
+<td><strong>Excalibur</strong></td>
+<td>75</td>
+<td>Main/Sub</td>
+<td>DMG 49 / Delay 233, Atk+20</td>
+<td>Relic weapon (Dynamis)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Clubs and staves</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kraken Club</strong></td>
+<td>63</td>
+<td>Main/Sub</td>
+<td>DMG 11 / Delay 264</td>
+<td>BCNM <em>Up in Arms</em>, Waughroon Shrine (rare)</td>
+</tr>
+<tr>
+<td><strong>Templar Mace</strong></td>
+<td>71</td>
+<td>Main/Sub</td>
+<td>DMG 29 / Delay 267, MND+5, Undead Killer+2, Cure potency +10%</td>
+<td>Lamia No.19 NM, Arrapago Reef (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Apollo's Staff</strong></td>
+<td>51</td>
+<td>Main</td>
+<td>DMG 35 / Delay 356, STR+2, DEX+2, VIT+2, AGI+2, INT+2, MND+2, CHR+2, Cure potency +10%</td>
+<td>Woodworking 75 HQ (Light Staff)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Shields</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kite Shield</strong></td>
+<td>28</td>
+<td>Sub</td>
+<td>DEF 8</td>
+<td>Quest <em>A Knight's Test</em>; Smithing 50</td>
+</tr>
+<tr>
+<td><strong>Heater Shield +1</strong></td>
+<td>43</td>
+<td>Sub</td>
+<td>DEF 13</td>
+<td>Goldsmithing 56 HQ</td>
+</tr>
+<tr>
+<td><strong>Scutum +1</strong></td>
+<td>54</td>
+<td>Sub</td>
+<td>DEF 15</td>
+<td>Smithing 59 HQ</td>
+</tr>
+<tr>
+<td><strong>Wivre Shield +1</strong></td>
+<td>58</td>
+<td>Sub</td>
+<td>DEF 13, Enmity+6</td>
+<td>Smithing 58 / Leathercraft 81 HQ</td>
+</tr>
+<tr>
+<td><strong>Darksteel Shield +1</strong></td>
+<td>60</td>
+<td>Sub</td>
+<td>DEF 17</td>
+<td>Smithing 58 / Bonecraft 81 HQ</td>
+</tr>
+<tr>
+<td><strong>Tower Shield +1</strong></td>
+<td>65</td>
+<td>Sub</td>
+<td>DEF 19</td>
+<td>Woodworking 80 / Goldsmithing 11 HQ</td>
+</tr>
+<tr>
+<td><strong>Admiral's Shield</strong></td>
+<td>69</td>
+<td>Sub</td>
+<td>DEF 16, CHR+4, Enmity+3</td>
+<td>Smithing 90 / Goldsmithing 58 HQ</td>
+</tr>
+<tr>
+<td><strong>Ritter Shield +1</strong></td>
+<td>71</td>
+<td>Sub</td>
+<td>DEF 22, HP+11, MP+11</td>
+<td>Smithing 95 / Goldsmithing 18 HQ</td>
+</tr>
+<tr>
+<td><strong>Koenig Shield</strong></td>
+<td>73</td>
+<td>Sub</td>
+<td>DEF 22, VIT+5, CHR+5, Enmity+3</td>
+<td>Goldsmithing 97 / Smithing 58 (General's Shield + Adaman Sheet)</td>
+</tr>
+<tr>
+<td><strong>Kaiser Shield</strong></td>
+<td>73</td>
+<td>Sub</td>
+<td>DEF 23, VIT+6, CHR+6, Enmity+4</td>
+<td>Goldsmithing 97 HQ</td>
+</tr>
+<tr>
+<td><strong>Aegis</strong></td>
+<td>75</td>
+<td>Sub</td>
+<td>DEF 40, Shield Bash+200, Magic dmg taken -25% (past cap)</td>
+<td>Relic shield (Dynamis): Bulwark → Dynamis → Ancile → Aegis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Head</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallant Coronet</strong></td>
+<td>56</td>
+<td>Head</td>
+<td>HP+12, MND+3, Enmity+2, Cover takes magic and ranged, Cover +5 s</td>
+<td>Coffer, Garlaige Citadel (AF)</td>
+</tr>
+<tr>
+<td><strong>Darksteel Cap +1</strong></td>
+<td>65</td>
+<td>Head</td>
+<td>Phys. dmg taken -2%</td>
+<td>Smithing 72 / Leathercraft 38 HQ</td>
+</tr>
+<tr>
+<td><strong>Aegishjalmr</strong></td>
+<td>70</td>
+<td>Head</td>
+<td>HP+25, MND-7, CHR-7, Enmity+7</td>
+<td>Fafnir, Dragon's Aery</td>
+</tr>
+<tr>
+<td><strong>Hydra Salade</strong></td>
+<td>70</td>
+<td>Head</td>
+<td>HP-20, MP+20, Acc+5, Enmity+7</td>
+<td>Nightmare Taurus, Dynamis – Tavnazia (rare)</td>
+</tr>
+<tr>
+<td><strong>Gem Barbuta</strong></td>
+<td>73</td>
+<td>Head</td>
+<td>HP+14, MP+14, VIT+4, Enmity+3, Eva-4</td>
+<td>Smithing 98 / Goldsmithing 60 HQ (Adaman Barbuta)</td>
+</tr>
+<tr>
+<td><strong>Valor Coronet</strong></td>
+<td>73</td>
+<td>Head</td>
+<td>HP+18, Enmity+3, Rampart +15 s, Healing skill+10</td>
+<td>Relic armor (Dynamis – Bastok, Qufim)</td>
+</tr>
+<tr>
+<td><strong>Koenig Schaller</strong></td>
+<td>73</td>
+<td>Head</td>
+<td>HP+30, STR-5, DEX-5, VIT+10, CHR+10, Shield skill+5</td>
+<td>Martial Abjuration: Head (Seiryu, Ru'Aun Gardens)</td>
+</tr>
+<tr>
+<td><strong>Kaiser Schaller</strong></td>
+<td>73</td>
+<td>Head</td>
+<td>HP+32, STR-6, DEX-6, VIT+11, CHR+11, Shield skill+6</td>
+<td>HQ of the Koenig Schaller trade</td>
+</tr>
+<tr>
+<td><strong>Bahamut's Mask</strong></td>
+<td>75</td>
+<td>Head</td>
+<td>Enmity+8</td>
+<td>Bahamut, <em>The Wyrmking Descends</em> (Riverne – Site #B01)</td>
+</tr>
+<tr>
+<td><strong>Maat's Cap</strong></td>
+<td>70</td>
+<td>Head</td>
+<td>STR+7, DEX+7, VIT+7, AGI+7, INT+7, MND+7, CHR+7</td>
+<td>Quest <em>Beyond the Sun</em> (all limit breaks done)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Neck</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bloodbead Amulet</strong></td>
+<td>20</td>
+<td>Neck</td>
+<td>HP+15</td>
+<td>Bloodpool Vorax NM, Pashhow Marshlands (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Promise Badge</strong></td>
+<td>48</td>
+<td>Neck</td>
+<td>HP+10, MND+5</td>
+<td>Quest <em>The Promise</em> (Windurst)</td>
+</tr>
+<tr>
+<td><strong>Tempered Chain</strong></td>
+<td>60</td>
+<td>Neck</td>
+<td>HP+20</td>
+<td>Assault reward</td>
+</tr>
+<tr>
+<td><strong>Fortified Chain</strong></td>
+<td>60</td>
+<td>Neck</td>
+<td>Evasion skill+3, Shield skill+3, Parry skill+3</td>
+<td>Assault reward</td>
+</tr>
+<tr>
+<td><strong>Shield Torque</strong></td>
+<td>65</td>
+<td>Neck</td>
+<td>HP+7, Shield skill+7</td>
+<td>BCNM <em>Amphibian Assault</em>, Sacrificial Chamber</td>
+</tr>
+<tr>
+<td><strong>Harmonia's Torque</strong></td>
+<td>72</td>
+<td>Neck</td>
+<td>STR+2, VIT-5, Enmity+3</td>
+<td>ENM <em>Sheep in Antlion's Clothing</em>, Boneyard Gully</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Earrings</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bloodbead Earring</strong></td>
+<td>32</td>
+<td>Ear</td>
+<td>HP+25</td>
+<td>Leech King NM, Maze of Shakhrami</td>
+</tr>
+<tr>
+<td><strong>Hospitaler Earring</strong></td>
+<td>54</td>
+<td>Ear</td>
+<td>Cure potency +5%</td>
+<td>Ziphius NM, Misareaux Coast</td>
+</tr>
+<tr>
+<td><strong>Knightly Earring</strong></td>
+<td>59</td>
+<td>Ear</td>
+<td>Spell interruption −9%, Shield Bash+10</td>
+<td>Imdugud NM, Riverne – Site #B01</td>
+</tr>
+<tr>
+<td><strong>Hades Earring +1</strong></td>
+<td>67</td>
+<td>Ear</td>
+<td>MP+12, Enmity+2</td>
+<td>Goldsmithing 90 HQ (Death Earring)</td>
+</tr>
+<tr>
+<td><strong>Celestial Earring</strong></td>
+<td>67</td>
+<td>Ear</td>
+<td>MP+22, MND+3</td>
+<td>Goldsmithing 90 HQ (Star Earring)</td>
+</tr>
+<tr>
+<td><strong>Ethereal Earring</strong></td>
+<td>72</td>
+<td>Ear</td>
+<td>HP+15, Atk+5, Eva+5, Damage to MP +3%</td>
+<td>Quest <em>Apocalypse Nigh</em> (end of CoP)</td>
+</tr>
+<tr>
+<td><strong>Knight's Earring</strong></td>
+<td>72</td>
+<td>Ear</td>
+<td>VIT+2, Shield skill+5, Divine skill+5</td>
+<td>Quest <em>Divine Might</em> (Ark Angels)</td>
+</tr>
+<tr>
+<td><strong>Colossus's Earring</strong></td>
+<td>75</td>
+<td>Ear</td>
+<td>HP+10, MP+10, Phys. dmg taken -1%</td>
+<td>ToAU quest <em>Waking the Colossus</em> / <em>Divine Interference</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Body</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brigandine +1</strong></td>
+<td>45</td>
+<td>Body</td>
+<td>HP+15, STR+1, DEX+3, VIT+3, AGI+1, INT+1, MND+1, CHR+1</td>
+<td>Leathercraft 57 / Goldsmithing 50 HQ</td>
+</tr>
+<tr>
+<td><strong>Gallant Surcoat</strong></td>
+<td>60</td>
+<td>Body</td>
+<td>HP+20, VIT+4, Enmity+2, Divine skill+5</td>
+<td>AF3 <em>Under Oath</em></td>
+</tr>
+<tr>
+<td><strong>Byrnie +1</strong></td>
+<td>60</td>
+<td>Body</td>
+<td>HP+30, STR+5, DEX-3, VIT+5, AGI-3, INT-3, MND-3, CHR-3, Atk+25</td>
+<td>Leathercraft 69 / Smithing 34 HQ</td>
+</tr>
+<tr>
+<td><strong>Darksteel Harness +1</strong></td>
+<td>65</td>
+<td>Body</td>
+<td>Phys. dmg taken -4%</td>
+<td>Smithing 78 HQ</td>
+</tr>
+<tr>
+<td><strong>Hydra Haubert</strong></td>
+<td>70</td>
+<td>Body</td>
+<td>HP-20, MP+20, Acc+10, Enmity+9</td>
+<td>Nightmare Taurus, Dynamis – Tavnazia (rare)</td>
+</tr>
+<tr>
+<td><strong>Gem Cuirass</strong></td>
+<td>73</td>
+<td>Body</td>
+<td>MP+10, VIT+5, MND+5, Enmity+4</td>
+<td>Smithing 103 / Goldsmithing 60 HQ (Adaman Cuirass)</td>
+</tr>
+<tr>
+<td><strong>Koenig Cuirass</strong></td>
+<td>73</td>
+<td>Body</td>
+<td>HP+60, STR-10, DEX-10, VIT+20, CHR+20</td>
+<td>Martial Abjuration: Body (Nidhogg, Dragon's Aery)</td>
+</tr>
+<tr>
+<td><strong>Kaiser Cuirass</strong></td>
+<td>73</td>
+<td>Body</td>
+<td>HP+62, STR-11, DEX-11, VIT+21, CHR+21</td>
+<td>HQ of the Koenig Cuirass trade</td>
+</tr>
+<tr>
+<td><strong>Valor Surcoat</strong></td>
+<td>75</td>
+<td>Body</td>
+<td>HP+23, DEX+3, Enmity+4, Cover damage to MP +20%</td>
+<td>Relic armor (Dynamis – Xarcabard, Tavnazia)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hands</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallant Gauntlets</strong></td>
+<td>54</td>
+<td>Hands</td>
+<td>HP+11, DEX+3, Enmity+2</td>
+<td>Quest <em>Borghertz's Stalwart Hands</em></td>
+</tr>
+<tr>
+<td><strong>Enkelados's Bracelets</strong></td>
+<td>50</td>
+<td>Hands</td>
+<td>HP+25, STR+7, DEX-4, AGI-4</td>
+<td>Enkelados NM, Upper Delkfutt's Tower</td>
+</tr>
+<tr>
+<td><strong>Darksteel Mittens +1</strong></td>
+<td>63</td>
+<td>Hands</td>
+<td>Phys. dmg taken -2%</td>
+<td>Smithing 73 HQ</td>
+</tr>
+<tr>
+<td><strong>Heavy Gauntlets</strong></td>
+<td>67</td>
+<td>Hands</td>
+<td>Enmity-3, Phys. dmg taken -3%, Haste +-3%</td>
+<td>Mountain Worm NM, Uleguerand Range (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Hydra Moufles</strong></td>
+<td>70</td>
+<td>Hands</td>
+<td>HP-18, MP+18, Acc+4, Enmity+6</td>
+<td>Nightmare Taurus, Dynamis – Tavnazia (rare)</td>
+</tr>
+<tr>
+<td><strong>Valor Gauntlets</strong></td>
+<td>72</td>
+<td>Hands</td>
+<td>HP+16, VIT+5, Enmity+3, Shield Bash+10</td>
+<td>Relic armor (Dynamis – San d'Oria, Buburimu)</td>
+</tr>
+<tr>
+<td><strong>Gem Gauntlets</strong></td>
+<td>73</td>
+<td>Hands</td>
+<td>MP+12, VIT+4, AGI-2, INT-2, Enmity+3</td>
+<td>Smithing 102 / Goldsmithing 60 HQ</td>
+</tr>
+<tr>
+<td><strong>Kaiser Handschuhs</strong></td>
+<td>73</td>
+<td>Hands</td>
+<td>HP+22, STR-6, DEX-6, VIT+11, CHR+11</td>
+<td>Martial Abjuration: Hands (Genbu, Ru'Aun Gardens), HQ</td>
+</tr>
+<tr>
+<td><strong>Alkyoneus's Bracelets</strong></td>
+<td>70</td>
+<td>Hands</td>
+<td>HP+40, STR+11, DEX-6, AGI-6</td>
+<td>Alkyoneus NM, Upper Delkfutt's Tower (rare)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rings</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sattva Ring</strong></td>
+<td>30</td>
+<td>Ring</td>
+<td>HP+15, VIT+2, AGI+2, Enmity+3</td>
+<td>CoP mission 8-4 <em>Dawn</em> (choose one of three)</td>
+</tr>
+<tr>
+<td><strong>Bomb Queen Ring</strong></td>
+<td>57</td>
+<td>Ring</td>
+<td>HP+75</td>
+<td>Bomb Queen NM, Ifrit's Cauldron</td>
+</tr>
+<tr>
+<td><strong>Bloodbead Ring</strong></td>
+<td>62</td>
+<td>Ring</td>
+<td>HP+50, MP-10</td>
+<td>Bloodsucker NM, Bostaunieux Oubliette</td>
+</tr>
+<tr>
+<td><strong>Jelly Ring</strong></td>
+<td>63</td>
+<td>Ring</td>
+<td>Phys. dmg taken -5%, Magic dmg taken +5%</td>
+<td>Sewer Syrup NM, Bostaunieux Oubliette</td>
+</tr>
+<tr>
+<td><strong>Hercules Ring</strong></td>
+<td>66</td>
+<td>Ring</td>
+<td>Enmity+3</td>
+<td>Megalobugard NM, Lufaise Meadows (uncommon)</td>
+</tr>
+<tr>
+<td><strong>Defending Ring</strong></td>
+<td>70</td>
+<td>Ring</td>
+<td>All dmg taken -10%</td>
+<td>King Behemoth, Behemoth's Dominion (rare)</td>
+</tr>
+<tr>
+<td><strong>Celestial Ring</strong></td>
+<td>72</td>
+<td>Ring</td>
+<td>MP+20, MND+5</td>
+<td>Goldsmithing 100 HQ (Star Ring)</td>
+</tr>
+<tr>
+<td><strong>Robust Ring +1</strong></td>
+<td>72</td>
+<td>Ring</td>
+<td>VIT+5</td>
+<td>Goldsmithing 99 HQ (Topaz Ring)</td>
+</tr>
+<tr>
+<td><strong>Triumph Ring +1</strong></td>
+<td>72</td>
+<td>Ring</td>
+<td>STR+5</td>
+<td>Goldsmithing 99 HQ (Ruby Ring)</td>
+</tr>
+<tr>
+<td><strong>Shadow Ring</strong></td>
+<td>75</td>
+<td>Ring</td>
+<td>Null magic dmg chance +13%</td>
+<td>Dynamis Lord, Dynamis – Xarcabard (uncommon)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Back</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resentment Cape</strong></td>
+<td>40</td>
+<td>Back</td>
+<td>Enmity+2</td>
+<td>Bright-handed Kunberry NM, Yhoator Jungle</td>
+</tr>
+<tr>
+<td><strong>Amemet Mantle +1</strong></td>
+<td>61</td>
+<td>Back</td>
+<td>STR+2, Atk+15, R.Atk+15</td>
+<td>Leathercraft 60 HQ</td>
+</tr>
+<tr>
+<td><strong>Valor Cape</strong></td>
+<td>70</td>
+<td>Back</td>
+<td>HP+40, VIT+6, Enmity+3</td>
+<td>Dynamis – Valkurm, Buburimu (rare)</td>
+</tr>
+<tr>
+<td><strong>Gigant Mantle</strong></td>
+<td>70</td>
+<td>Back</td>
+<td>HP+80</td>
+<td>KSNM <em>Holy Cow</em>, Bearclaw Pinnacle</td>
+</tr>
+<tr>
+<td><strong>Toreador's Cape</strong></td>
+<td>72</td>
+<td>Back</td>
+<td>Enmity+4, Eva+9</td>
+<td>Geush Urvan NM, Uleguerand Range</td>
+</tr>
+<tr>
+<td><strong>Cerberus Mantle +1</strong></td>
+<td>75</td>
+<td>Back</td>
+<td>STR+4, Atk+15, Enmity+4</td>
+<td>Leathercraft 95 HQ</td>
+</tr>
+<tr>
+<td><strong>Shadow Mantle</strong></td>
+<td>75</td>
+<td>Back</td>
+<td>Null phys. dmg chance +6%</td>
+<td>Dynamis Lord, Dynamis – Xarcabard</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Waist</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lieutenant's Sash</strong></td>
+<td>60</td>
+<td>Waist</td>
+<td>HP+15, MP+15, Breath dmg taken -2%, Magic dmg taken -2%</td>
+<td>Besieged reward</td>
+</tr>
+<tr>
+<td><strong>Resolute Belt</strong></td>
+<td>60</td>
+<td>Waist</td>
+<td>Spell interruption −8%</td>
+<td>Assault reward</td>
+</tr>
+<tr>
+<td><strong>Warwolf Belt</strong></td>
+<td>71</td>
+<td>Waist</td>
+<td>STR+5, DEX+5, VIT+5, Enmity+3</td>
+<td>KSNM loot</td>
+</tr>
+<tr>
+<td><strong>Trance Belt</strong></td>
+<td>72</td>
+<td>Waist</td>
+<td>HP+14, Enmity+4</td>
+<td>Garharlor the Unruly NM, Mount Zhayolm</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Legs</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallant Breeches</strong></td>
+<td>58</td>
+<td>Legs</td>
+<td>HP+15, AGI+3, Enmity+2, Enhancing skill+5</td>
+<td>Coffer, Beadeaux (AF)</td>
+</tr>
+<tr>
+<td><strong>Darksteel Subligar +1</strong></td>
+<td>65</td>
+<td>Legs</td>
+<td>Phys. dmg taken -3%</td>
+<td>Smithing 74 HQ</td>
+</tr>
+<tr>
+<td><strong>Hydra Brayettes</strong></td>
+<td>70</td>
+<td>Legs</td>
+<td>HP-30, MP+30, Acc+3, Enmity+6</td>
+<td>Nightmare Taurus, Dynamis – Tavnazia (rare)</td>
+</tr>
+<tr>
+<td><strong>Gem Cuisses</strong></td>
+<td>73</td>
+<td>Legs</td>
+<td>VIT+4, INT-4, Enmity+4, Eva-2</td>
+<td>Smithing 97 / Goldsmithing 58 HQ</td>
+</tr>
+<tr>
+<td><strong>Kaiser Diechlings</strong></td>
+<td>73</td>
+<td>Legs</td>
+<td>HP+42, STR-6, DEX-6, VIT+11, CHR+11, Eva+11</td>
+<td>Martial Abjuration: Legs (King Behemoth), HQ</td>
+</tr>
+<tr>
+<td><strong>Valor Breeches</strong></td>
+<td>74</td>
+<td>Legs</td>
+<td>HP+20, STR+5, Enmity+3, Spell interruption −10%</td>
+<td>Relic armor (Dynamis – Beaucedine, Tavnazia)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Feet</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Slot</th>
+<th>Stats</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallant Leggings</strong></td>
+<td>52</td>
+<td>Feet</td>
+<td>HP+15, CHR+5, Shield skill+10, Holy Circle +90 s</td>
+<td>AF2 <em>A Boy's Dream</em></td>
+</tr>
+<tr>
+<td><strong>Darksteel Leggings +1</strong></td>
+<td>65</td>
+<td>Feet</td>
+<td>Phys. dmg taken -2%</td>
+<td>Smithing 75 HQ</td>
+</tr>
+<tr>
+<td><strong>Rutter Sabatons</strong></td>
+<td>67</td>
+<td>Feet</td>
+<td>STR+3, VIT+2, Atk+5, Haste +-2%</td>
+<td>Bugbear Matman NM, Newton Movalpolos</td>
+</tr>
+<tr>
+<td><strong>Hydra Sollerets</strong></td>
+<td>70</td>
+<td>Feet</td>
+<td>HP-35, MP+35, Acc+4, Enmity+4</td>
+<td>Nightmare Taurus, Dynamis – Tavnazia (rare)</td>
+</tr>
+<tr>
+<td><strong>Valor Leggings</strong></td>
+<td>71</td>
+<td>Feet</td>
+<td>HP+18, MND+3, Enmity+1, Sentinel effect+10</td>
+<td>Relic armor (Dynamis – Windurst, Valkurm)</td>
+</tr>
+<tr>
+<td><strong>Gem Sabatons</strong></td>
+<td>73</td>
+<td>Feet</td>
+<td>HP+17, VIT+2, AGI-2, Enmity+2</td>
+<td>Smithing 100 / Goldsmithing 59 HQ</td>
+</tr>
+<tr>
+<td><strong>Kaiser Schuhs</strong></td>
+<td>73</td>
+<td>Feet</td>
+<td>HP+22, STR-6, DEX-6, VIT+11, CHR+11</td>
+<td>Martial Abjuration: Feet (Aspidochelone, Valley of Sorrows), HQ</td>
+</tr>
+</tbody>
+</table></div>
+<h2>NOT ON PHOENIX (DON'T FARM THESE)</h2>
+<aside class="box warn">
+<p><strong>WARNING — these show up in "best PLD gear" lists, but you can't get them here.</strong></p>
+<ul>
+<li><strong>Zeni Notorious Monster drops</strong> — Ritterhentzes (Brass Borer), Simba Buckler (Khromasoul Bhurborlor), Legion Scutum (Mahjlaef the Paintorn), Muse Tariqah (Verdelet), Riot Shield (Wulgaru), Organics (Achamoth), Ferrara (Iriz Ima), the Aurum set. Phoenix hides the ZNM pop NPCs and every ZNM spawn point (<code>modules/phoenix/lua/zones/npc_visibility.lua</code>).</li>
+<li><strong>Einherjar rewards</strong> — Ritter Gorget, Valhalla Helm, Valhalla Breastplate. The Einherjar NPC Kilusha in Nashmau is hidden.</li>
+<li><strong>Iron Ram set and Iron Ram Shield</strong> — Campaign rewards, which is Wings of the Goddess content.</li>
+<li><strong>Homam set</strong> — Salvage gear. The only source in the code is Wilhelm in Mhaura, and he wants a key item from a much later expansion.</li>
+<li><strong>Terror Shield, Caballero Shield, Adoubeur's Pavise, Askar set, Avalon Breastplate, Ebon/Ebur/Furia set, Corneus Ring, Aumoniere, Charitoni Sling, Bloodbead Gorget</strong> — no drop, recipe, quest or shop in Phoenix's data (or only a Wings of the Goddess source).</li>
+<li><strong>Burtgang and Atonement</strong> — the mythic weapon and its weapon skill. No source.</li>
+<li><strong>Merit weapon skills</strong> (Requiescat) — the merit category has 0 upgrades.</li>
+</ul>
+</aside>
+<!-- -->
+
+<aside class="box chal">
+<p><strong>KNIGHT'S CHALLENGE — the Dynamis Lord.</strong> Shadow Mantle (6% of physical hits do nothing) and Shadow Ring (13% of spells do nothing) both drop from the Dynamis Lord in Dynamis – Xarcabard. Tanking him is the job they were made for. If your linkshell gets there, these are best-in-slot for a Paladin.</p>
+</aside>
+
+<header class="band" id="chapter-8"><span class="num">CHAPTER 8</span><h2 class="ch">LEGENDARY QUESTS (ARTIFACT ARMOR)</h2></header>
+<p><em>Every Paladin quest goes through Ailbeche, a boy in Northern San d'Oria who wants to be a knight.</em></p>
+<p>Every step below was read from Phoenix's quest and NPC scripts (<code>scripts/quests/sandoria/</code>, <code>scripts/zones/*/npcs/</code>).</p>
+<h3>Before AF1 — Father and Son (any level)</h3>
+<p>Sharpening the Sword needs the title <strong>Family Counselor</strong>, which comes from this short quest.</p>
+<ol>
+<li>Talk to <strong>Ailbeche</strong> in <strong>Northern San d'Oria</strong> (<code>!pos 4 -1 24</code>).</li>
+<li>Talk to his father <strong>Exoroche</strong> in <strong>Southern San d'Oria</strong> (<code>!pos 72 -1 60</code>).</li>
+<li>Talk to Ailbeche again. He gives you a <strong>Willow Fishing Rod</strong>.</li>
+<li><strong>Trade the rod back to Ailbeche.</strong> That's what gives you the title <em>Family Counselor</em>.</li>
+</ol>
+<h3>AF1 — Sharpening the Sword (Lv40) → <strong>Honor Sword</strong></h3>
+<ol>
+<li>Talk to <strong>Ailbeche</strong> as a level 40+ Paladin main with the <em>Family Counselor</em> title.</li>
+<li>In <strong>Ordelle's Caves</strong>, check the <strong>Stalagmite</strong> (<code>!pos -51 0 3</code>). It spawns <strong>Polevik</strong>, a level-45 Earth Elemental.</li>
+<li>Kill it, then check the Stalagmite again for the <em>Ordelle Whetstone</em>.</li>
+<li>Return to Ailbeche. <strong>Reward:</strong> Honor Sword (DMG 28, Delay 240, VIT+2, MND+2).</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — Polevik is an elemental.</strong> At 40 you're five levels under it, and elementals cast big spells. Bring a mage who can nuke it with wind magic (earth elementals are weak to wind), or come back at 45+.</p>
+</aside>
+<h3>AF2 — A Boy's Dream (Lv50) → <strong>Gallant Leggings</strong></h3>
+<ol>
+<li>Talk to <strong>Ailbeche</strong> as a level 50+ Paladin who has finished <em>Sharpening the Sword</em>.</li>
+<li>Talk to <strong>Exoroche</strong> (Southern San d'Oria).</li>
+<li>In <strong>Crawlers' Nest</strong>, check the <strong>???</strong> (<code>!pos -18 -8 124</code>). It spawns <strong>Dreadbug</strong> (level 52, 5,750 HP). Kill it for a <strong>Giant Shell Bug</strong>. You can only pop it once per Vana'diel day.</li>
+<li>Trade the Giant Shell Bug to <strong>Ailbeche</strong>. He hands it back.</li>
+<li>Go to <strong>Castle Oztroja</strong>, equip the Giant Shell Bug as <strong>bait</strong> and fish at the Paladin fishing spot (around <code>x −80, z −40</code>). You hook <strong>Odontotyrannus</strong>: a level-52 NM pugil that hits for <strong>2.5× normal damage</strong>. Kill it for the <em>Odontotyrannus</em>.</li>
+<li>Trade the Odontotyrannus to <strong>Ailbeche</strong> (he hands it back), then to <strong>Zaldon</strong> in <strong>Selbina</strong> (<code>!pos -13 -7 -5</code>) for the <em>Knight's Boots</em> key item.</li>
+<li>Talk to <strong>Ailbeche</strong>, then <strong>Exoroche</strong>.</li>
+<li>Go to <strong>Chateau d'Oraguille</strong> and check the <strong>door to Prince Trion's room</strong>. <strong>Reward:</strong> Gallant Leggings.</li>
+</ol>
+<aside class="box code">
+<p><strong>FROM THE CODE — Odontotyrannus.</strong> It's in Phoenix's <code>fishing_mob</code> table with the Giant Shell Bug as its required bait, and it only bites inside Castle Oztroja's "PLD AF Fishing Spot" (a 15-yalm circle in <code>fishing_area.sql</code>), and its script sets <strong>250% base damage</strong> and a high Store TP (<code>scripts/zones/Castle_Oztroja/mobs/Odontotyrannus.lua</code>). Bring a party, not just your rod. Castle Oztroja's Yagudo aggro, so fish with Sneak on and have the group nearby.</p>
+</aside>
+<h3>AF3 — Under Oath (Lv50, after AF2) → <strong>Gallant Surcoat</strong></h3>
+<ol>
+<li>Check the <strong>door to Prince Trion's room</strong> in Chateau d'Oraguille again to start the quest.</li>
+<li>In Southern San d'Oria, talk to <strong>Vemalpeau</strong>, then <strong>Najjar</strong>, then <strong>Ullasa</strong>.</li>
+<li>In <strong>Castle Zvahl Baileys</strong>, open a <strong>Treasure Coffer</strong> (Baileys coffer key or Thief's Tools) for <em>Miqu's Paintbrush</em>.</li>
+<li>Talk to <strong>Vemalpeau</strong>. Then check the <strong>???</strong> in Southern San d'Oria for a <em>Strange Sheet of Paper</em>, and talk to <strong>Exoroche</strong>.</li>
+<li>In <strong>Davoi</strong>, check the <strong>Village Well</strong>. It spawns <strong>One-eyed Gwajboj</strong> (level 62) and <strong>Three-eyed Prozpuz</strong>. Gwajboj drops the <strong>Well Weight</strong>. Trade the Well Weight to the Village Well for the <em>Knight's Confession</em>.</li>
+<li>Talk to <strong>Ailbeche</strong> in Northern San d'Oria.</li>
+<li>In <strong>Jugner Forest</strong>, walk to the spot at <code>x −484, z 292</code> for a cutscene.</li>
+<li>Return to the <strong>door to Prince Trion's room</strong>. <strong>Reward:</strong> Gallant Surcoat and the title <em>Paragon of Paladin Excellence</em>.</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — two Orc NMs at once.</strong> Gwajboj and Prozpuz spawn together and are claimed to you. A 50 Paladin can't solo both. Bring a full party, and sleep or bind Prozpuz while you kill Gwajboj.</p>
+</aside>
+<h3>Hands — Borghertz's Stalwart Hands → <strong>Gallant Gauntlets</strong></h3>
+<ol>
+<li>Talk to <strong>Guslam</strong> in Upper Jeuno as a level 50+ Paladin main who has finished <em>A Boy's Dream</em>.</li>
+<li>Open a <strong>Treasure Coffer</strong> in <strong>The Eldieme Necropolis</strong> for the <em>Old Gauntlets</em>.</li>
+<li>On your first Borghertz quest, talk to <strong>Deadly Minnow</strong> (Upper Jeuno) and pay <strong>Yin Pocanakhu</strong> (Lower Jeuno).</li>
+<li>Check the <strong>???</strong> in Port Jeuno to meet Borghertz.</li>
+<li>In <strong>Castle Zvahl Baileys</strong>, check the <strong>Torch</strong>: it spawns <strong>Dark Spark</strong>. Kill it and check the Torch again for <em>Shadow Flames</em>.</li>
+<li>Return to Borghertz.</li>
+</ol>
+<h3>Head and legs — the coffers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Zone</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallant Coronet</strong></td>
+<td><strong>Garlaige Citadel</strong></td>
+<td>Garlaige coffer key</td>
+</tr>
+<tr>
+<td><strong>Gallant Breeches</strong></td>
+<td><strong>Beadeaux</strong></td>
+<td>Beadeaux coffer key</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — the coffers wait for Borghertz.</strong> These coffers only give you AF once your Borghertz quest is started or finished, and only on Paladin main (<code>scripts/quests/jeuno/helpers.lua</code>, <code>Borghertzs_Stalwart_Hands.lua</code>). Open them before that and you get ordinary loot.</p>
+</aside>
+<!-- -->
+
+<aside class="box gil">
+<p><strong>MONEY MAKER — sell the extra keys.</strong> Every job's AF lives in the same coffers. Thieves and Ninjas pay well for Garlaige and Eldieme keys.</p>
+</aside>
+<h3>Weapon skill — Old Wounds (Savage Blade)</h3>
+<ol>
+<li>Talk to <strong>Curilla</strong> in Chateau d'Oraguille with <strong>Sword skill 240+</strong> and a level that can equip the <strong>Sapara of Trials</strong> (Lv71). You get the <em>Weapon Training Guide</em> and the Sapara.</li>
+<li>Earn <strong>300 weapon skill points</strong> with the Sapara equipped (5 per weapon skill, more for skillchains).</li>
+<li>Trade the Sapara to Curilla for the <em>Map to the Annals of Truth</em>.</li>
+<li>In <strong>Quicksand Caves</strong>, check the <strong>???</strong> (<code>!pos -145 2 446</code>) to spawn <strong>Girtablulu</strong>. Kill it, then check the ??? for the <em>Annals of Truth</em>.</li>
+<li>Return to Curilla.</li>
+</ol>
+<aside class="box tip">
+<p><strong>PRO TIP — build the points in a skillchain party.</strong> A weapon skill that closes a skillchain gives more points than a plain one. Ask your DDs to open for you, and close with Swift Blade.</p>
+</aside>
+
+<header class="band" id="chapter-9"><span class="num">CHAPTER 9</span><h2 class="ch">MERITS AT 75 (ToAU RULES)</h2></header>
+<h3>Group 1 (up to 10 upgrades total)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Merit</th>
+<th>Per rank</th>
+<th>Take it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sentinel recast</strong></td>
+<td>−10 s</td>
+<td><strong>Yes, all 5.</strong> It's your best cooldown</td>
+</tr>
+<tr>
+<td><strong>Rampart recast</strong></td>
+<td>−10 s</td>
+<td>Yes, for parties that eat AoE magic</td>
+</tr>
+<tr>
+<td>Shield Bash recast</td>
+<td>−10 s</td>
+<td>Good for stunning NM TP moves</td>
+</tr>
+<tr>
+<td>Holy Circle recast</td>
+<td>−20 s</td>
+<td>Only in undead-heavy content</td>
+</tr>
+<tr>
+<td>Cover effect length</td>
+<td>+4 s</td>
+<td>Fine for long fights</td>
+</tr>
+</tbody>
+</table></div>
+<p>Usual pick: <strong>Sentinel 5, Rampart 5</strong> (or Shield Bash 5 if your linkshell relies on stuns).</p>
+<h3>Group 2 (up to 6 upgrades total, 3 per ability, costs 3/4/5 merit points)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Merit</th>
+<th>First rank</th>
+<th>Each extra rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Guardian</strong></td>
+<td>Sentinel cuts the enmity you lose when hit by <strong>19%</strong></td>
+<td>+19% (57% at 3)</td>
+</tr>
+<tr>
+<td><strong>Fealty</strong></td>
+<td>Unlocks Fealty (20:00 recast)</td>
+<td>−2:30 recast</td>
+</tr>
+<tr>
+<td><strong>Chivalry</strong></td>
+<td>Unlocks Chivalry (20:00 recast)</td>
+<td>−2:30 recast</td>
+</tr>
+<tr>
+<td>Iron Will</td>
+<td>−19% spell interruption <strong>during Rampart only</strong></td>
+<td>−19%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Usual pick: <strong>Guardian 3</strong>, then <strong>Fealty</strong> or <strong>Chivalry</strong> depending on what your linkshell fights.</p>
+<aside class="box code">
+<p><strong>FROM THE CODE — why Guardian first.</strong> Getting hit removes <code>1,800 × damage ÷ max HP</code> of your cumulative enmity (Chapter 5). Sentinel is when you're taking the most hits on purpose. Guardian's 57% means you keep more than twice as much hate through the pull.</p>
+</aside>
+<h3>Other merits worth taking</h3>
+<ul>
+<li><strong>HP</strong> (HP/MP category) — +10 per rank. More HP is less enmity lost per hit.</li>
+<li><strong>Enmity Increase</strong> (Others) — +1% per rank. It stacks with gear up to the +100% cap.</li>
+<li><strong>Shield skill</strong> (defensive skills) — skill over cap means more blocks.</li>
+<li><strong>VIT</strong> (attributes) — Rampart's barrier, Cover duration.</li>
+</ul>
+
+<header class="band" id="chapter-10"><span class="num">CHAPTER 10</span><h2 class="ch">THE ENDGAME PALADIN</h2></header>
+<h3>Where Paladin shines on Phoenix</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Why they want you</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dynamis</strong></td>
+<td>Holding hate on the beastmen NMs and the Lord</td>
+<td>Valor relic armor, Excalibur, Aegis; Shadow Mantle and Shadow Ring from the Dynamis Lord</td>
+</tr>
+<tr>
+<td><strong>HNMs</strong> (Fafnir, King Behemoth, Nidhogg)</td>
+<td>Someone has to take the hits</td>
+<td>Aegishjalmr, Defending Ring, Martial Abjurations (Koenig/Kaiser)</td>
+</tr>
+<tr>
+<td><strong>Sky</strong> (Ru'Aun Gardens)</td>
+<td>Tanking the four gods</td>
+<td>Martial Abjuration: Head and Hands (Seiryu, Genbu)</td>
+</tr>
+<tr>
+<td><strong>Sea</strong> (Al'Taieu)</td>
+<td>Jailers hit hard</td>
+<td>Tank seat in every group</td>
+</tr>
+<tr>
+<td><strong>Limbus</strong></td>
+<td>Speed and safety</td>
+<td>Ancient Beastcoins → AF +1</td>
+</tr>
+<tr>
+<td><strong>Assault</strong> (ToAU)</td>
+<td>Small groups that need a tank</td>
+<td>Tempered Chain, Fortified Chain, Resolute Belt</td>
+</tr>
+<tr>
+<td><strong>Besieged</strong></td>
+<td>Allied Notes</td>
+<td>Lieutenant's Sash</td>
+</tr>
+<tr>
+<td><strong><em>Divine Might</em></strong> (Ark Angels)</td>
+<td>Five tough fights</td>
+<td>Knight's Earring (Shield +5, Divine +5)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The rules of endgame tanking</h3>
+<ol>
+<li><strong>Sentinel on the pull.</strong> Hate is weakest at the start. Sentinel's +100 enmity and −90% damage cover the first 15 seconds.</li>
+<li><strong>Flash and Provoke on different beats.</strong> Never press them together; stagger them so one is always ready.</li>
+<li><strong>Cure the right person.</strong> A Cure IV is more hate than a Flash, and it saves someone.</li>
+<li><strong>Rampart before the AoE, not after.</strong> It soaks magic for the whole party only if it's already up.</li>
+<li><strong>Shield Bash is your spell interrupt.</strong> Save it for the move that wipes the party.</li>
+</ol>
+
+<header class="band" id="appendix-a"><span class="num">APPENDIX A</span><h2 class="ch">MACRO CHEAT SHEET</h2></header>
+<pre><code>Macro 1 — Flash in enmity gear
+/equip head &quot;Valor Coronet&quot;
+/equip body &quot;Valor Surcoat&quot;
+/equip hands &quot;Valor Gauntlets&quot;
+/equip legs &quot;Valor Breeches&quot;
+/ma &quot;Flash&quot; &lt;t&gt;
+/wait 1
+/equipset 2
+
+Macro 2 — Provoke (/WAR)
+/ja &quot;Provoke&quot; &lt;t&gt;
+
+Macro 3 — Sentinel in defense gear
+/equip feet &quot;Valor Leggings&quot;
+/ja &quot;Sentinel&quot; &lt;me&gt;
+/equipset 2
+
+Macro 4 — Cure IV in casting gear
+/equip legs &quot;Valor Breeches&quot;
+/equip waist &quot;Resolute Belt&quot;
+/equip ear1 &quot;Knightly Earring&quot;
+/ma &quot;Cure IV&quot; &lt;stpc&gt;
+/wait 3
+/equipset 2
+
+Macro 5 — Cover with Gallant Coronet
+/equip head &quot;Gallant Coronet&quot;
+/ja &quot;Cover&quot; &lt;stpc&gt;
+
+Macro 6 — Rampart
+/p Rampart up!
+/ja &quot;Rampart&quot; &lt;me&gt;
+</code></pre>
+<aside class="box warn">
+<p><strong>WARNING — <code>/equipset</code> may not exist for you.</strong> Equipment sets were added to retail FFXI in 2009, and I couldn't confirm whether Phoenix's client has them. If <code>/equipset 2</code> does nothing, put your defense set's <code>/equip</code> lines in a second macro and press it after the spell.</p>
+</aside>
+
+<header class="band" id="appendix-b"><span class="num">APPENDIX B</span><h2 class="ch">LEVEL-BY-LEVEL CHECKLIST</h2></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Cure. Holy Circle</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Banish</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Protect, Defense Bonus</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Shield Bash</strong></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Subjob quest, then /WAR to 10+ for Provoke</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Shell. Bloodbead Amulet</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Shield Mastery. Check your race's RSE set and the <a href="https://phoenix-xi.com/world-info?tab=calendar">RSE calendar</a></td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>Sentinel</strong>, Cure III, Protect II</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Bloodbead Earring</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>Cover</strong>, Auto Refresh</td>
+</tr>
+<tr>
+<td>37</td>
+<td><strong>Flash</strong> (Al Zahbi or Rabao)</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>AF1 Sharpening the Sword</strong> (do <em>Father and Son</em> first). Resentment Cape</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>Raise.</strong> AF2 <em>A Boy's Dream</em>, AF3 <em>Under Oath</em>, then Borghertz and the coffers</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Cure IV, Holy</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Wivre Shield +1</td>
+</tr>
+<tr>
+<td>60</td>
+<td><strong>Swift Blade</strong> (Sword 225)</td>
+</tr>
+<tr>
+<td>62</td>
+<td><strong>Rampart</strong></td>
+</tr>
+<tr>
+<td>63–65</td>
+<td>Darksteel +1 set, Jelly Ring</td>
+</tr>
+<tr>
+<td>71</td>
+<td><strong>Old Wounds</strong> for Savage Blade. Durandal or Joyeuse</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Koenig Shield, Gem armor</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Merits: Sentinel recast, Guardian. Dynamis for Valor</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="appendix-c"><span class="num">APPENDIX C</span><h2 class="ch">SOURCES</h2></header>
+<ul>
+<li>Phoenix server code, github.com/phoenixffxi/Phoenix (commit 014069e4ed): <code>modules/era/lua/globals/job_utils/paladin.lua</code> (Rampart, Holy Circle, Chivalry, Fealty, Shield Bash), <code>modules/era/sql/*/job_adjustments.sql</code> and <code>era_abilities_enmity.sql</code> (recasts, ability enmity), <code>scripts/globals/job_utils/paladin.lua</code> (Sentinel, Cover), <code>scripts/effects/sentinel.lua</code>, <code>scripts/combat/physical_utilities.lua</code> (block rate), <code>src/map/items/item_equipment.cpp</code> (shield absorption), <code>src/map/enmity_container.cpp</code> and <code>src/map/utils/battleutils.cpp</code> (enmity, Cure enmity, damage-taken caps, Cover position), <code>data/skills.yaml</code> (era override), <code>data/ecosystems.yaml</code>, zone <code>mobs.yaml</code> files, <code>sql/fishing_mob.sql</code>, <code>sql/item_mods.sql</code>, <code>scripts/quests/sandoria/*</code> and the San d'Oria NPC scripts (PLD unlock and AF), <code>scripts/quests/jeuno/Borghertzs_Stalwart_Hands.lua</code>, <code>scripts/globals/abjurations.lua</code>, <code>modules/phoenix/lua/zones/npc_visibility.lua</code> (hidden ZNM/Einherjar NPCs).</li>
+<li>BG Wiki — quest walkthroughs, cross-checked against the scripts above.</li>
+<li>The project's leveling-camps guide for the camp list.</li>
+<li><a href="/guides/jobs/rse">Race Specific Equipment guide</a> · <a href="https://phoenix-xi.com/world-info?tab=calendar">Phoenix RSE calendar</a></li>
+</ul>
+</main>
+</div>
+<footer id="siteFooter"></footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
+window.AH=null;
+function load(){
+ try{
+  var c=JSON.parse(localStorage.getItem(CACHE_KEY));
+  if(c&&c.prices&&(Date.now()/1000-c.fetched)<MAX_AGE){window.AH=c.prices;show(c);return;}
+ }catch(e){}
+ var x=new XMLHttpRequest();
+ x.open('GET','/data/ah-prices.json');
+ x.onload=function(){
+  if(x.status===200){
+   try{
+    var d=JSON.parse(x.responseText);
+    window.AH=d.prices;
+    try{localStorage.setItem(CACHE_KEY,x.responseText);}catch(e){}
+    show(d);
+   }catch(e){}
+  }
+ };
+ x.send();
+}
+function show(d){
+ if(!window.PT)return;
+ var el=document.getElementById('ahStatus');
+ if(!el)return;
+ var ago=Math.floor((Date.now()/1000-d.fetched)/60);
+ var t=ago<60?ago+'m ago':Math.floor(ago/60)+'h ago';
+ el.innerHTML='<span class="ah-dot"></span>AH: '+d.count+' items ('+t+')';
+ el.title='Prices from PSXI.gg for PhoenixXI';
+ el.style.display='';
+}
+load();
+})();</script>
+<script>window._iconPos={};
+(function(){
+  var x=new XMLHttpRequest();
+  x.open('GET','/icon-positions.json',true);
+  x.onload=function(){if(x.status===200)try{window._iconPos=JSON.parse(x.responseText)}catch(e){}};
+  x.send();
+})();
+function iconSpan(id,sz){
+  sz=sz||20;
+  var p=window._iconPos[id];
+  if(!p)return '';
+  var s='--ic:'+p[1]+';--ir:'+p[2]+';--isz:'+sz+'px';
+  if(p[0])s+=';--is:'+p[0];
+  return '<span class="icon" style="'+s+'"></span> ';
+}</script>
+<script src="/table-tools.34610db5.js" defer></script>
+</body>
+</html>

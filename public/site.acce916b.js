@@ -192,6 +192,7 @@ function initChrome(){
   jobsDD+='<a href="/guides/jobs/monk"'+acl(p==='/guides/jobs/monk')+'>Monk</a>';
   jobsDD+='<a href="/guides/jobs/white-mage"'+acl(p==='/guides/jobs/white-mage')+'>White Mage</a>';
   jobsDD+='<a href="/guides/jobs/black-mage"'+acl(p==='/guides/jobs/black-mage')+'>Black Mage</a>';
+  jobsDD+='<a href="/guides/jobs/paladin"'+acl(p==='/guides/jobs/paladin')+'>Paladin</a>';
   jobsDD+='<a href="/guides/jobs/red-mage"'+acl(p==='/guides/jobs/red-mage')+'>Red Mage</a>';
   jobsDD+='<a href="/guides/jobs/thief"'+acl(p==='/guides/jobs/thief')+'>Thief</a>';
   jobsDD+='<span class="nav-dd-sep"></span>';
