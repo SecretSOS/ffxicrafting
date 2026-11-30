@@ -18,6 +18,8 @@ sm += f'<url><loc>{SITE}/desynth</loc></url>\n'
 sm += f'<url><loc>{SITE}/guides/fishing-101</loc></url>\n'
 sm += f'<url><loc>{SITE}/guides/fishing-cooking</loc></url>\n'
 sm += f'<url><loc>{SITE}/guild-points</loc></url>\n'
+sm += f'<url><loc>{SITE}/starlight-celebration</loc></url>\n'
+sm += f'<url><loc>{SITE}/harvest-festival</loc></url>\n'
 
 jobs_dir = os.path.join(ROOT, 'public', 'guides', 'jobs')
 if os.path.isdir(jobs_dir):

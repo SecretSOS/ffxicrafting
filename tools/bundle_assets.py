@@ -8,6 +8,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,27 +121,28 @@ def patch_html(manifest=None):
         ('<script defer src="/_vercel/insights/script.js"></script>\n', ''),
         ('<script defer src="/_vercel/insights/script.js"></script>', ''),
     ]
-    scan_dirs = [
-        PUBLIC,
-        os.path.join(PUBLIC, 'crafts'),
-        os.path.join(PUBLIC, 'guides'),
-        os.path.join(PUBLIC, 'fishing-lookup'),
+    # Hand-written pages keep whatever hashed names they were saved with, and the old
+    # files are deleted on every bundle, so point any stale hash at the current one.
+    stale = [
+        (re.compile(r'/site\.[0-9a-f]{8}\.js'), f'/{manifest["versioned"]["site.js"]}'),
+        (re.compile(r'/style\.[0-9a-f]{8}\.css'), f'/{manifest["versioned"]["style.css"]}'),
+        (re.compile(r'/table-tools\.[0-9a-f]{8}\.js'), f'/{manifest["versioned"]["table-tools.js"]}'),
     ]
     patched = []
-    for d in scan_dirs:
-        if not os.path.isdir(d):
-            continue
-        for fname in os.listdir(d):
+    for d, _dirs, files in os.walk(PUBLIC):
+        for fname in files:
             if not fname.endswith('.html'):
                 continue
             fp = os.path.join(d, fname)
-            with open(fp, 'r', encoding='utf-8') as f:
+            with open(fp, 'r', encoding='utf-8', newline='') as f:
                 content = f.read()
             original = content
             for old, new in replacements:
                 content = content.replace(old, new)
+            for rx, new in stale:
+                content = rx.sub(new, content)
             if content != original:
-                with open(fp, 'w', encoding='utf-8') as f:
+                with open(fp, 'w', encoding='utf-8', newline='') as f:
                     f.write(content)
                 patched.append(os.path.relpath(fp, PUBLIC))
     return patched

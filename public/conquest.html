@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conquest · FFXI Crafting</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Phoenix conquest standings.">
+<meta name="theme-color" content="#0c1728">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.0ccbad75.css">
+<script src="/site.b5005a19.js"></script>
+<script>(function(){
+var u=new URL(location.href);
+if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
+else if(u.searchParams.get('sos')==='0')try{localStorage.removeItem('phoenix-pt')}catch(e){}
+try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
+})();</script>
+</head>
+<body>
+<nav class="top-bar" id="topBar"></nav>
+<nav class="guild-bar" id="guildBar"></nav>
+<script>initChrome()</script>
+<div class="site-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main" style="max-width:980px">
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Tools<span class="sep">&rsaquo;</span>Conquest</nav>
+
+<div id="cqGate" class="guide-note">This page isn't public yet.</div>
+
+<div id="cqApp" style="display:none">
+<div class="chapter-header">
+  <div class="chapter-num">Phoenix · Live Standings</div>
+  <h1 class="chapter-title">Conquest</h1>
+  <p class="chapter-sub" id="cqStamp">Loading…</p>
+</div>
+
+<style>
+.cqp-pod{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.cqp-card{border:1px solid var(--rule);border-top:4px solid;border-radius:6px;padding:12px 14px;background:var(--surface)}
+.cqp-rk{font-family:var(--font-display);font-size:30px;line-height:1}
+.cqp-nm{font-weight:700;margin-top:2px}
+.cqp-row{display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--ink-soft)}
+.cqp-row b{display:block;font-size:20px;color:var(--ink);font-family:var(--font-mono)}
+.cqp-segs{display:flex;gap:2px;margin-top:8px}.cqp-segs i{flex:1;height:7px;border-radius:1px;background:var(--rule)}
+.cqp-map{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:78px;gap:4px;margin:0 0 6px}
+.cqp-tile{border-radius:5px;padding:6px 7px;cursor:pointer;color:#fff;position:relative;overflow:hidden}
+.cqp-tile:hover,.cqp-tile.sel{box-shadow:inset 0 0 0 2px #fff}
+.cqp-tn{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cqp-to{font-size:10px;opacity:.92;margin-top:3px}
+.cqp-flip{background:rgba(0,0,0,.45);padding:0 4px;border-radius:3px;font-weight:700}
+.cqp-bar{position:absolute;left:6px;right:6px;bottom:6px;height:8px;display:flex;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}.cqp-bar i{height:100%}
+.cqp-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink-soft);margin:0 0 16px}.cqp-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.cqp-race{display:grid;grid-template-columns:90px 1fr 70px 52px;gap:6px;align-items:center;font-size:12px;margin:3px 0}
+.cqp-race .tr{height:10px;background:var(--rule);border-radius:2px;overflow:hidden}.cqp-race .tr i{display:block;height:100%}
+.cqp-chip{display:inline-block;padding:0 6px;border-radius:3px;color:#fff;font-size:11px;font-weight:700}
+@media (max-width:700px){.cqp-pod{grid-template-columns:1fr}.cqp-map{grid-auto-rows:64px}}
+</style>
+
+<div class="level-band"><span class="band-range">Standings</span><span class="band-label">Rank = regions held, ties share a rank</span></div>
+<div class="cqp-pod" id="cqPod"></div>
+
+<div class="level-band"><span class="band-range">Map</span><span class="band-label">This week's race · click a region</span></div>
+<div class="cqp-map" id="cqMap"></div>
+<div class="cqp-leg" id="cqLeg"></div>
+<div id="cqDetail"></div>
+
+<div class="level-band"><span class="band-range">Flip watch</span><span class="band-label">Regions where the holder is behind this week</span></div>
+<div class="quick-ref"><table><thead><tr><th>Region</th><th>Now</th><th>Leading</th><th>This week</th><th>Regional goods move to</th></tr></thead><tbody id="cqFlips"></tbody></table></div>
+
+<div class="guide-note">
+  Owners change at the weekly tally (Sunday morning). The bars show each nation's influence so far
+  this week. "Leading" compares the three nations only: beastmen can still take a region at the
+  tally, based on monster kills against home points. Regional goods are sold in a nation's city
+  only while that nation holds the region (see <a href="/regional-merchants">Regional Merchants</a>).
+  Data: Phoenix's conquest API, published once a day.
+</div>
+</div>
+
+<script>
+(function(){
+ if(!window.PT){document.title='Not found · FFXI Crafting';return;}
+ document.getElementById('cqGate').style.display='none';
+ document.getElementById('cqApp').style.display='';
+ var N=["San d'Oria",'Bastok','Windurst'],COL={"San d'Oria":'#e5483b',Bastok:'#3d8bff',Windurst:'#35c46a',Beastmen:'#8a8a8a'};
+ var TILE={"San d'Oria":'#3b1512',Bastok:'#10264a',Windurst:'#0f3320',Beastmen:'#262626'};
+ var SH={"San d'Oria":'SAN',Bastok:'BAS',Windurst:'WIN',Beastmen:'BST'};
+ var POS={valdeaunia:[1,0],fauregandi:[2,0],tulia:[3,0],qufim_island:[4,0],tavnazian_archipelago:[0,1],norvallen:[1,1],
+  ronfaure:[2,1],zulkheim:[3,1],aragoneu:[4,1],derfland:[5,1],litelor:[0,2],gustaberg:[2,2],kolshushu:[4,2],movalpolos:[5,2],
+  sarutabaruta:[3,2],kuzotz:[1,3],vollbow:[2,3],elshimo_lowlands:[3,3],elshimo_uplands:[4,3]};
+ var NPC={aragoneu:['Antonian','Oggodett','Maqu Molpih'],derfland:['Pourette','Belka','Taraihi-Perunhi'],elshimo_lowlands:['Nimia','Zoby Quhyo','Fomina'],
+  elshimo_uplands:['Bonmaurieut','Dhen Tevryukoh','Sattsuh Ahkanpari'],fauregandi:['Vichuel','Rodellieux','Sheia Pohrichamaha'],gustaberg:['Apairemant','Evelyn','Nya Labiccio'],
+  kolshushu:['Fiva','Yafafa','Ahyeekih'],kuzotz:['Patolle','Vattian','Nhobi Zalkia'],litelor:['Attarena','Galdeo','Otete'],movalpolos:['Vendavoq','Bagnobrok','Prestapiq'],
+  norvallen:['Machielle','Mille','Posso Ruhbini'],qufim_island:['Eugballion','Takiyah','Millerovieunet'],ronfaure:['Corua','Faustin','Jourille'],
+  sarutabaruta:['Milva','Somn-Paemn','Baehu-Faehu'],tavnazian_archipelago:['Deguerendars','Emaliveulaux','Alizabe'],valdeaunia:['Palguevion','Tibelda','Zoreen'],
+  vollbow:['Millechuca','Aulavia','Lebondur'],zulkheim:['Phamelise','Rosswald','Bin Stejihna']};
+ function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+ function k(n){n=n||0;return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':n.toLocaleString();}
+ function tot(w){return (w["San d'Oria"]||0)+(w.Bastok||0)+(w.Windurst||0);}
+ function pct(v,t){if(!t)return '–';var p=100*(v||0)/t;return (p>0&&p<1?'<1':p.toFixed(p<10?1:0))+'%';}
+ function ord(r){return r===1?'1st':r===2?'2nd':'3rd';}
+ function npc(key,nat){var a=NPC[key],i=N.indexOf(nat);return a&&i>=0?a[i]:'';}
+ function when(ts){var d=new Date(ts*1000);return d.toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+ var D=null,OPEN=null;
+ function draw(){
+  var R=D.regions||[],rk=D.rank||{},cnt=D.counts||{};
+  document.getElementById('cqStamp').textContent='Updated '+when(D.fetchedAt)+' (your time)';
+  var nw={},pace={},all=0;N.forEach(function(n){nw[n]=0;pace[n]=0;});
+  R.forEach(function(r){N.forEach(function(n){nw[n]+=r.week[n]||0;});if(r.leader)pace[r.leader]=(pace[r.leader]||0)+1;});
+  N.forEach(function(n){all+=nw[n];});
+  var o='';N.slice().sort(function(a,b){return rk[a]-rk[b]||cnt[b]-cnt[a];}).forEach(function(n){
+   var segs='';for(var i=0;i<R.length;i++)segs+='<i style="'+(i<(cnt[n]||0)?'background:'+COL[n]:'')+'"></i>';
+   o+='<div class="cqp-card" style="border-top-color:'+COL[n]+'"><div class="cqp-rk" style="color:'+COL[n]+'">'+ord(rk[n])+'</div><div class="cqp-nm">'+h(n)+'</div>'+
+    '<div class="cqp-segs">'+segs+'</div><div class="cqp-row"><div><b>'+(cnt[n]||0)+'</b>held</div><div><b>'+(pace[n]||0)+'</b>leading</div><div><b>'+pct(nw[n],all)+'</b>of influence</div></div></div>';
+  });
+  document.getElementById('cqPod').innerHTML=o;
+  o='';R.forEach(function(r){
+   var p=POS[r.key]||[5,3],w=r.week||{},t=tot(w),flip=r.leader&&r.leader!==r.owner;
+   var bars=N.map(function(n){return '<i style="width:'+(t?100*w[n]/t:0).toFixed(1)+'%;background:'+COL[n]+'"></i>';}).join('');
+   o+='<div class="cqp-tile'+(OPEN===r.key?' sel':'')+'" data-k="'+r.key+'" style="grid-column:'+(p[0]+1)+';grid-row:'+(p[1]+1)+';background:'+(TILE[r.owner]||'#222')+';border-left:4px solid '+(COL[r.owner]||'#555')+'" title="'+h(r.name+' · held by '+(r.owner||'?'))+'">'+
+    '<div class="cqp-tn">'+h(r.name)+'</div><div class="cqp-to">'+(SH[r.owner]||'?')+(flip?' <span class="cqp-flip">→'+SH[r.leader]+'</span>':'')+'</div><div class="cqp-bar">'+bars+'</div></div>';
+  });
+  document.getElementById('cqMap').innerHTML=o;
+  document.getElementById('cqLeg').innerHTML=["San d'Oria",'Bastok','Windurst','Beastmen'].map(function(n){return '<span><i style="background:'+COL[n]+'"></i>'+h(n)+'</span>';}).join('')+'<span>tile = holder · bar = this week · →XXX = leading</span>';
+  var r=null;R.forEach(function(x){if(x.key===OPEN)r=x;});
+  if(r){var w=r.week||{},t=tot(w);
+   o='<div class="quick-ref"><div class="qr-head">'+h(r.name)+' — held by '+h(r.owner||'?')+'</div><div style="padding:10px 14px">';
+   N.forEach(function(n){o+='<div class="cqp-race"><span>'+h(n)+'</span><div class="tr"><i style="width:'+(t?100*w[n]/t:0).toFixed(1)+'%;background:'+COL[n]+'"></i></div><span style="text-align:right;font-family:var(--font-mono)">'+k(w[n])+'</span><b style="text-align:right;color:'+COL[n]+'">'+pct(w[n],t)+'</b></div>';});
+   o+='<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">Monster kills '+k(r.mobKills)+' · home points '+(r.homepoints||0)+(NPC[r.key]?' · regional goods: '+(r.owner&&r.owner!=='Beastmen'?h(npc(r.key,r.owner))+' in '+h(r.owner):'closed (beastmen)'):'')+'</div></div></div>';
+   document.getElementById('cqDetail').innerHTML=o;
+  }else document.getElementById('cqDetail').innerHTML='';
+  var fl=R.filter(function(x){return x.leader&&x.leader!==x.owner;}).map(function(x){var t=tot(x.week);return {r:x,gap:t?(x.week[x.leader]-(x.week[x.owner]||0))/t:0};}).sort(function(a,b){return b.gap-a.gap;});
+  document.getElementById('cqFlips').innerHTML=fl.length?fl.map(function(f){var x=f.r,t=tot(x.week);
+   return '<tr><td>'+h(x.name)+'</td><td><span class="cqp-chip" style="background:'+(COL[x.owner]||'#555')+'">'+(SH[x.owner]||'?')+'</span></td><td><span class="cqp-chip" style="background:'+COL[x.leader]+'">'+SH[x.leader]+'</span></td><td>'+pct(x.week[x.leader],t)+(x.owner&&x.owner!=='Beastmen'?' vs '+pct(x.week[x.owner],t):'')+'</td><td>'+(NPC[x.key]?h(npc(x.key,x.leader))+' ('+h(x.leader)+')':'–')+'</td></tr>';}).join(''):'<tr><td colspan="5">Every holder is leading its region this week.</td></tr>';
+  Array.prototype.forEach.call(document.querySelectorAll('.cqp-tile'),function(el){el.onclick=function(){OPEN=OPEN===el.dataset.k?null:el.dataset.k;draw();};});
+ }
+ var x=new XMLHttpRequest();x.open('GET','/data/conquest.json?t='+Math.floor(Date.now()/600000));
+ x.onload=function(){if(x.status!==200){document.getElementById('cqStamp').textContent='No conquest data published yet.';return;}try{D=JSON.parse(x.responseText);draw();}catch(e){document.getElementById('cqStamp').textContent='Could not read the conquest data.';}};
+ x.send();
+})();
+</script>
+
+<footer id="siteFooter"></footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
+window.AH=null;
+function load(){
+ try{
+  var c=JSON.parse(localStorage.getItem(CACHE_KEY));
+  if(c&&c.prices&&(Date.now()/1000-c.fetched)<MAX_AGE){window.AH=c.prices;show(c);return;}
+ }catch(e){}
+ var x=new XMLHttpRequest();
+ x.open('GET','/data/ah-prices.json');
+ x.onload=function(){
+  if(x.status===200){
+   try{
+    var d=JSON.parse(x.responseText);
+    window.AH=d.prices;
+    try{localStorage.setItem(CACHE_KEY,x.responseText);}catch(e){}
+    show(d);
+   }catch(e){}
+  }
+ };
+ x.send();
+}
+function show(d){
+ if(!window.PT)return;
+ var el=document.getElementById('ahStatus');
+ if(!el)return;
+ var ago=Math.floor((Date.now()/1000-d.fetched)/60);
+ var t=ago<60?ago+'m ago':Math.floor(ago/60)+'h ago';
+ el.innerHTML='<span class="ah-dot"></span>AH: '+d.count+' items ('+t+')';
+ el.title='Prices from PSXI.gg for PhoenixXI';
+ el.style.display='';
+}
+load();
+})();</script>
+<script src="/table-tools.34610db5.js" defer></script>
+</body>
+</html>

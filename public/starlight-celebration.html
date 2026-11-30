@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Celebration Guide · FFXI Crafting</title>
+<meta name="description" content="Phoenix Starlight Celebration (Christmas) guide: what Phoenix's code confirms, every era reward with Phoenix stats, smilebringers and the Dream Hat +1, Astral Boxes, gift tokens, Boot Camp, and the holiday cake recipes.">
+<meta name="theme-color" content="#0c1728">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.0ccbad75.css">
+<script src="/site.b5005a19.js"></script>
+<script>(function(){
+var u=new URL(location.href);
+if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
+else if(u.searchParams.get('sos')==='0')try{localStorage.removeItem('phoenix-pt')}catch(e){}
+try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
+})();</script>
+</head>
+<body>
+<nav class="top-bar" id="topBar"></nav>
+<nav class="guild-bar" id="guildBar"></nav>
+<script>initChrome()</script>
+<div class="site-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main" style="max-width:820px">
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Guides<span class="sep">&rsaquo;</span>Starlight Celebration</nav>
+
+<!-- ============================================================
+     OVERVIEW
+     ============================================================ -->
+<div class="chapter-header">
+  <div class="chapter-num">Seasonal Event</div>
+  <h1 class="chapter-title">The Starlight Celebration</h1>
+  <p class="chapter-sub">Smilebringers, Dream gear and holiday cakes, Phoenix edition</p>
+</div>
+
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Every December the three nations hang their lights, the smilebringers come down from the
+  north with presents for the children, and the moogles recruit adventurers to help deliver
+  gifts. In the 75-cap era this was the event for the <strong>Dream set</strong> (hat, robe,
+  boots and bell, each with a +1), the <strong>Snow Bunny Hat</strong>, the three national
+  <strong>holiday trees</strong>, and a pile of holiday cakes.
+</p>
+
+<div class="guide-note">
+  <strong>How to read this guide.</strong> Every line is marked by where it comes from.
+  <span style="color:var(--gain);font-weight:700">Confirmed</span> means we read it in
+  Phoenix's own server code (<code>phoenixffxi/Phoenix</code>, beta branch of Nov 29, 2026 and
+  live branch of Nov 10, 2026).
+  <span style="color:var(--gold, #d9a441);font-weight:700">Era retail</span> means it's how the
+  event worked on retail in 2008&ndash;2009, the last two Decembers before Abyssea, from
+  FFXIclopedia, BG-Wiki and the official event notices. Phoenix hasn't published its
+  Starlight plans yet, so treat era-retail sections as what to expect, not as fact, until
+  Phoenix announces it. We'll update this page when they do.
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Quick Reference — Event at a Glance</div>
+  <table>
+    <tbody>
+      <tr><th>Decorations</th><td><span style="color:var(--gain);font-weight:700">Confirmed:</span> all of December, Japan time. Pacific time: <strong>Mon Nov 30, 7:00 AM PST &rarr; Thu Dec 31, 6:59 AM PST</strong>. City decorations go up and the three Jeuno zones switch to the Starlight Celebration music</td></tr>
+      <tr><th>Activities</th><td><span style="color:var(--gold, #d9a441);font-weight:700">Not in Phoenix's code yet.</span> Dates and contents depend on Phoenix's announcement (<a href="#status">details</a>)</td></tr>
+      <tr><th>Where</th><td>San d'Oria, Bastok and Windurst, plus the six starter zones and Jeuno (era retail)</td></tr>
+      <tr><th>Rewards</th><td>Dream Hat/+1, Dream Robe/+1, Dream Boots/+1, Dream Bell/+1, Snow Bunny Hat/+1, holiday trees, Dream Platter/Coffer/Stocking, holiday food (<a href="#rewards">full list</a>)</td></tr>
+      <tr><th>Level / job</th><td>Any. Every Dream piece is Lv. 1, all jobs</td></tr>
+      <tr><th>Storage</th><td><span style="color:var(--gain);font-weight:700">Confirmed:</span> Dream Hat, Robe, Boots, Bell (and +1s) and the Snow Bunny Hats fit in <strong>Mog Wardrobe 8</strong>. The Event Item Storer also holds them</td></tr>
+      <tr><th>Cheapest prep</th><td>Fireworks are sold year-round by <strong>Kindlix</strong> in Port Jeuno for 25&ndash;100 gil each (<a href="#shops">prices</a>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="guide-warning" id="status">
+  <strong>What Phoenix's code has right now.</strong> The Starlight script in Phoenix
+  (<code>scripts/events/starlight_celebration.lua</code>) only does two things: it puts up the
+  decorations in Northern &amp; Southern San d'Oria, Bastok Mines, Bastok Markets, Port Bastok,
+  Windurst Waters, Windurst Woods and Port Windurst, and it changes the music in Upper, Lower
+  and Port Jeuno. It runs whenever the month in Japan is December. There are no smilebringers,
+  Astral Boxes, festival moogles, gift tokens or event shops in the code yet.
+  <br><br>
+  That isn't a reason to assume they won't come. For Halloween, Phoenix announced the Harvest
+  Festival on Oct 15 and ran it <strong>Oct 18 &ndash; Nov 18</strong> with the full era set of
+  activities (trick-or-treating, Pitchfork costume challenges and Wake of the Lilies), which is
+  longer than retail ever ran it. Expect the same pattern: a short notice on
+  <a href="https://phoenix-xi.com/blog" rel="noopener">phoenix-xi.com/blog</a> a few days ahead.
+  The quickest in-game check: if the music in Jeuno has changed, the seasonal script is running.
+</div>
+
+<div class="guide-note">
+  Don't confuse this with <strong>Pernicious Presents</strong>, Phoenix's launch-week event
+  (the Twinkling Treants in twelve outdoor zones that kept Outpost Warps locked until they all
+  died). That was a separate Phoenix event and it's over.
+</div>
+
+<!-- ============================================================
+     REWARDS
+     ============================================================ -->
+<div class="chapter-header" id="rewards">
+  <div class="chapter-num">Chapter 1</div>
+  <h1 class="chapter-title">The Reward Checklist</h1>
+  <p class="chapter-sub">Everything the era event gave out, with Phoenix's stats</p>
+</div>
+
+<div class="guide-note">
+  Stats, slots and flags are <span style="color:var(--gain);font-weight:700">confirmed</span>
+  from Phoenix's item tables (<code>sql/item_equipment.sql</code>, <code>item_mods.sql</code>,
+  <code>item_basic.sql</code>, <code>item_usable.sql</code>). How you get each item is
+  <span style="color:var(--gold, #d9a441);font-weight:700">era retail</span>. All gear is
+  Rare/Ex, Lv. 1, all jobs unless noted.
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Dream set and hats</div>
+  <table>
+    <thead><tr><th>Item</th><th>Slot &amp; stats</th><th>How (era retail)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dream Hat</strong></td><td>Head, DEF 1</td><td>Bought from the festival moogles for 10,000 gil. Required to hand presents to children</td></tr>
+      <tr><td><strong>Dream Hat +1</strong></td><td>Head, DEF 1. Use: gives 1&ndash;10 Ginger Cookies, once per 24 hours</td><td>Max holiday fame with the children + a holiday tree in your Mog House (<a href="#smilebringers">Chapter 2</a>)</td></tr>
+      <tr><td><strong>Dream Robe</strong></td><td>Body, DEF 2</td><td>Drops from any Astral Box; also a Bell-token prize (<a href="#boxes">Chapter 3</a>)</td></tr>
+      <tr><td><strong>Dream Robe +1</strong></td><td>Body, DEF 3. Selbina Milk's Regen lasts 150 s instead of 120 s while you wear it</td><td>Turn in a Bell token while holding the NQ robe</td></tr>
+      <tr><td><strong>Dream Boots</strong></td><td>Feet, DEF 1</td><td>Star-token prize (card exchange, <a href="#moogles">Chapter 4</a>)</td></tr>
+      <tr><td><strong>Dream Boots +1</strong></td><td>Feet, DEF 2. Use: Sneak for 3 min 20 s, every 2 hours</td><td>Star-token prize once you own a Dream Bell and Dream Boots</td></tr>
+      <tr><td><strong>Dream Bell</strong></td><td>Hand-held (main or sub slot), no stats</td><td>Token prize, or the first time you turn in all three tokens together (<a href="#tokens">Chapter 5</a>)</td></tr>
+      <tr><td><strong>Dream Bell +1</strong></td><td>Hand-held (main or sub slot), Singing skill +1</td><td>Turn in a Bell, Star and Snow token together while holding the Dream Bell</td></tr>
+      <tr><td><strong>Snow Bunny Hat</strong></td><td>Head, cosmetic (no stats)</td><td>Smilebringer Boot Camp, Intermediate course under the fast time (<a href="#bootcamp">Chapter 6</a>)</td></tr>
+      <tr><td><strong>Snow Bunny Hat +1</strong></td><td>Head, cosmetic (no stats)</td><td>Boot Camp, Advanced course under the fast time. You don't need the NQ first</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Furnishings</div>
+  <table>
+    <thead><tr><th>Item</th><th>Mog House effect (Phoenix)</th><th>How (era retail)</th></tr></thead>
+    <tbody>
+      <tr><td>San d'Orian, Bastokan, Windurstian Tree</td><td>Ice, storage +1, Gardening moghancement (fewer withered plants). <strong>Rare but not Ex, and listed on the AH</strong></td><td>Festival moogles, 10,000 gil each</td></tr>
+      <tr><td>Kadomatsu</td><td>Earth, storage +1, Gardening moghancement. Not Rare or Ex</td><td>Festival moogles</td></tr>
+      <tr><td>Jeunoan Tree</td><td>Ice, storage +4, Conquest Point moghancement</td><td>Boot Camp, Beginner course under the fast time</td></tr>
+      <tr><td>Dream Platter / Dream Coffer / Dream Stocking</td><td>Lightning, storage +2, Desynthesis moghancement</td><td>Snow-token prizes; moogle delivery rewards</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Holiday food handed out by the event</div>
+  <table>
+    <thead><tr><th>Food</th><th>Effect (Phoenix item script)</th><th>Tradeable?</th></tr></thead>
+    <tbody>
+      <tr><td>Roast Turkey</td><td>4 h: STR +4, VIT +4, HP recovered while healing +2</td><td>No (Ex)</td></tr>
+      <tr><td>Candy Ring</td><td>4 h: DEX +4, AGI +4, CHR +4</td><td>No (Ex)</td></tr>
+      <tr><td>Candy Cane</td><td>3 h: INT +4, MND +4, MP recovered while healing +2</td><td>No (Ex)</td></tr>
+      <tr><td><a href="/item/5542" data-item="5542">Gateau aux Fraises</a>, <a href="/item/5550" data-item="5550">Buche au Chocolat</a>, <a href="/item/5552" data-item="5552">Black Pudding</a>, <a href="/item/5616" data-item="5616">Lebkuchen House</a></td><td>3 h mage cakes: HP +8, MP % and INT (<a href="#cakes">Chapter 8</a>)</td><td><strong>Yes</strong>, and craftable</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================
+     SMILEBRINGERS
+     ============================================================ -->
+<div class="chapter-header" id="smilebringers">
+  <div class="chapter-num">Chapter 2</div>
+  <h1 class="chapter-title">The Gift of a Child's Laughter</h1>
+  <p class="chapter-sub">Smilebringers, holiday fame, free nation warps and the Dream Hat +1</p>
+</div>
+
+<div class="guide-note"><span style="color:var(--gold, #d9a441);font-weight:700">Era retail (2008&ndash;2009).</span> Not in Phoenix's code yet.</div>
+
+<div class="level-band"><span class="band-range">Step 1</span><span class="band-label">Put on a Dream Hat</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  You need a <strong>Dream Hat</strong> or <strong>Dream Hat +1</strong> equipped to give
+  presents. If you don't own one, the festival moogles sell it for 10,000 gil.
+</p>
+
+<div class="level-band"><span class="band-range">Step 2</span><span class="band-label">Get a present from a smilebringer</span></div>
+<div class="quick-ref">
+  <div class="qr-head">Smilebringers</div>
+  <table>
+    <thead><tr><th>City</th><th>Smilebringer</th><th>Grid</th></tr></thead>
+    <tbody>
+      <tr><td>Northern San d'Oria</td><td>Charmealaut</td><td>J-9</td></tr>
+      <tr><td>Bastok Mines</td><td>Christina</td><td>I-9</td></tr>
+      <tr><td>Windurst Waters (north map)</td><td>Atagei-Portagei</td><td>F-5, by the West Sarutabaruta gate</td></tr>
+    </tbody>
+  </table>
+</div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Talk to one to get a <strong>Present for the Kiddies</strong>. You get one per Vana'diel day
+  (about one per hour), in any city. You have to accept the present before the warp menu shows up.
+</p>
+
+<div class="level-band"><span class="band-range">Step 3</span><span class="band-label">Trade it to a child</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  With the hat on, trade the present to any child in town. Each trade raises your
+  <strong>holiday fame</strong>. Fireworks raise it too, by less, so you can keep going between
+  presents. The children refuse fireworks from other events.
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Children who take presents (reported locations)</div>
+  <table>
+    <thead><tr><th>City</th><th>Children</th></tr></thead>
+    <tbody>
+      <tr><td>Northern San d'Oria</td><td>Ailbeche (J-9, right next to Charmealaut), Kuu Mohzolhi (F-8), Taurette (F-7), Maurinne (F-5)</td></tr>
+      <tr><td>Bastok Mines</td><td>Valeri (J-8, next to the Home Point), Vaghron (H-9), Detzo (I-6), Gumbah (J-7), Roh Latteh (H-7)</td></tr>
+      <tr><td>Windurst</td><td>Clais (Windurst Waters north, G-10, in front of the Cooking Guild), Etsa Rhuyuli (Windurst Woods, J-12)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="level-band"><span class="band-range">Step 4</span><span class="band-label">Check your fame, then warp</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 10px">
+  Talk to a smilebringer again and they'll tell you how the children feel about you, then offer
+  a free warp to any of the three nations. <strong>Each warp spends some of your fame</strong>;
+  rebuild it the same way.
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Holiday fame, lowest to highest</div>
+  <table>
+    <thead><tr><th>#</th><th>What the smilebringer says (paraphrased)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>You've done some good, but need a bit more effort</td></tr>
+      <tr><td>2</td><td>You've done fairly well</td></tr>
+      <tr><td>3</td><td>You've brought the children a lot of joy</td></tr>
+      <tr><td>4</td><td>Smile upon smile, excellent work</td></tr>
+      <tr><td>5</td><td>The children are bursting with glee</td></tr>
+      <tr><td><strong>6 (max)</strong></td><td><strong>"The children love you!"</strong> At max, children won't take fireworks any more</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="guide-tip">
+  Players reported reaching max with one present plus about 6&ndash;12 fireworks, all to the same
+  child. Max fame is what unlocks the Dream Hat +1.
+</div>
+
+<div class="level-band"><span class="band-range">Dream Hat +1</span><span class="band-label">Tree + max fame</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Put <strong>any</strong> of the three holiday trees in your Mog House layout (it doesn't have
+  to be your nation's), and get your holiday fame to max. Then talk to your Moogle: he'll find a
+  <strong>Special Present</strong> under the tree. Step outside and use it to get the
+  <strong>Dream Hat +1</strong>. Reports disagree on whether the tree has to sit through a JP
+  midnight (7:00 AM Pacific) first, so if the Moogle has nothing, wait for the next one.
+</p>
+<div class="guide-protip">
+  <strong>Pro tip:</strong> the tree is the expensive part (10,000 gil), but on Phoenix the
+  holiday trees are <em>not</em> Ex. One friend can buy a tree, use it, and sell or pass it on.
+  You only need it placed when you talk to your Moogle.
+</div>
+
+<!-- ============================================================
+     ASTRAL BOXES
+     ============================================================ -->
+<div class="chapter-header" id="boxes">
+  <div class="chapter-num">Chapter 3</div>
+  <h1 class="chapter-title">Presents in Exchange for Destructive Behavior</h1>
+  <p class="chapter-sub">Smash Astral Boxes for food, the Dream Robe and Bell tokens</p>
+</div>
+
+<div class="guide-note"><span style="color:var(--gold, #d9a441);font-weight:700">Era retail (2008&ndash;2009).</span> Not in Phoenix's code yet.</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Where the boxes are</div>
+  <table>
+    <tbody>
+      <tr><th>San d'Oria</th><td>West Ronfaure, East Ronfaure</td></tr>
+      <tr><th>Bastok</th><td>North Gustaberg, South Gustaberg</td></tr>
+      <tr><th>Windurst</th><td>West Sarutabaruta, East Sarutabaruta</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px;padding-left:20px">
+  <li>Breaking a big box can leave a smaller one behind. Only the <strong>smallest</strong> size
+      can drop the <strong>Bell-themed gift token</strong>, and not every time.</li>
+  <li>Boxes resist magic. Even a mage is faster hitting them with a weapon.</li>
+  <li>If someone in your party gets the Bell token from a smallest box, <strong>everyone in the
+      party gets one</strong>. Other drops go into the treasure pool.</li>
+  <li>Drops reported: Dream Robe, Roast Turkey, Candy Ring, Candy Cane, Gateau aux Fraises,
+      Buche au Chocolat, Black Pudding, Lebkuchen House.</li>
+</ul>
+<div class="level-band"><span class="band-range">Dream Robe +1</span><span class="band-label">NQ robe + Bell token</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Get the NQ <strong>Dream Robe</strong> from a box, keep it on you, then turn a Bell token in to
+  a gift-token moogle (<a href="#tokens">Chapter 5</a>). The +1 is one of several random prizes,
+  so it can take a few tokens.
+</p>
+
+<!-- ============================================================
+     MOOGLE GAMES
+     ============================================================ -->
+<div class="chapter-header" id="moogles">
+  <div class="chapter-num">Chapter 4</div>
+  <h1 class="chapter-title">Lend the Moogles a Hand</h1>
+  <p class="chapter-sub">Two once-a-day games: deliver presents, and swap cards with other players</p>
+</div>
+
+<div class="guide-note"><span style="color:var(--gold, #d9a441);font-weight:700">Era retail (2009).</span> Each game resets at Vana'diel midnight. Not in Phoenix's code yet.</div>
+
+<div class="level-band"><span class="band-range">Game 1</span><span class="band-label">Deliver four presents (Snow token)</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 10px">
+  A moogle gives you four presents and four names. The presents aren't items: you just talk to
+  each person. <strong>Don't leave the zone</strong> until you're done or you lose your progress.
+  Go back to the moogle for a reward, a <strong>Snow-themed gift token</strong>, and either
+  fireworks or other holiday items.
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Starter moogles and recipients</div>
+  <table>
+    <thead><tr><th>Zone (moogle)</th><th>Recipients</th></tr></thead>
+    <tbody>
+      <tr><td>Southern San d'Oria (H-9)</td><td>Ullasa (B-6, inside Count Caffaule's manor), Balasiel (F-7, upper balcony), Chanpau (E-7, east of Pikeman's Way), Femitte (I-8, under the tree by Rouva)</td></tr>
+      <tr><td>Bastok Mines (I-8, in front of the AH)</td><td>Tall Mountain (J-7, by the Alchemists' Guild), Tami (J-8, in front of the VCS), Virnage (I-5, far room of the Bat's Lair Inn), Christina (I-9, the smilebringer)</td></tr>
+      <tr><td>Windurst Waters, north (F-9)</td><td>Angelica (north F-10, upstairs at the Rarab Tail Hostelry, "Hostelry Room #1"), Kayeel-Payeel (north G-7, behind the Optistery), Honoi-Gomoi (south E-7, upstairs at the Trader's Home), Kenapa-Keppa (south J-9, inside the Rhinostery)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="guide-note">
+  <span style="color:var(--gain);font-weight:700">Confirmed hint:</span> Balasiel's and Chanpau's
+  NPC scripts in Phoenix still carry the client's Starlight Celebration cutscene numbers
+  (commented out), which matches them being delivery stops.
+</div>
+
+<div class="level-band"><span class="band-range">Game 2</span><span class="band-label">Card exchange (Star token)</span></div>
+<ol style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px;padding-left:20px">
+  <li>Get a <strong>Cassiopeia Card</strong> from a moogle in Northern San d'Oria (J-8), Bastok
+      Markets (G-8) or Windurst Woods (H-11). It's addressed to a race and gender. Partying with
+      someone in the same zone makes the card match them.</li>
+  <li>Trade the card to a player who matches. They trade it to a moogle and get a
+      <strong>Perseus Card</strong> signed with your name, plus a small gift (food or HQ crystals).</li>
+  <li>They trade the Perseus Card back to you. You trade it to the moogle for a gift and a
+      <strong>Star-themed gift token</strong>.</li>
+</ol>
+<div class="guide-warning">
+  Tell your partner up front to hand the Perseus Card back. If a card is traded, lost or dropped,
+  the moogle won't give you another one until the next Vana'diel day.
+</div>
+
+<!-- ============================================================
+     TOKENS
+     ============================================================ -->
+<div class="chapter-header" id="tokens">
+  <div class="chapter-num">Chapter 5</div>
+  <h1 class="chapter-title">Gift Tokens and the Dream Bell +1</h1>
+  <p class="chapter-sub">Three tokens, three prize tables, one bell</p>
+</div>
+
+<div class="guide-note"><span style="color:var(--gold, #d9a441);font-weight:700">Era retail (2009).</span> Not in Phoenix's code yet.</div>
+
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 10px">
+  Talk to a gift-token moogle while you hold a token and it's redeemed on the spot, so get your
+  NQ items out of storage first. You can't redeem while you're holding a Cassiopeia Card.
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Gift-token moogles</div>
+  <table>
+    <tbody>
+      <tr><th>San d'Oria</th><td>Southern San d'Oria (K-9), Northern San d'Oria (D-8)</td></tr>
+      <tr><th>Bastok</th><td>Bastok Markets (in front of the fountain), Bastok Mines (I-9, next to Christina)</td></tr>
+      <tr><th>Windurst</th><td>Windurst Waters (by the West Sarutabaruta exit), Windurst Woods (by the East Sarutabaruta exit)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="quick-ref">
+  <div class="qr-head">Prize tables (one random prize per token)</div>
+  <table>
+    <thead><tr><th>Token</th><th>From</th><th>Possible prizes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bell</strong></td><td>Smallest Astral Box</td><td>Dream Robe, Dream Robe +1 (needs NQ robe), Dream Bell, Dream Bell +1, Black Pudding, Buche au Chocolat, Candy Cane, Candy Ring, Gateau aux Fraises, Roast Turkey</td></tr>
+      <tr><td><strong>Star</strong></td><td>Card exchange</td><td>Dream Boots, Dream Boots +1 (needs Dream Bell + Dream Boots), Dream Bell, Candy Ring, Roast Turkey</td></tr>
+      <tr><td><strong>Snow</strong></td><td>Present delivery</td><td>Dream Platter, Dream Coffer, Dream Stocking, Dream Bell, Black Pudding, Buche au Chocolat, Gateau aux Fraises</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="level-band"><span class="band-range">Dream Bell +1</span><span class="band-label">All three tokens at once</span></div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Hold one <strong>Bell</strong>, one <strong>Star</strong> and one <strong>Snow</strong> token and
+  pick "trade all three". The first time gives a Dream Bell if you don't have one; with the Dream
+  Bell in your inventory it gives the <strong>Dream Bell +1</strong>. After that, every full set
+  gives a Candy Cane, Candy Ring and Roast Turkey.
+</p>
+<div class="guide-tip">
+  The usual daily loop: one delivery run (Snow), one card swap with a friend (Star), and a few
+  Astral Boxes in a party (Bell). That's one full set per Vana'diel day, roughly one per hour.
+</div>
+
+<!-- ============================================================
+     BOOT CAMP
+     ============================================================ -->
+<div class="chapter-header" id="bootcamp">
+  <div class="chapter-num">Chapter 6</div>
+  <h1 class="chapter-title">Smilebringer Boot Camp</h1>
+  <p class="chapter-sub">A solo foot race for the Jeunoan Tree and the Snow Bunny Hats</p>
+</div>
+
+<div class="guide-note">
+  <span style="color:var(--gold, #d9a441);font-weight:700">Era retail (added December 2009).</span>
+  <span style="color:var(--gain);font-weight:700">Confirmed:</span> Phoenix's Mog Wardrobe 8 list
+  includes both Snow Bunny Hats, which it limits to event gear from before June 2010. That suggests
+  Phoenix counts Boot Camp as in era, but the race itself isn't in the code yet.
+</div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 10px">
+  Start at a smilebringer outside a city, run to every <strong>smile helper</strong> checkpoint
+  marked on your map, and get back before the timer runs out. No level limit, and monsters aggro as
+  normal. Each smile helper gives you <strong>30 seconds of Flee</strong> (once per helper), so plan
+  your route so you reach the next helper before it wears off. Movement speed gear, Mazurka and
+  Thief's Flee all help.
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Courses and target times</div>
+  <table>
+    <thead><tr><th>Level</th><th>Course</th><th>Beat this for the prize</th><th>Prize</th></tr></thead>
+    <tbody>
+      <tr><td>Beginner</td><td>East Ronfaure (G-6)</td><td>3:50</td><td rowspan="3">Jeunoan Tree</td></tr>
+      <tr><td>Beginner</td><td>South Gustaberg (I-7)</td><td>4:30</td></tr>
+      <tr><td>Beginner</td><td>East Sarutabaruta (G-11)</td><td>4:00</td></tr>
+      <tr><td>Intermediate</td><td>La Theine Plateau (K-8)</td><td>4:00</td><td rowspan="3">Snow Bunny Hat</td></tr>
+      <tr><td>Intermediate</td><td>Konschtat Highlands (I-6)</td><td>4:40</td></tr>
+      <tr><td>Intermediate</td><td>Tahrongi Canyon (I-6)</td><td>3:10</td></tr>
+      <tr><td>Advanced</td><td>Batallia Downs (K-8)</td><td>4:25</td><td rowspan="3">Snow Bunny Hat +1</td></tr>
+      <tr><td>Advanced</td><td>Rolanberry Fields (I-6)</td><td>4:45</td></tr>
+      <tr><td>Advanced</td><td>Sauromugue Champaign (F-6)</td><td>5:00</td></tr>
+    </tbody>
+  </table>
+</div>
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px">
+  Finishing inside the slower qualifying time gives a Roast Turkey (Ronfaure courses), Candy Ring
+  (Gustaberg courses) or Candy Cane (Sarutabaruta courses). Reported starters: Whispering Tortoise
+  (East Sarutabaruta G-11, outside Leviathan's Gate), Wandering Cloud (South Gustaberg I-7, west of
+  the Bastok Markets exit) and Acacia (Batallia Downs K-8, outside the Upper Jeuno exit).
+</p>
+
+<!-- ============================================================
+     SHOPS
+     ============================================================ -->
+<div class="chapter-header" id="shops">
+  <div class="chapter-num">Chapter 7</div>
+  <h1 class="chapter-title">Festival Shops and Fireworks</h1>
+  <p class="chapter-sub">What the stalls sold, and where to get fireworks today</p>
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Era festival stalls <span style="font-weight:400">(retail 2008&ndash;2009)</span></div>
+  <table>
+    <tbody>
+      <tr><th>Where</th><td>Northern San d'Oria (D-8), Port Bastok (L-8), Windurst Waters north (G-10), and Upper Jeuno (G-7) in 2009</td></tr>
+      <tr><th>10,000 gil</th><td>Dream Hat, San d'Orian Tree, Bastokan Tree, Windurstian Tree, Kadomatsu</td></tr>
+      <tr><th>Fireworks</th><td>Popstar, Brilliant Snow, Sparkling Hand, Air Rider, Cracker, Twinkle Shower, Little Comet. The wikis' firework prices disagree, so we haven't listed them</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Kindlix, Port Jeuno <span style="font-weight:400">(confirmed, sells year-round)</span></div>
+  <table>
+    <thead><tr><th>Firework</th><th>Price</th><th>Firework</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/item/4167" data-item="4167">Cracker</a></td><td>25</td><td><a href="/item/4215" data-item="4215">Popstar</a></td><td>50</td></tr>
+      <tr><td><a href="/item/4168" data-item="4168">Twinkle Shower</a></td><td>25</td><td><a href="/item/4216" data-item="4216">Brilliant Snow</a></td><td>50</td></tr>
+      <tr><td><a href="/item/4169" data-item="4169">Little Comet</a></td><td>25</td><td><a href="/item/4218" data-item="4218">Air Rider</a></td><td>100</td></tr>
+      <tr><td><a href="/item/4217" data-item="4217">Sparkling Hand</a></td><td>25</td><td colspan="2" style="color:var(--ink-soft)">Kindlix stocks other fireworks too. Prices are flat (no fame discount)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="guide-tip">
+  Fireworks are your holiday-fame filler (<a href="#smilebringers">Chapter 2</a>). A stack of
+  Crackers or Sparkling Hands from Kindlix is the cheapest way to max fame fast.
+  <a href="/vendors">Vendor Directory</a> has the rest of Kindlix's stock.
+</div>
+
+<!-- ============================================================
+     CAKES — CRAFTER'S ANGLE
+     ============================================================ -->
+<div class="chapter-header" id="cakes">
+  <div class="chapter-num">Chapter 8</div>
+  <h1 class="chapter-title">The Crafter's Angle: Holiday Cakes</h1>
+  <p class="chapter-sub">Five Starlight cakes, all craftable on Phoenix right now</p>
+</div>
+
+<div class="guide-note">
+  <span style="color:var(--gain);font-weight:700">Confirmed</span> from Phoenix's
+  <code>sql/synth_recipes.sql</code> and item scripts. Every recipe uses a <strong>Fire crystal</strong>.
+  These are all mage foods: HP +8, a chunk of MP and INT, for 3 hours (the HQ lasts 4).
+</div>
+<div class="quick-ref">
+  <div class="qr-head">Starlight cakes</div>
+  <table>
+    <thead><tr><th>Cake</th><th>Cooking</th><th>Ingredients</th><th>Effect (NQ)</th><th>HQ</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/item/5614" data-item="5614">Konigskuchen</a></td><td>65</td><td>San d'Orian Flour, Pie Dough, Maple Sugar, Selbina Milk, San d'Orian Grapes, Yagudo Cherry, Distilled Water, Bird Egg</td><td>MP +3% (max 13), INT +2, MP while healing +1</td><td><a href="/item/5615" data-item="5615">Uberkuchen</a></td></tr>
+      <tr><td><a href="/item/5542" data-item="5542">Gateau aux Fraises</a></td><td>69</td><td>San d'Orian Flour, Selbina Butter, Maple Sugar, Rolanberry &times;2, Selbina Milk, Distilled Water, Bird Egg</td><td>MP +8% (max 50), INT +1, HP &amp; MP while healing +1</td><td><a href="/item/5543" data-item="5543">Midwinter Dream</a></td></tr>
+      <tr><td><a href="/item/5550" data-item="5550">Buche au Chocolat</a></td><td>78 (Woodworking 3)</td><td>San d'Orian Flour, Selbina Butter, Bay Leaves, Maple Sugar, Kukuru Bean, Selbina Milk, Bubble Chocolate, Bird Egg</td><td>MP +3% (max 13), INT +2, MP while healing +4</td><td>Sylvan Excursion</td></tr>
+      <tr><td><a href="/item/5552" data-item="5552">Black Pudding</a></td><td>89</td><td>San d'Orian Flour, Selbina Butter, Cinnamon, Kitron, Saruta Orange, Buburimu Grapes, Royal Grapes, Bird Egg</td><td>MP +5% (max 25), INT +4, HP &amp; MP while healing +1</td><td>Dusky Indulgence</td></tr>
+      <tr><td><a href="/item/5616" data-item="5616">Lebkuchen House</a></td><td>90</td><td>San d'Orian Flour, Selbina Butter, Baking Soda, Honey, Cinna-cookie, Bubble Chocolate, Distilled Water, Bird Egg</td><td>MP +10% (max 45), INT +3, HP while healing +2, MP +1</td><td><a href="/item/5617" data-item="5617">Lebkuchen Manse</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quick-ref">
+  <div class="qr-head">Phoenix AH snapshot, Nov 30, 2026</div>
+  <table>
+    <thead><tr><th>Item</th><th>What the AH shows</th></tr></thead>
+    <tbody>
+      <tr><td>Buche au Chocolat</td><td>17 sales all time, average 1,442; last sale 1,510 (Nov 21); none listed</td></tr>
+      <tr><td>Gateau aux Fraises, Midwinter Dream, Black Pudding, Konigskuchen, Lebkuchen House/Manse</td><td>No sales recorded, none listed</td></tr>
+      <tr><td>Holiday trees, Kadomatsu, fireworks</td><td>No sales recorded, none listed</td></tr>
+      <tr><td>Ginger Cookie (Dream Hat +1 food)</td><td>Busy: 40 listed, recent stacks of 99 selling at 3,500</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="guide-warning">
+  <strong>Think before you stockpile cakes.</strong> In the era event, Astral Boxes, gift tokens and
+  the Dream Platter/Coffer/Stocking all hand out these same cakes for free. If Phoenix runs those
+  activities, expect more cakes on the market, not fewer. The demand we've actually seen for Buche
+  au Chocolat came from the Harvest Festival, which accepted it as a sweet. The trees are the more
+  interesting December item: needed for the Dream Hat +1, not Ex on Phoenix, and nobody has listed
+  one yet.
+</div>
+
+<!-- ============================================================
+     OTHER VERSIONS
+     ============================================================ -->
+<div class="chapter-header" id="versions">
+  <div class="chapter-num">Chapter 9</div>
+  <h1 class="chapter-title">Other Era Versions Phoenix Could Run</h1>
+  <p class="chapter-sub">Every card from these years already exists in Phoenix's item tables</p>
+</div>
+
+<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 10px">
+  The activities changed from year to year. Phoenix's item table has the event cards from all of
+  these years (Aldebaran through Sirius, Magellan, Andromeda, Cassiopeia and Perseus), so any of
+  them could come back. If Phoenix's announcement mentions one of these, here's what it means:
+</p>
+<div class="quick-ref">
+  <div class="qr-head">Earlier versions <span style="font-weight:400">(era retail)</span></div>
+  <table>
+    <thead><tr><th>Year</th><th>Activity</th><th>Reward</th></tr></thead>
+    <tbody>
+      <tr><td>2004</td><td>Smilebringers first appear; tree craftsmen and moogles in the three nations</td><td>Dream Hat, Dream Hat +1, the three holiday trees</td></tr>
+      <tr><td>2005</td><td><strong>Greeting cards</strong>: pass a star card (Aldebaran, Betelgeuse, Canopus, Capella, Pleiades, Rigel or Sirius) to players of a set job and level range, three hand-offs, then turn it in yourself. Each hand-off paid the trader a stack of their nation's fireworks, and 10 of those bought a free outpost warp from that nation's teleporter, with no level limit</td><td>Dream Robe; Dream Robe +1 if everyone in the chain wears a Dream Robe</td></tr>
+      <tr><td>2006</td><td><strong>Twinkling Treant</strong>: every 15 minutes a treant replaces the smilebringer. /cheer it back to the fountain (not the Nomad Moogle), then find the impostor smilebringer among four NPCs</td><td>Dream Platter (San d'Oria), Dream Coffer (Bastok) or Dream Stocking (Windurst), then Dream Robe, then Dream Robe +1</td></tr>
+      <tr><td>2007</td><td><strong>Magellan / Andromeda cards</strong>: a moogle checks a partymate against a level band, race/gender and job. Each miss earns a Magellan Card; a full match earns an Andromeda Card</td><td>Dream Boots first, then furnishings, holiday food, the three stables neckpieces (warp to a nation's chocobo stables), and the Rabbit, Worm and Mandragora costume belts</td></tr>
+      <tr><td>2008&ndash;2009</td><td>The version this guide covers (Chapters 2&ndash;5), plus Boot Camp in 2009</td><td>Everything above</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="guide-note" id="not-here">
+  <strong>Not expected on Phoenix:</strong> anything added after the 75-cap era: Dream Trousers and
+  Dream Pants (the goblin present hunt), Dream Mittens, the Leafkin weapons and caps, the Snowman Cap
+  and Frosty Cap, the nation minigames, and the Starlight Cake and Buche des &Eacute;toiles
+  furnishings. They exist in Phoenix's item tables, but nothing in the code gives them out, and
+  Phoenix's Mog Wardrobe 8 list leaves them out on purpose.
+</div>
+
+<div class="level-band">
+  <span class="band-range">Sources</span>
+  <span class="band-label">Where every number on this page comes from</span>
+</div>
+<div class="guide-note">
+  Phoenix server code (<code>github.com/phoenixffxi/Phoenix</code>, beta branch Nov 29, 2026 and
+  live branch Nov 10, 2026):
+  <code>scripts/events/starlight_celebration.lua</code> and <code>scripts/events/handler.lua</code>
+  (decorations, music, December JST check); <code>scripts/globals/server.lua</code> (checked at JP
+  midnight); <code>sql/item_basic.sql</code>, <code>item_equipment.sql</code>,
+  <code>item_mods.sql</code>, <code>item_usable.sql</code>, <code>item_furnishing.sql</code> (stats,
+  flags, moghancements); <code>scripts/items/*.lua</code> (food effects, Dream Hat +1 and Dream
+  Boots +1 uses, Selbina Milk with Dream Robe +1); <code>sql/synth_recipes.sql</code> (cakes);
+  <code>scripts/zones/Port_Jeuno/npcs/Kindlix.lua</code> (fireworks);
+  <code>scripts/globals/event_storage.lua</code> and
+  <code>modules/phoenix/lua/data/cosmetic_wardrobe_items.lua</code> (storage);
+  <code>modules/phoenix/lua/custom/pernicious_presents_event.lua</code> (launch event).
+  Phoenix's Harvest Festival announcement (phoenix-xi.com/blog, Oct 15, 2026). AH figures from the
+  Phoenix item browser, Nov 30, 2026.
+  Era activities, NPCs and grids: FFXIclopedia's Starlight Celebration guides for 2005&ndash;2009,
+  BG-Wiki's Starlight Celebration Guide, and the official 2004 and 2008 event notices.
+</div>
+
+<footer id="siteFooter"></footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
+window.AH=null;
+function load(){
+ try{
+  var c=JSON.parse(localStorage.getItem(CACHE_KEY));
+  if(c&&c.prices&&(Date.now()/1000-c.fetched)<MAX_AGE){window.AH=c.prices;show(c);return;}
+ }catch(e){}
+ var x=new XMLHttpRequest();
+ x.open('GET','/data/ah-prices.json');
+ x.onload=function(){
+  if(x.status===200){
+   try{
+    var d=JSON.parse(x.responseText);
+    window.AH=d.prices;
+    try{localStorage.setItem(CACHE_KEY,x.responseText);}catch(e){}
+    show(d);
+   }catch(e){}
+  }
+ };
+ x.send();
+}
+function show(d){
+ if(!window.PT)return;
+ var el=document.getElementById('ahStatus');
+ if(!el)return;
+ var ago=Math.floor((Date.now()/1000-d.fetched)/60);
+ var t=ago<60?ago+'m ago':Math.floor(ago/60)+'h ago';
+ el.innerHTML='<span class="ah-dot"></span>AH: '+d.count+' items ('+t+')';
+ el.title='Prices from PSXI.gg for PhoenixXI';
+ el.style.display='';
+}
+load();
+})();</script>
+<script src="/table-tools.34610db5.js" defer></script>
+</body>
+</html>

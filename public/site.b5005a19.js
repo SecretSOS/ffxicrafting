@@ -206,7 +206,9 @@ function initChrome(){
   var isVendors=p==='/vendors';
   var isFishCodex=p==='/fishing';
   var isGarden=p==='/gathering/gardening';
-  var isTool=isProfit||isVendors||isFishCodex||isGarden;
+  var isStarlight=p==='/starlight-celebration';
+  var isHarvest=p==='/harvest-festival';
+  var isTool=isProfit||isVendors||isFishCodex||isGarden||isStarlight||isHarvest;
   var toolsDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isTool)+'">Tools <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
   toolsDD+='<span class="nav-dd-label">Market Tools</span>';
   toolsDD+='<a href="/profit"'+acl(isProfit)+'>Profit Finder</a>';
@@ -215,6 +217,10 @@ function initChrome(){
   toolsDD+='<span class="nav-dd-label">Gathering Tools</span>';
   toolsDD+='<a href="/fishing"'+acl(isFishCodex)+'>Fishing Codex</a>';
   toolsDD+='<a href="/gathering/gardening"'+acl(isGarden)+'>Gardening Lookup</a>';
+  toolsDD+='<span class="nav-dd-sep"></span>';
+  toolsDD+='<span class="nav-dd-label">Seasonal Events</span>';
+  toolsDD+='<a href="/starlight-celebration"'+acl(isStarlight)+'>Starlight Celebration</a>';
+  toolsDD+='<a href="/harvest-festival"'+acl(isHarvest)+'>Harvest Festival</a>';
   toolsDD+='</div></div>';
 
   tb.innerHTML=
