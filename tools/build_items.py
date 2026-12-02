@@ -76,6 +76,21 @@ sources_by_item = {}
 for r in db.execute(f'SELECT * FROM sources WHERE content IS NULL OR content IN {ERA_SQL}'):
     sources_by_item.setdefault(r['item_id'], []).append(dict(r))
 
+# Gardening rows are stored as where_ "seed S / elem A+B", notes "weight W" (Phoenix gardening_results).
+# Seed and element numbers per Phoenix src/map/items/item_flowerpot.h (FLOWERPOT_PLANT_TYPE / _ELEMENT_TYPE).
+GARDEN_SEED_NAMES = {1: 'Fruit Seeds', 2: 'Herb Seeds', 3: 'Grain Seeds', 4: 'Vegetable Seeds', 5: 'Cactus Stems',
+                     6: 'Tree Cuttings', 7: 'Tree Saplings', 8: 'Wildgrass Seeds'}
+GARDEN_ELEM_NAMES = ['None', 'Fire', 'Ice', 'Wind', 'Earth', 'Lightning', 'Water', 'Light', 'Dark']
+_GARDEN_RX = re.compile(r'seed (\d+) / elem (\d+)\+(\d+)')
+_WEIGHT_RX = re.compile(r'weight (\d+)')
+GARDEN_TOTAL = {}   # where_ -> total weight of every result for that seed + element pair
+for _rows in sources_by_item.values():
+    for _s in _rows:
+        if _s['type'] == 'gardening':
+            _w = _WEIGHT_RX.search(_s['notes'] or '')
+            if _w:
+                GARDEN_TOTAL[_s['where_']] = GARDEN_TOTAL.get(_s['where_'], 0) + int(_w.group(1))
+
 recipes = {}
 for r in db.execute(f'SELECT * FROM recipes WHERE content_tag IS NULL OR content_tag IN {ERA_SQL}'):
     recipes[r['id']] = dict(r)
@@ -165,6 +180,56 @@ def _src_attr(s):
 def _gate(s):
     return f' <span class="pill">{escape(s["gate"])}</span>' if s.get('gate') else ''
 
+def _garden_pairs_text(pairs):
+    """pairs: set of (a, b) element numbers. Collapse 'X with every element (or none)' into one phrase."""
+    left, parts = set(pairs), []
+    for e in range(8, -1, -1):
+        if all((e, x) in left or (x, e) in left for x in range(9)):
+            parts.append(f'{GARDEN_ELEM_NAMES[e]} + any element (or none)')
+            left = {p for p in left if e not in p}
+    for a, b in sorted(left, key=lambda p: (-max(p), -min(p))):
+        if a == b:
+            parts.append(f'{GARDEN_ELEM_NAMES[a]} only' if a else 'No element')
+        elif 0 in (a, b):
+            parts.append(f'{GARDEN_ELEM_NAMES[max(a, b)]} only')
+        else:
+            parts.append(f'{GARDEN_ELEM_NAMES[max(a, b)]} + {GARDEN_ELEM_NAMES[min(a, b)]}')
+    seen, out = set(), []
+    for p in parts:
+        if p not in seen:
+            seen.add(p); out.append(p)
+    return ', '.join(out)
+
+
+def render_gardening(group):
+    by_seed, raw = {}, []
+    for s in group:
+        m = _GARDEN_RX.search(s['where_'] or '')
+        if not m:
+            raw.append(s)
+            continue
+        seed, a, b = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        w = _WEIGHT_RX.search(s['notes'] or '')
+        tot = GARDEN_TOTAL.get(s['where_'])
+        ch = (int(w.group(1)) / tot * 100) if (w and tot) else None
+        d = by_seed.setdefault(seed, {'pairs': set(), 'ch': []})
+        d['pairs'].add((a, b))
+        if ch is not None:
+            d['ch'].append(ch)
+    h = ('<p class="soft" style="font-size:.85em;margin:.2em 0 .6em">The two strongest elements in the pot decide the harvest. '
+         'They come from the crystals you feed it, plus the day and a few other factors. Chance = how often this item is the result for that seed and those elements.</p>')
+    h += '<table><thead><tr><th>Seed</th><th>Elements</th><th class="num">Chance</th></tr></thead><tbody>'
+    for seed in sorted(by_seed, key=lambda k: -max(by_seed[k]['ch'] or [0])):
+        d = by_seed[seed]
+        lo, hi = (min(d['ch']), max(d['ch'])) if d['ch'] else (None, None)
+        ch = '—' if lo is None else (f'{lo:.0f}%' if round(lo) == round(hi) else f'{lo:.0f}–{hi:.0f}%')
+        h += (f'<tr><td>{escape(GARDEN_SEED_NAMES.get(seed, f"Seed {seed}"))}</td>'
+              f'<td>{escape(_garden_pairs_text(d["pairs"]))}</td><td class="num">{ch}</td></tr>')
+    for s in raw:
+        h += f'<tr{_src_attr(s)}><td>{escape(s["where_"] or "—")}</td><td class="soft">{escape(s["notes"] or "")}</td><td class="num">{fmt_pct(s["pct"])}</td></tr>'
+    return h + '</tbody></table>'
+
+
 def render_sources(item_sources):
     rows = [s for s in item_sources if s['type'] not in ('synthesis','desynthesis')]
     if not rows:
@@ -203,10 +268,7 @@ def render_sources(item_sources):
             h += '</tbody></table>'
 
         elif stype == 'gardening':
-            h += '<table><thead><tr><th>Method</th><th class="num">Rate</th><th class="hide-sm">Notes</th></tr></thead><tbody>'
-            for s in sorted(group, key=lambda s: (-(s['pct'] or 0))):
-                h += f'<tr{_src_attr(s)}><td>{escape(s["where_"] or "—")}</td><td class="num">{fmt_pct(s["pct"])}</td><td class="soft hide-sm">{escape(s["notes"] or "")}</td></tr>'
-            h += '</tbody></table>'
+            h += render_gardening(group)
 
         elif stype == 'fishing':
             h += '<table><thead><tr><th>Zone</th><th>Details</th><th class="hide-sm">Notes</th></tr></thead><tbody>'
