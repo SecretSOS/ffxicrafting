@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Generate public/sitemap.xml (no item pages — those now link to the Phoenix wiki)."""
+"""Generate public/sitemap.xml, including every item page (public/item/<id>-<slug>.html).
+Item pages were left out for a while; re-added 2026-12-02 after search traffic dropped."""
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITEMAP = os.path.join(ROOT, 'public', 'sitemap.xml')
@@ -64,6 +66,13 @@ if os.path.isdir(zone_dir):
     for zf in sorted(os.listdir(zone_dir)):
         if zf.endswith('.html') and zf != 'index.html':
             sm += f'<url><loc>{SITE}/zone/{zf[:-5]}</loc></url>\n'
+
+# item pages: the real <id>-<slug> pages only; bare <id>.html files are redirect stubs to them
+item_dir = os.path.join(ROOT, 'public', 'item')
+if os.path.isdir(item_dir):
+    for itf in sorted(os.listdir(item_dir)):
+        if re.match(r'^\d+-.+\.html$', itf):
+            sm += f'<url><loc>{SITE}/item/{itf[:-5]}</loc></url>\n'
 
 sm += '</urlset>\n'
 

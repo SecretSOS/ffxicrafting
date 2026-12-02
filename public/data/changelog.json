@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "Item search fixed",
+    "desc": "A bug left item pages out of the site's search listings. It has been corrected, and item searching should be functional again. Also trimmed the donation note.",
+    "tags": ["fix", "site"]
+  },
+  {
     "date": "2026-11-30",
     "title": "Starlight Celebration guide, Conquest page & seasonal nav",
     "desc": "Added a Starlight Celebration event guide with quest walkthroughs, Dream Hat +1 upgrade path, and reward tables. New hidden Conquest standings page (live data from Phoenix). Harvest Festival page fix. Seasonal events now have their own nav dropdown.",
