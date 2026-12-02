@@ -2,7 +2,7 @@
   {
     "date": "2026-12-02",
     "title": "Item search fixed",
-    "desc": "A bug left item pages out of the site's search listings. It has been corrected, and item searching should be functional again. Also trimmed the donation note.",
+    "desc": "A bug left item pages out of the site's search listings. It has been corrected, and item searching should be functional again.",
     "tags": ["fix", "site"]
   },
   {

@@ -2,6 +2,11 @@
 /* nav.js — site chrome: SVG icons, top-bar, guild-bar, sidebar, footer, clock.
    Loaded synchronously in <head>. Call initChrome() after placeholder elements exist. */
 
+/* Vercel Web Analytics on every page (restored 2026-12-02). bundle_assets.py strips the old per-page
+   <script src="/_vercel/insights/script.js"> tag, so it is loaded from here instead. Only runs on the live
+   site: the script path exists only on Vercel. */
+(function(){try{if(!/(^|\.)ffxicrafting\.com$/.test(location.hostname))return;if(document.querySelector('script[src*="/_vercel/insights/"]'))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+
 (function(){try{var t=localStorage.getItem('phoenix-theme');if(t==='harvest'){t='dark';localStorage.setItem('phoenix-theme',t)}if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 
 var _SVG='<svg style="display:none" aria-hidden="true">'
