@@ -210,14 +210,15 @@ GARDENING_TOOL_HTML = """\
 <section class="panel pad gd-panel">
  <div class="ft-head"><h2>Gardening Lookup</h2></div>
  <div id="gd-body">
-  <p class="panel-note">Pick a seed and crystal(s) to see what you can harvest.</p>
+  <p class="panel-note">Pick a seed and its crystal(s) to see exactly what you can harvest.</p>
   <div class="ft-selects">
    <div class="ft-field"><label for="gd-seed">Seed</label><select id="gd-seed"><option value="">— choose seed —</option></select></div>
-   <div class="ft-field"><label for="gd-c1">Crystal 1</label><select id="gd-c1"></select></div>
-   <div class="ft-field" id="gd-c2-wrap" style="display:none"><label for="gd-c2">Crystal 2</label><select id="gd-c2"></select></div>
+   <div class="ft-field" id="gd-c2-wrap" style="display:none"><label for="gd-c2">1st crystal</label><select id="gd-c2"></select></div>
+   <div class="ft-field"><label for="gd-c1" id="gd-c1-label">Crystal</label><select id="gd-c1"></select></div>
    <span class="filter-count" id="gd-count"></span>
   </div>
-  <div style="overflow-x:auto;margin-top:12px"><table class="ft-table"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Weight</th><th class="num">Chance</th></tr></thead><tbody id="gd-results"><tr><td colspan="4" style="color:var(--ink-faint);text-align:center;padding:24px">Select a seed to begin</td></tr></tbody></table></div>
+  <p class="gd-hint" id="gd-hint"></p>
+  <div style="overflow-x:auto;margin-top:8px"><table class="ft-table"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Chance</th></tr></thead><tbody id="gd-results"><tr><td colspan="3" style="color:var(--ink-faint);text-align:center;padding:18px">Select a seed to begin</td></tr></tbody></table></div>
  </div>
 </section>
 """
@@ -471,88 +472,110 @@ def build_digging():
 # ─── Gardening ──────────────────────────────────────────────────────
 
 def build_gardening():
-    rows = db.execute(
-        "SELECT item_id, where_, qty_lo, qty_hi, notes FROM sources WHERE type='gardening'"
-    ).fetchall()
+    # Exact odds and seed facts come from tools/lib/gardening.py, which follows Phoenix's server code.
+    from lib import gardening as G
+    combos = G.load(db)
+    n_mix = len(combos)
+    gd_link = lambda i: item_link(i) if i in ITEMS else esc(G.EXTRA_NAMES.get(i, f'Item #{i}'))
+    approx = False
 
-    data = defaultdict(lambda: defaultdict(list))
-    for r in rows:
-        m = re.match(r'seed (\d+) / elem (\d+)\+(\d+)', r['where_'] or '')
-        if not m:
-            continue
-        seed, e1, e2 = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        weight = 0
-        try:
-            weight = float(r['notes']) if r['notes'] else 0
-        except (ValueError, TypeError):
-            pass
-        qty_lo = r['qty_lo'] or 1
-        qty_hi = r['qty_hi'] or qty_lo
-        data[seed][(e1, e2)].append({
-            'id': r['item_id'],
-            'weight': weight,
-            'qty_lo': qty_lo,
-            'qty_hi': qty_hi,
-        })
+    body = '<header class="panel pad gd-hero"><h1>Gardening</h1>'
+    body += (f'<p class="gd-sub">8 seeds &middot; {n_mix} seed-and-crystal mixes &middot; exact harvest odds, '
+             'worked out from Phoenix&rsquo;s server code</p>')
+    body += ('<p class="gd-intro">Plant a seed in a flowerpot in your Mog House, feed it a crystal while it grows, '
+             'then harvest. The seed and the crystal decide what you get.</p>')
+    body += '<details class="gd-101"><summary>Gardening 101</summary><ul>'
+    body += ('<li><b>One crystal</b> for Herb, Grain, Vegetable and Wildgrass Seeds, fed when the plant reaches its second sprouts. '
+             '<b>Two crystals</b> for Fruit Seeds, Cactus Stems, Tree Cuttings and Tree Saplings: one at the first sprouts, one at the second.</li>')
+    body += ('<li><b>Each seed has its own element</b>: ' + ', '.join(
+                f'{G.SEEDS[k][0].replace(" Seeds", "")} {G.ELEMENTS[G.SEEDS[k][2]]}' for k in sorted(G.SEEDS)) +
+             '. A crystal that matches it makes the plant stronger, which shifts the harvest toward the bottom of that mix&rsquo;s '
+             'result list and the top of its quantity range.</li>')
+    body += ('<li><b>Skipping a crystal</b> counts as &ldquo;None&rdquo;. That is a mix of its own with its own results.</li>')
+    body += ('<li><b>Each planting gets a random roll</b> when you plant it. The roll and your crystals together pick the result, '
+             'so the same mix can give different items. The chances below cover every possible roll.</li>')
+    body += ('<li><b>Check every pot once per growth stage.</b> If a stage ends without you examining the pot and it ran longer than '
+             '36 Vana&rsquo;diel days (about 35 real hours), the plant wilts.</li>')
+    body += ('<li><b>Day, moon phase, pot type and furniture</b> don&rsquo;t change the harvest under Phoenix&rsquo;s published settings, '
+             'which switch those effects off.</li>')
+    body += '</ul></details></header>\n'
 
-    body = '<header class="panel pad"><h1>Gardening</h1>'
-    body += '<p class="lede">Plant a seed in a flowerpot, feed it crystals, and harvest the result. Two-crystal seeds (herb, tree cuttings, tree saplings, wildgrass) accept two crystals fed over time; single-crystal seeds only use one.</p>'
-    body += '<p style="margin-top:.8em;color:var(--ink-soft);font-size:.92rem;line-height:1.6">'
-    body += 'Gardening is done inside your Mog House using flowerpots. Buy a flowerpot from the Mog House furnishing NPC, place it in your house, and plant a seed. '
-    body += 'Over real-world time your plant will grow through several stages. Feeding it elemental crystals during growth determines what it produces at harvest. '
-    body += 'Different seed and crystal combinations yield different items — the tables below show every possible outcome with exact weights. '
-    body += 'Gardening is a popular way to obtain crafting materials, rare seeds, and elemental ores without leaving town. '
-    body += 'You can tend up to 10 flowerpots across your Mog House and storage, making it a reliable passive income source.</p></header>\n'
-
-    body += '<div class="guide-tip" style="margin:0 1.2em 1em"><strong>Moghancement: Gardening</strong> — '
-    body += 'Use <b>Earthen Flower Pots</b> (or any pot with Earth aura). 7 Workbenches + your 10 pots gives you medium Moghancement: Gardening for cheap. '
-    body += 'Moghancement increases yield and can affect rare seed drops.</div>\n'
+    body += ('<div class="guide-tip gd-tip"><strong>Moghancement: Gardening</strong> doubles how long a plant can go unchecked, '
+             'from 36 to 72 Vana&rsquo;diel days. To get it, Earth must be your strongest furniture element and a Gardening piece your '
+             'highest Earth piece: one or two <b>Workbenches</b> (Earth 6) usually do it, or an <b>Oak Table</b> (9) or '
+             '<b>Maple Table</b> (8). Flowerpots count toward Earth (1&ndash;4 each) but grant Moghancement: Earth, so they '
+             'can&rsquo;t be your top piece. A tie between elements gives no Moghancement at all.</div>\n')
 
     body += GARDENING_TOOL_HTML
 
-    for seed_num in sorted(data.keys()):
-        sname, sid = SEED_NAMES.get(seed_num, (f'Seed Type {seed_num}', None))
-        combos = data[seed_num]
-        total_results = sum(len(v) for v in combos.values())
-
-        seed_label = item_link(sid) if sid else esc(sname)
-
-        body += f'<section class="panel pad"><details class="zone"><summary>{seed_label} <span class="badge">{len(combos)} combos, {total_results} results</span></summary>\n'
-        body += '<div class="zone-body">\n'
-        body += '<table><thead><tr><th>Crystal 1</th><th>Crystal 2</th><th>Result</th><th style="text-align:right">Qty</th><th style="text-align:right">Weight</th></tr></thead><tbody>\n'
-
-        for (e1, e2) in sorted(combos.keys()):
-            results = combos[(e1, e2)]
-            total_w = sum(r['weight'] for r in results)
-            results.sort(key=lambda r: -r['weight'])
-
-            for i, r in enumerate(results):
-                pct = (r['weight'] / total_w * 100) if total_w else 0
-                e1_name = ELEMENTS.get(e1, '?')
-                e2_name = ELEMENTS.get(e2, '?')
-                e1_var = EL_CSS.get(e1, '')
-                e2_var = EL_CSS.get(e2, '')
-                e1_html = f'<span class="el" style="color:var({e1_var})">{e1_name}</span>' if e1 else '<span class="el">—</span>'
-                e2_html = f'<span class="el" style="color:var({e2_var})">{e2_name}</span>' if e2 else '<span class="el">—</span>'
-
-                qty_str = f'{r["qty_lo"]}' if r['qty_lo'] == r['qty_hi'] else f'{r["qty_lo"]}–{r["qty_hi"]}'
-
+    body += '<section class="panel pad gd-all"><h2>Every mix</h2><p class="gd-note">Open a seed to see every crystal mix and its exact odds. Results that can&rsquo;t happen are left out.</p>'
+    for seed in sorted(G.SEEDS):
+        name, sid, own, tree = G.SEEDS[seed]
+        keys = sorted(k for k in combos if k[0] == seed)
+        if not keys:
+            continue
+        label = item_link(sid) if sid else esc(name)
+        kind = 'two crystals' if tree else 'one crystal'
+        body += (f'<details class="gd-seed"><summary>{label}<span class="gd-meta">{kind} &middot; own element '
+                 f'{G.ELEMENTS[own]} &middot; {len(keys)} mixes</span></summary>\n')
+        body += '<table class="gd-tbl"><thead><tr>'
+        body += '<th>1st crystal</th><th>2nd crystal</th>' if tree else '<th>Crystal</th>'
+        body += '<th>Result</th><th class="num">Qty</th><th class="num">Chance</th></tr></thead><tbody>\n'
+        for (_s, e1, e2) in sorted(keys, key=lambda k: (k[2], k[1]) if tree else (k[1],)):
+            res = G.odds(seed, e1, e2, combos[(seed, e1, e2)])
+            for i, r in enumerate(res):
+                cls = ' class="gd-first"' if i == 0 else ''
+                body += f'<tr{cls}>'
                 if i == 0:
-                    body += f'<tr><td rowspan="{len(results)}">{e1_html}</td><td rowspan="{len(results)}">{e2_html}</td>'
-                else:
-                    body += '<tr>'
-                body += f'<td>{item_link(r["id"])}</td><td style="text-align:right">{qty_str}</td><td class="pct" style="text-align:right">{pct:.0f}%</td></tr>\n'
-
-        body += '</tbody></table>\n'
-        body += '</div></details></section>\n'
+                    span = f' rowspan="{len(res)}"'
+                    el = lambda e: (f'<span class="el" style="color:var({EL_CSS.get(e, "")})">{G.ELEMENTS[e]}</span>'
+                                    if e else '<span class="el soft">None</span>')
+                    body += (f'<td{span}>{el(e2)}</td><td{span}>{el(e1)}</td>' if tree else f'<td{span}>{el(e1)}</td>')
+                q = f'{r["qlo"]}' if r['qlo'] == r['qhi'] else f'{r["qlo"]}&ndash;{r["qhi"]}'
+                approx = approx or r.get('approx', False)
+                body += f'<td>{gd_link(r["id"])}</td><td class="num">{q}</td><td class="num pct">{r["chance"]:.0f}%</td></tr>\n'
+        body += '</tbody></table></details>\n'
+    if approx:
+        body += '<p class="gd-note">Some mixes show approximate odds: rebuild the database (build_db.py) to get every result.</p>'
+    body += '</section>\n'
 
     gd_scripts = '\n<script src="/gardening-data.js"></script>\n<script src="/gardening-tool.js"></script>\n'
-    out = page('Gardening', 'Gardening seed and crystal combinations with exact drop weights.', 'gardening', body,
-               extra_css_append=TOOL_CSS, extra_scripts=gd_scripts)
+    out = page('Gardening', 'FFXI gardening: every seed and crystal mix with exact harvest odds for Phoenix (era 75).',
+               'gardening', body, extra_css_append=TOOL_CSS + GARDEN_CSS, extra_scripts=gd_scripts)
     fp = os.path.join(OUT, 'gardening.html')
     with open(fp, 'w', encoding='utf-8') as f:
         f.write(out)
-    print(f"  gardening.html: {len(data)} seeds, {sum(sum(len(v) for v in combos.values()) for combos in data.values())} results ({os.path.getsize(fp)/1024:.0f} KB)")
+    print(f"  gardening.html: {n_mix} mixes ({os.path.getsize(fp)/1024:.0f} KB)")
+
+
+GARDEN_CSS = """
+.gd-hero{padding:18px 22px}
+.gd-hero h1{font-size:24px;margin:0 0 4px}
+.gd-sub{margin:0;color:var(--ink-soft);font-size:.86rem}
+.gd-intro{margin:.7em 0 0;font-size:.92rem;line-height:1.55}
+.gd-101{margin-top:.8em;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.gd-101 summary{cursor:pointer;padding:8px 14px;font-size:.86rem;font-weight:600;color:var(--accent)}
+.gd-101 ul{margin:0;padding:2px 18px 12px 34px;font-size:.88rem;line-height:1.55}
+.gd-101 li{margin:.35em 0}
+.gd-tip{margin:0 0 14px;font-size:.88rem;line-height:1.55}
+.gd-panel{padding:16px 20px}
+.gd-panel .ft-head{margin-bottom:8px}
+.gd-panel .ft-head h2{font-size:1.1rem}
+.gd-panel .panel-note{margin-bottom:10px;font-size:.86rem}
+.gd-panel .ft-field select{padding:7px 10px;padding-right:30px;font-size:13px}
+.gd-panel .ft-table td,.gd-panel .ft-table th{padding:5px 8px}
+.gd-hint{font-size:.8rem;color:var(--ink-soft);margin:8px 0 0}
+.gd-bar{display:inline-block;height:6px;border-radius:3px;background:var(--accent);opacity:.7;vertical-align:middle;margin-right:6px}
+.gd-all{padding:16px 20px}
+.gd-all h2{font-size:1.1rem;margin:0 0 4px}
+.gd-note{margin:0 0 10px;font-size:.84rem;color:var(--ink-soft)}
+.gd-seed{border-top:1px solid var(--border)}
+.gd-seed summary{cursor:pointer;padding:9px 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gd-meta{font-size:.76rem;color:var(--ink-faint);font-family:var(--font-mono)}
+.gd-tbl{font-size:13px;margin:4px 0 12px}
+.gd-tbl td,.gd-tbl th{padding:4px 8px}
+.gd-tbl tr.gd-first td{border-top:1px solid var(--border)}
+"""
 
 # ─── Fishing ────────────────────────────────────────────────────────
 

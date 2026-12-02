@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
-"""Generate gardening-data.js from the crafting database."""
+"""Generate gardening-data.js from the crafting database.
+
+Odds are exact: tools/lib/gardening.py follows Phoenix's server code (see its docstring).
+results["seed-element1-element2"] = [[item_id, qty_lo, qty_hi, chance_pct], ...], best first.
+element1 = the second-sprouts crystal (the only crystal for one-crystal seeds);
+element2 = the first-sprouts crystal (two-crystal seeds only, else 0).
+"""
 
 import json
 import os
-import re
 import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import gardening as G
+from page_template import _load_icon_positions
 
 DB = os.path.join(os.path.dirname(__file__), '..', 'data', 'ffxi_crafting.db')
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'gardening-data.js')
-
-SEEDS = {
-    1: {"name": "Fruit Seeds", "id": 574, "dual": True},
-    2: {"name": "Herb Seeds", "id": 572, "dual": False},
-    3: {"name": "Grain Seeds", "id": 575, "dual": False},
-    4: {"name": "Vegetable Seeds", "id": 573, "dual": False},
-    5: {"name": "Cactus Stems", "id": 1236, "dual": False},
-    6: {"name": "Tree Cuttings", "id": 1237, "dual": True},
-    7: {"name": "Tree Saplings", "id": 0, "dual": True},
-    8: {"name": "Wildgrass Seeds", "id": 2235, "dual": True},
-}
-
-ELEMENTS = ["None", "Fire", "Ice", "Wind", "Earth", "Lightning", "Water", "Light", "Dark"]
 
 
 def fmt_name(name):
@@ -28,45 +25,26 @@ def fmt_name(name):
 
 
 conn = sqlite3.connect(DB)
-cur = conn.cursor()
+names = {r[0]: r[1] for r in conn.execute("SELECT id, name FROM items")}
+combos = G.load(conn)
+conn.close()
 
 items_used = {}
 results = {}
-
-for sid in range(1, 9):
-    cur.execute("""
-        SELECT s.item_id, i.name, s.where_, s.qty_lo, s.qty_hi, s.notes
-        FROM sources s
-        JOIN items i ON s.item_id = i.id
-        WHERE s.type = 'gardening' AND s.where_ LIKE 'seed ' || ? || ' / %'
-        ORDER BY s.where_, s.notes DESC
-    """, (sid,))
-
-    for row in cur.fetchall():
-        item_id, item_name, where, qty_lo, qty_hi, notes = row
-        m = re.search(r'elem (\d+)\+(\d+)', where)
-        if not m:
-            continue
-        c1, c2 = int(m.group(1)), int(m.group(2))
-        weight = 0
-        if notes:
-            wm = re.search(r'weight (\d+)', notes)
-            if wm:
-                weight = int(wm.group(1))
-
-        key = f"{sid}-{c1}-{c2}"
-        if key not in results:
-            results[key] = []
-        results[key].append([item_id, qty_lo, qty_hi, weight])
-        items_used[item_id] = fmt_name(item_name)
-
-conn.close()
+for (seed, e1, e2), rows in combos.items():
+    out = []
+    for o in G.odds(seed, e1, e2, rows):
+        out.append([o['id'], o['qlo'], o['qhi'], round(o['chance'], 1)])
+        items_used[o['id']] = fmt_name(names[o['id']]) if o['id'] in names else G.EXTRA_NAMES.get(o['id'], 'Item #%d' % o['id'])
+    results[f"{seed}-{e1}-{e2}"] = out
 
 data = {
-    "seeds": {str(k): [v["name"], v["id"], v["dual"]] for k, v in SEEDS.items()},
-    "elems": ELEMENTS,
+    "seeds": {str(k): [v[0], v[1], v[3], v[2]] for k, v in G.SEEDS.items()},
+    "elems": G.ELEMENTS,
     "items": {str(k): v for k, v in items_used.items()},
     "results": results,
+    "icons": {str(i): p for i, p in ((i, (_load_icon_positions() or {}).get(str(i))) for i in sorted(items_used)) if p},
+    "nolink": sorted(i for i in items_used if i not in names),
 }
 
 js = "var GD=" + json.dumps(data, separators=(',', ':')) + ";"
@@ -77,4 +55,3 @@ with open(OUT, 'w', encoding='utf-8') as f:
 print(f"Wrote {os.path.getsize(OUT):,} bytes to {OUT}")
 print(f"  {len(items_used)} unique items")
 print(f"  {len(results)} seed/crystal combos")
-print(f"  {sum(len(v) for v in results.values())} total result entries")

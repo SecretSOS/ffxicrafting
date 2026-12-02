@@ -281,7 +281,8 @@ for zm in re.finditer(r"\[xi\.zone\.(\w+)\]\s*=\s*\{(.*?)\n    \},", cl, re.S):
     for it, w in rows: S(enum.get(it), 'field_casket', z.lower(), None, round(int(w) / tot * 100, 2), notes='pct = share of the casket item pool, not per casket', file='scripts/globals/casket_loot.lua')
 # ---------- 10. gardening & fishing
 for m in re.finditer(r"INSERT INTO `gardening_results` VALUES \((\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)\)", rd(P('sql/gardening_results.sql'))):
-    S(int(m[5]), 'gardening', None, f'seed {m[2]} / elem {m[3]}+{m[4]}', None, qlo=int(m[6]), qhi=int(m[7]), notes=f'weight {m[8]}', file='sql/gardening_results.sql')
+    # every row is kept, even items outside the site's item list: each one takes up part of the harvest odds
+    cur.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (int(m[5]), 'gardening', None, f'seed {m[2]} / elem {m[3]}+{m[4]}', None, None, None, None, None, int(m[6]), int(m[7]), None, f'weight {m[8]}', 'sql/gardening_results.sql'))
 for m in re.finditer(r"INSERT INTO `fishing_fish` VALUES \((\d+),'([^']*)',(\d+)", rd(P('sql/fishing_fish.sql'))):
     S(int(m[1]), 'fishing', None, None, None, int(m[3]), notes='lo = fishing skill', file='sql/fishing_fish.sql')
 # ---------- 12. conquest point vendors & besieged (Imperial Standing) vendors
