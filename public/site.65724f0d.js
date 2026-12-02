@@ -387,7 +387,9 @@ var CRAFTS=[
 ];
 var input=document.getElementById('search');
 var box=document.getElementById('searchResults');
-if(!input||!box) return;
+if(!input||!box) return false;
+if(input.getAttribute('data-search-ready')) return true;
+input.setAttribute('data-search-ready','1');
 var index=null, active=-1, shown=[];
 
 function itemPageUrl(id){return'/item/'+id;}
@@ -480,9 +482,18 @@ box.addEventListener('click',function(e){
 document.addEventListener('click',function(e){
  if(!input.contains(e.target)&&!box.contains(e.target)) hide();
 });
+return true;
 }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_initSearch);
-else _initSearch();
+// The search box lives in the sidebar, which nav.js builds on DOMContentLoaded. In the bundle (site.<hash>.js,
+// loaded in <head>) this file's listener is registered before initChrome() queues the sidebar build, so on
+// DOMContentLoaded the box may not exist yet: keep trying at each later stage until it does.
+function _boot(){
+ if(_initSearch()) return;
+ if(document.readyState!=='complete') window.addEventListener('load',_boot,{once:true});
+ else setTimeout(function(){_initSearch();},0);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_boot);
+else _boot();
 })();
 
 /* item-popup.js */
