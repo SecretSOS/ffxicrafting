@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conquest · FFXI Crafting</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Phoenix conquest standings.">
+<meta name="description" content="Phoenix (FFXI era 75) conquest standings: who holds each region, this week's influence, and which regional vendors are open.">
 <meta name="theme-color" content="#0c1728">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.0ccbad75.css">
-<script src="/site.65724f0d.js"></script>
+<script src="/site.0f5dd8a2.js"></script>
 <script>(function(){
 var u=new URL(location.href);
 if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
@@ -28,9 +27,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <main class="main" style="max-width:980px">
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Tools<span class="sep">&rsaquo;</span>Conquest</nav>
 
-<div id="cqGate" class="guide-note">This page isn't public yet.</div>
-
-<div id="cqApp" style="display:none">
+<div id="cqApp">
 <div class="chapter-header">
   <div class="chapter-num">Phoenix · Live Standings</div>
   <h1 class="chapter-title">Conquest</h1>
@@ -81,9 +78,6 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
 <script>
 (function(){
- if(!window.PT){document.title='Not found · FFXI Crafting';return;}
- document.getElementById('cqGate').style.display='none';
- document.getElementById('cqApp').style.display='';
  var N=["San d'Oria",'Bastok','Windurst'],COL={"San d'Oria":'#e5483b',Bastok:'#3d8bff',Windurst:'#35c46a',Beastmen:'#8a8a8a'};
  var TILE={"San d'Oria":'#3b1512',Bastok:'#10264a',Windurst:'#0f3320',Beastmen:'#262626'};
  var SH={"San d'Oria":'SAN',Bastok:'BAS',Windurst:'WIN',Beastmen:'BST'};

@@ -29,6 +29,7 @@ var _SVG='<svg style="display:none" aria-hidden="true">'
 +' <symbol id="i-garden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V12"/><path d="M12 12c-3-4-7-3-8 0s2 5 8 0"/><path d="M12 12c3-4 7-3 8 0s-2 5-8 0"/><path d="M7 22h10"/></symbol>'
 +' <symbol id="i-regional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-6 9 6v13"/><path d="M9 21v-6h6v6"/><path d="M3 8h18"/></symbol>'
 +' <symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><path d="M4 19a2 2 0 012-2h14v2a1 1 0 01-1 1H6a2 2 0 01-2-2z"/><path d="M8 7h8M8 11h5"/></symbol>'
++' <symbol id="i-conquest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/><path d="M14 21l3-3 3 3"/><path d="M17 18v-4"/></symbol>'
 +' <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3v18"/><path d="M5 3h12l-3 4 3 4H5"/></symbol>'
 +' <symbol id="i-updates" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="5" cy="18" r="1.5" fill="currentColor"/></symbol>'
 +'</svg>';
@@ -212,7 +213,8 @@ function initChrome(){
   var isGarden=p==='/gathering/gardening';
   var isStarlight=p==='/starlight-celebration';
   var isHarvest=p==='/harvest-festival';
-  var isTool=isProfit||isVendors||isFishCodex||isGarden;
+  var isConquest=p==='/conquest';
+  var isTool=isProfit||isVendors||isFishCodex||isGarden||isConquest;
   var toolsDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isTool)+'">Tools <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
   toolsDD+='<span class="nav-dd-label">Market Tools</span>';
   toolsDD+='<a href="/profit"'+acl(isProfit)+'>Profit Finder</a>';
@@ -221,6 +223,8 @@ function initChrome(){
   toolsDD+='<span class="nav-dd-label">Gathering Tools</span>';
   toolsDD+='<a href="/fishing"'+acl(isFishCodex)+'>Fishing Codex</a>';
   toolsDD+='<a href="/gathering/gardening"'+acl(isGarden)+'>Gardening Lookup</a>';
+  toolsDD+='<span class="nav-dd-sep"></span>';
+  toolsDD+='<a href="/conquest"'+acl(isConquest)+'>Conquest</a>';
   toolsDD+='</div></div>';
 
   var seasonDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isStarlight||isHarvest)+'">Seasonal <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
@@ -305,6 +309,10 @@ function initChrome(){
     var isAct=p===href.replace(/\/$/,'');
     sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+label+'</span></a>';
    }
+   sh+='</div>';
+   // Conquest: its own section, no heading, set apart from the tool groups above
+   sh+='<div class="sb-section" style="border-top:1px solid var(--border);padding-top:6px">';
+   sh+='<a href="/conquest"'+(p==='/conquest'?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-conquest"/></svg>Conquest</span></a>';
    sh+='</div>';
    sh+='<div class="sb-footer"><div class="sb-footer-card">';
    sh+='<div class="sb-footer-info">';
