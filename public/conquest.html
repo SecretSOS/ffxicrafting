@@ -130,9 +130,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    return '<tr><td>'+h(x.name)+'</td><td><span class="cqp-chip" style="background:'+(COL[x.owner]||'#555')+'">'+(SH[x.owner]||'?')+'</span></td><td><span class="cqp-chip" style="background:'+COL[x.leader]+'">'+SH[x.leader]+'</span></td><td>'+pct(x.week[x.leader],t)+(x.owner&&x.owner!=='Beastmen'?' vs '+pct(x.week[x.owner],t):'')+'</td><td>'+(NPC[x.key]?h(npc(x.key,x.leader))+' ('+h(x.leader)+')':'–')+'</td></tr>';}).join(''):'<tr><td colspan="5">Every holder is leading its region this week.</td></tr>';
   Array.prototype.forEach.call(document.querySelectorAll('.cqp-tile'),function(el){el.onclick=function(){OPEN=OPEN===el.dataset.k?null:el.dataset.k;draw();};});
  }
- var x=new XMLHttpRequest();x.open('GET','/data/conquest.json?t='+Math.floor(Date.now()/600000));
- x.onload=function(){if(x.status!==200){document.getElementById('cqStamp').textContent='No conquest data published yet.';return;}try{D=JSON.parse(x.responseText);draw();}catch(e){document.getElementById('cqStamp').textContent='Could not read the conquest data.';}};
- x.send();
+ // Live standings first (/api/conquest, refreshed every 5 minutes); the daily snapshot if the live feed is down.
+ function get(u,ok,bad){var x=new XMLHttpRequest();x.open('GET',u);x.onload=function(){if(x.status!==200)return bad();try{ok(JSON.parse(x.responseText));}catch(e){bad();}};x.onerror=bad;x.send();}
+ function load(){
+  var t=Math.floor(Date.now()/300000);
+  get('/api/conquest?t='+t,function(d){D=d;draw();},function(){
+   get('/data/conquest.json?t='+t,function(d){D=d;draw();var s=document.getElementById('cqStamp');if(s)s.textContent+=' · daily snapshot (live feed unavailable)';},
+    function(){if(!D)document.getElementById('cqStamp').textContent='No conquest data published yet.';});
+  });
+ }
+ load();setInterval(function(){if(!document.hidden)load();},300000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&Date.now()/1000-(D.fetchedAt||0)>300)load();});
 })();
 </script>
 
