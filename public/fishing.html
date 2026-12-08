@@ -116,6 +116,10 @@
 .bait-row{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--surface-2);border-radius:6px;font-size:.82rem}
 .bait-row .bn{flex:1;font-weight:500}
 .bait-row .bt{color:var(--ink-faint);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.iso-tag{font-size:.7rem;font-weight:700;color:var(--gain);text-decoration:none;white-space:nowrap}
+.iso-tag:hover{text-decoration:underline}
+.iso-tag-n{color:var(--ink-faint);font-weight:500}
+.iso-flag{margin-left:8px;font-size:.68rem;font-weight:700;color:var(--gain);border:1px solid var(--gain);border-radius:4px;padding:1px 6px}
 .pw{font-size:.82rem;letter-spacing:1px;white-space:nowrap}
 .pw3{color:var(--gil)}
 .pw2{color:var(--water)}
@@ -703,11 +707,23 @@ function renderFishCard(id){
   // Baits section
   var baitsHtml='';
   if(baits.length){
-    baitsHtml='<div class="cdx-sec"><div class="cdx-sec-head" onclick="this.closest(\'.cdx-sec\').classList.toggle(\'open\')"><span>Baits</span><span class="sec-ct">'+baits.length+'</span><span class="sec-arr">&#9660;</span></div><div class="cdx-sec-body"><div class="bait-rows">';
+    // Best isolation per bait: the area where this bait pulls the fewest other fish.
+    var isoBest={},anyIso=false;
+    isoCombos(id).forEach(function(r){
+      var cur=isoBest[r.baitId];
+      if(!cur||r.count<cur.count)isoBest[r.baitId]={count:r.count,where:[r.zone+' · '+r.area]};
+      else if(r.count===cur.count)cur.where.push(r.zone+' · '+r.area);
+      if(r.count===0)anyIso=true;
+    });
+    var isoHead=anyIso?'<span class="iso-flag" title="At least one bait catches only this fish somewhere">Isolation available</span>':'';
+    baitsHtml='<div class="cdx-sec"><div class="cdx-sec-head" onclick="this.closest(\'.cdx-sec\').classList.toggle(\'open\')"><span>Baits</span>'+isoHead+'<span class="sec-ct">'+baits.length+'</span><span class="sec-arr">&#9660;</span></div><div class="cdx-sec-body"><div class="bait-rows">';
     baits.forEach(function(bp){
       var b=B[bp[0]];
       if(!b)return;
-      baitsHtml+='<div class="bait-row"><span class="bn">'+(typeof iconSpan==='function'?iconSpan(bp[0]):'')+'<a href="#bait-'+bp[0]+'" style="color:var(--ink);text-decoration:none">'+h(b[0])+'</a></span><span class="bt">'+h(b[1])+'</span>'+pwStars(bp[1])+'</div>';
+      var ib=isoBest[String(bp[0])],isoTag='';
+      if(ib&&ib.count===0)isoTag='<a href="#" class="iso-tag" onclick="openIsolation(\''+id+'\');return false" title="Nothing else bites in: '+h(ib.where.join(', '))+' (click for the Isolation table)">Isolated</a>';
+      else if(ib)isoTag='<span class="iso-tag iso-tag-n" title="Best area: '+h(ib.where.join(', '))+'">+'+ib.count+' other</span>';
+      baitsHtml+='<div class="bait-row"><span class="bn">'+(typeof iconSpan==='function'?iconSpan(bp[0]):'')+'<a href="#bait-'+bp[0]+'" style="color:var(--ink);text-decoration:none">'+h(b[0])+'</a></span>'+isoTag+'<span class="bt">'+h(b[1])+'</span>'+pwStars(bp[1])+'</div>';
     });
     baitsHtml+='</div></div></div>';
   }
@@ -1015,6 +1031,16 @@ toolBtns.forEach(function(btn){
   };
 });
 
+// Opens the Isolation tool with this fish picked.
+window.openIsolation=function(fid){
+  var btn=document.querySelector('.tool-btn[data-tool="isolate"]');
+  if(!btn)return;
+  btn.click();
+  var sel=document.getElementById('isoFish');
+  if(sel){sel.value=String(fid);renderIsolation();}
+  var pane=document.getElementById('tool-isolate');
+  if(pane&&pane.scrollIntoView)pane.scrollIntoView({behavior:'smooth',block:'start'});
+};
 window.switchToCodex=function(fid){
   toolBtns.forEach(function(b){b.classList.remove('active');});
   toolPanes.forEach(function(p){p.classList.remove('active');});
@@ -1285,13 +1311,12 @@ function initIsolation(){
   });
   isoSel.onchange=renderIsolation;
 }
-function renderIsolation(){
-  var targetId=document.getElementById('isoFish').value;
-  var out=document.getElementById('isoOut');
-  var cnt=document.getElementById('isoCount');
-  if(!targetId||targetId==='-1'){out.innerHTML='<p style="color:var(--ink-faint)">Select a target fish above.</p>';if(cnt)cnt.textContent='';return;}
+// Every bait + area combo for a target fish, fewest other fish first.
+// Shared by the Isolation tool and the Codex fish cards.
+function isoCombos(targetId){
+  targetId=String(targetId);
   var target=F[targetId];
-  if(!target){out.innerHTML='<p style="color:var(--ink-faint)">Fish not found.</p>';return;}
+  if(!target)return [];
   var targetAreas=FD.fa[targetId]||[];
   var targetBaits=FD.fb[targetId]||[];
   var baitCatchMap={};
@@ -1326,6 +1351,15 @@ function renderIsolation(){
     });
   });
   results.sort(function(a,b){return a.count-b.count||b.baitPw-a.baitPw||b.rarity-a.rarity;});
+  return results;
+}
+function renderIsolation(){
+  var targetId=document.getElementById('isoFish').value;
+  var out=document.getElementById('isoOut');
+  var cnt=document.getElementById('isoCount');
+  if(!targetId||targetId==='-1'){out.innerHTML='<p style="color:var(--ink-faint)">Select a target fish above.</p>';if(cnt)cnt.textContent='';return;}
+  if(!F[targetId]){out.innerHTML='<p style="color:var(--ink-faint)">Fish not found.</p>';return;}
+  var results=isoCombos(targetId);
   if(cnt)cnt.textContent=results.length+' combos';
   if(!results.length){out.innerHTML='<p style="color:var(--ink-faint)">No bait+area combos found.</p>';return;}
   var bestCount=results[0].count;
