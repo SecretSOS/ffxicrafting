@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Vendor data rebuilt from the Phoenix server",
+    "desc": "Map grid squares are now worked out per zone from each NPC's server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them. Next up: reworking the item and crafting pages.",
+    "tags": ["vendors", "conquest", "site"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Fishing Codex: isolation shown on every bait",
+    "desc": "Each bait on a fish's Codex card now shows Isolated when it catches only that fish somewhere, or how many other fish share its best pool. The Baits header flags Isolation available, and clicking Isolated opens the Isolation table for that fish. Suggested by Fail.",
+    "tags": ["fishing", "site"]
+  },
+  {
     "date": "2026-12-02",
     "title": "Item search fixed",
     "desc": "A bug left item pages out of the site's search listings. It has been corrected, and item searching should be functional again.",

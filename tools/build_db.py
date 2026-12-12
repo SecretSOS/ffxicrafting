@@ -160,12 +160,16 @@ for f in sorted(glob.glob(P('scripts/battlefields/*/*.lua'))):
 gs = rd(P('scripts/data/guild_shops.lua'))
 _GS_RE = r"id\s*=\s*xi\.item\.(\w+),\s*initial\s*=\s*(\d+),\s*maxStock\s*=\s*(\d+),\s*targetStock\s*=\s*(\d+),\s*buyMax\s*=\s*(\d+),\s*restockRate\s*=\s*(\d+)"
 guild_shops = {}
-for sm in re.finditer(r"\n    \['([^']+)'\] =\s*\{(.*?)\n    \},", gs, re.S):
+# Block entries only ("['Name'] =" then "{" on the next line). One-line aliases
+# ("['Gathweeda'] = { sharedStock = 'Wahraga' },") are read separately below: matching them with the
+# block pattern swallowed the next shop (Gathweeda took Gaudylox's stock, Mendoline took Mep Nhapopoluko's).
+for sm in re.finditer(r"\n    \['([^']+)'\] =\n    \{(.*?)\n    \},", gs, re.S):
     shop, body = sm.groups(); stock = []
     for m in re.finditer(_GS_RE, body):
         iid = enum.get(m[1])
         if iid is not None: stock.append({'id': iid, 'initial': int(m[2]), 'maxStock': int(m[3]), 'targetStock': int(m[4]), 'buyMax': int(m[5]), 'restockRate': int(m[6])})
     guild_shops[shop] = stock
+base_shared = dict(re.findall(r"\n    \['([^']+)'\] = \{ sharedStock = '([^']+)' \},", gs))
 if PXI:
     _gs_f = os.path.join(PXI, 'phoenix/lua/data/era_guild_shops.lua')
     if os.path.exists(_gs_f):
@@ -205,13 +209,29 @@ if PXI:
         for alias, primary in shared.items():
             if primary in guild_shops: guild_shops[alias] = [dict(e) for e in guild_shops[primary]]
         print(f"  Phoenix: applied guild shop overlays from era_guild_shops.lua")
+for alias, primary in base_shared.items():      # after the Phoenix patches, so aliases get the patched stock
+    if primary in guild_shops and alias not in guild_shops: guild_shops[alias] = [dict(e) for e in guild_shops[primary]]
 for shop, stock in guild_shops.items():
     for e in stock:
         S(e['id'], 'guild_shop', None, shop, None, gate=('player-sold only' if e['initial'] == 0 and e['restockRate'] == 0 else None), price=e['buyMax'], qlo=e['initial'], qhi=e['targetStock'], notes=f"price is at empty shelf; restock {e['restockRate']}/day", file='scripts/data/guild_shops.lua')
 # ---------- 5. rank-gated guild vendors (xi.shop.generalGuildStock)
 sh = rd(P('scripts/globals/shop.lua'))
 i0 = sh.index('xi.shop.generalGuildStock'); i1 = sh.index('\n}\n', i0)
+# Phoenix (modules/phoenix/lua/zones/era_guild_shared_stocks.lua) turns the rank-gated "general guild"
+# merchants into ordinary guild shops; a craft keeps its rank-gated list only if one of its merchants still uses it.
+_gg_live = collections.defaultdict(list)
+for _f in glob.glob(P('scripts', 'zones', '*', 'npcs', '*.lua')):
+    _t = rd(_f)
+    if 'xi.shop.generalGuild(' in _t:
+        _sk = re.search(r"generalGuildStock\[\s*xi\.skill\.(\w+)", _t) or re.search(r"xi\.skill\.(\w+)", _t)
+        if _sk: _gg_live[_sk[1]].append(os.path.basename(_f)[:-4])
+_gg_over = set()
+if PXI and os.path.exists(os.path.join(PXI, 'phoenix/lua/zones/era_guild_shared_stocks.lua')):
+    _gg_over = set(re.findall(r"xi\.zones\.\w+\.npcs\.([\w'-]+)\.onTrigger", rd(os.path.join(PXI, 'phoenix/lua/zones/era_guild_shared_stocks.lua'))))
+_gg_skip = {k for k, npcs in _gg_live.items() if npcs and all(n in _gg_over for n in npcs)}
+if _gg_skip: print(f"  Phoenix: rank-gated guild merchants replaced by guild shops for {sorted(_gg_skip)}")
 for bm in re.finditer(r"\[xi\.skill\.(\w+)\]\s*=\s*\{(.*?)\n    \},", sh[i0:i1], re.S):
+    if bm[1] in _gg_skip: continue
     for m in re.finditer(r"\{\s*xi\.item\.(\w+),\s*(\d+),\s*xi\.craftRank\.(\w+)\s*\}", bm[2]):
         S(enum.get(m[1]), 'guild_vendor', None, bm[1].lower() + ' guild vendor', None, gate='rank ' + m[3].lower(), price=int(m[2]), file='scripts/globals/shop.lua')
 # ---------- 6. NPC shops (any npc script with a stock table)

@@ -3,6 +3,9 @@
 
 import json, os, re, sqlite3, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib.mapgrid import grid_ref, npc_grid, npc_place
+
 DB   = os.path.join(os.path.dirname(__file__), '..', 'data', 'ffxi_crafting.db')
 OUT  = os.path.join(os.path.dirname(__file__), '..', 'public', 'vendor-data.js')
 LSB  = os.path.join(os.path.dirname(__file__), '..', '..', 'lsb-server')
@@ -25,62 +28,68 @@ ZONE_DISPLAY = {
     'mog_garden': 'Mog Garden',
 }
 
+# Guild shop NPCs: craft from each NPC script's header ("Guild Merchant NPC: Cooking Guild", Tenshodo for the
+# Tenshodo merchants), zone from its scripts/zones folder, x/z from its !pos line (or the craftbook data when the
+# script has none). Regenerated 2026-12-11: the earlier table had the crafts and some zones on the wrong NPCs.
 GUILD_NPC_LOCATIONS = {
-    'achika':('clothcraft','Norg','1.3, 19.3'),
-    'akamafula':('bonecraft','Lower Jeuno','28.5, -46.7'),
-    'amalasanda':('leathercraft','Lower Jeuno','28.1, -44.8'),
-    'amulya':('alchemy','Metalworks','-106.1, -24.6'),
-    'babubu':('cooking','Port Windurst','-175.2, 70.4'),
-    'beugungel':('smithing','Carpenters Landing', None),
-    'bornahn':('smithing','Al Zahbi','46.0, -42.7'),
-    'cauzeriste':('leathercraft',"Northern San d'Oria",'-175.9, 280.3'),
-    'cehn_teyohngo':('bonecraft','Al Zahbi','5.0, -12.0'),
-    'celestina':('clothcraft','Mhaura','-37.6, 75.7'),
+    'achika':('tenshodo','Norg','1.3, 19.3'),
+    'akamafula':('tenshodo','Lower Jeuno','28.5, -46.7'),
+    'amalasanda':('tenshodo','Lower Jeuno','28.1, -44.8'),
+    'amulya':('smithing','Metalworks','-106.1, -24.6'),
+    'babubu':('fishing','Port Windurst','-175.2, 70.4'),
+    'beugungel':('woodworking','Carpenters Landing','-333.7, 475.6'),
+    'bornahn':('goldsmithing','Al Zahbi','46.0, -42.7'),
+    'cauzeriste':('woodworking',"Northern San d'Oria",'-175.9, 280.3'),
+    'cehn_teyohngo':('fishing','Open sea route to Al Zahbi','5.0, -12.0'),
+    'celestina':('goldsmithing','Mhaura','-37.6, 75.7'),
     'chaupire':('woodworking',"Northern San d'Oria",'-174.5, 281.9'),
-    'chomo_jinjahl':('fishing','Windurst Waters','-105.1, 73.8'),
-    'cletae':('goldsmithing',"Southern San d'Oria",'-189.1, 14.4'),
-    'dehbi_moshal':('alchemy','Al Zahbi','-71.6, -57.5'),
+    'chomo_jinjahl':('cooking','Windurst Waters','-105.1, 73.8'),
+    'cletae':('leathercraft',"Southern San d'Oria",'-189.1, 14.4'),
+    'dehbi_moshal':('woodworking','Al Zahbi','-71.6, -57.5'),
     'doggomehr':('smithing',"Northern San d'Oria",'-193.9, 162.0'),
-    'gibol':('woodworking','Selbina','13.6, 8.6'),
-    'graegham':('leathercraft','Selbina','-12.4, 8.7'),
-    'jabbar':('goldsmithing','Port Bastok','-99.7, 26.0'),
-    'jidwahn':('smithing','Silver Sea route to Nashmau','5.0, -12.0'),
-    'jirokichi':('fishing','Norg','-1.5, 18.8'),
-    'kamilah':('clothcraft','Mhaura','-64.3, 35.3'),
+    'gathweeda':('alchemy','Aht Urhgan Whitegate','-81.3, 140.3'),
+    'gibol':('clothcraft','Selbina','13.6, 8.6'),
+    'graegham':('fishing','Selbina','-12.4, 8.7'),
+    'jabbar':('tenshodo','Port Bastok','-99.7, 26.0'),
+    'jidwahn':('fishing','Silver Sea route to Nashmau','5.0, -12.0'),
+    'jirokichi':('tenshodo','Norg','-1.5, 18.8'),
+    'kamilah':('smithing','Mhaura','-64.3, 35.3'),
     'kopopo':('cooking','Windurst Waters','-103.9, 74.3'),
-    'kueh_igunahmori':('bonecraft',"Southern San d'Oria",'-194.8, 13.1'),
-    'kuzah_hpirohpon':('cooking','Windurst Woods','-80.1, -127.7'),
-    'lokhong':('clothcraft','Ship bound for Mhaura Pirates','1.8, -9.0'),
-    'lucretia':('leathercraft',"Northern San d'Oria",'-193.7, 159.4'),
-    'maymunah':('goldsmithing','Bastok Mines','108.7, -3.1'),
-    'mendoline':('woodworking','Selbina','-13.6, 10.9'),
-    'meriri':('alchemy','Windurst Woods','-76.5, -128.3'),
-    'mololo':('alchemy','Mhaura','-64.3, 34.1'),
-    'ndego':('bonecraft','Al Zahbi','-37.2, -33.9'),
-    'odoba':('woodworking','Bastok Mines','108.5, 1.1'),
-    'pashi_maccaleh':('cooking','Open sea route to Mhaura','5.0, -12.0'),
-    'rajmonda':('smithing','Ship bound for Selbina Pirates', None),
-    'retto-marutto':('goldsmithing','Windurst Woods','-6.1, -132.6'),
-    'shih_tayuun':('alchemy','Windurst Woods','-3.1, -131.4'),
-    'silver_owl':('goldsmithing','Port Bastok','-99.2, 23.3'),
-    'taten-bilten':('bonecraft','Al Zahbi','71.6, -56.9'),
-    'teerth':('leathercraft','Bastok Markets','-205.2, -56.5'),
-    'tilala':('woodworking','Selbina','14.3, 10.3'),
-    'tsutsuroon':('fishing','Nashmau','-15.2, 31.4'),
-    'vicious_eye':('clothcraft','Metalworks','-106.1, -28.8'),
-    'visala':('cooking','Bastok Markets','-202.0, -56.8'),
-    'vuliaie':('clothcraft','Norg','-24.3, -19.6'),
-    'wahnid':('goldsmithing','Aht Urhgan Whitegate','-31.7, -94.9'),
-    'wahraga':('leathercraft','Aht Urhgan Whitegate','-76.8, 140.3'),
-    'yabby_tanmikey':('cooking','Mhaura','-36.5, 76.8'),
-    'yahliq':('alchemy','Al Zahbi','5.0, -12.0'),
+    'kueh_igunahmori':('leathercraft',"Southern San d'Oria",'-194.8, 13.1'),
+    'kuzah_hpirohpon':('clothcraft','Windurst Woods','-80.1, -127.7'),
+    'lokhong':('fishing','Ship bound for Mhaura Pirates','1.8, -9.0'),
+    'lucretia':('smithing',"Northern San d'Oria",'-193.7, 159.4'),
+    'maymunah':('alchemy','Bastok Mines','108.7, -3.1'),
+    'mendoline':('fishing','Selbina','-13.6, 10.9'),
+    'mep_nhapopoluko':('fishing','Bibiki Bay','464.4, 752.7'),
+    'meriri':('clothcraft','Windurst Woods','-76.5, -128.3'),
+    'mololo':('smithing','Mhaura','-64.3, 34.1'),
+    'ndego':('smithing','Al Zahbi','-37.2, -33.9'),
+    'odoba':('alchemy','Bastok Mines','108.5, 1.1'),
+    'pashi_maccaleh':('fishing','Open sea route to Mhaura','5.0, -12.0'),
+    'rajmonda':('fishing','Ship bound for Selbina Pirates','1.8, -9.0'),
+    'retto-marutto':('bonecraft','Windurst Woods','-6.1, -132.6'),
+    'shih_tayuun':('bonecraft','Windurst Woods','-3.1, -131.4'),
+    'silver_owl':('tenshodo','Port Bastok','-99.2, 23.3'),
+    'taten-bilten':('clothcraft','Al Zahbi','71.6, -56.9'),
+    'teerth':('goldsmithing','Bastok Markets','-205.2, -56.5'),
+    'tilala':('clothcraft','Selbina','14.3, 10.3'),
+    'tsutsuroon':('tenshodo','Nashmau','-15.2, 31.4'),
+    'vicious_eye':('smithing','Metalworks','-106.1, -28.8'),
+    'visala':('goldsmithing','Bastok Markets','-202.0, -56.8'),
+    'vuliaie':('tenshodo','Norg','-24.3, -19.6'),
+    'wahnid':('fishing','Aht Urhgan Whitegate','-31.7, -94.9'),
+    'wahraga':('alchemy','Aht Urhgan Whitegate','-76.8, 140.3'),
+    'yabby_tanmikey':('goldsmithing','Mhaura','-36.5, 76.8'),
+    'yahliq':('fishing','Silver Sea route to Al Zahbi','5.0, -12.0'),
 }
 
 
-def pos_to_grid(x, z):
-    col = chr(65 + max(0, min(15, int((x + 1000) / 125))))
-    row = max(1, min(16, int((z + 1000) / 125) + 1))
-    return f'({col}-{row})'
+def pos_to_grid(x, z, zone=None, y=None):
+    """In-game map grid '(F-10)' from server x/z, using per-zone map calibration (lib/mapgrid.py).
+    '' when the zone has no calibrated map, rather than a wrong square."""
+    ref = grid_ref(zone, x, z, y) if zone is not None else None
+    return f'({ref})' if ref else ''
 
 
 def scan_npc_positions():
@@ -90,7 +99,7 @@ def scan_npc_positions():
         if raw:
             parts = raw.split(',')
             x, z = float(parts[0].strip()), float(parts[1].strip())
-            positions[(npc_key, zone.lower().replace(' ', '_').replace("'", ''))] = pos_to_grid(x, z)
+            positions[(npc_key, zone.lower().replace(' ', '_').replace("'", ''))] = pos_to_grid(x, z, zone)
     npcs_dir = os.path.join(LSB, 'scripts', 'zones')
     if os.path.isdir(npcs_dir):
         for zone_dir in os.listdir(npcs_dir):
@@ -104,10 +113,10 @@ def scan_npc_positions():
                 try:
                     with open(os.path.join(npcs_path, fname), 'r', encoding='utf-8', errors='ignore') as f:
                         for line in f:
-                            m = re.search(r'!pos\s+(-?\d+\.?\d*)\s+-?\d+\.?\d*\s+(-?\d+\.?\d*)', line)
+                            m = re.search(r'!pos\s+(-?\d+\.?\d*)\s+(-?\d+\.?\d*)\s+(-?\d+\.?\d*)', line)
                             if m:
-                                x, z = float(m.group(1)), float(m.group(2))
-                                positions[(npc_name, zone_dir.lower())] = pos_to_grid(x, z)
+                                x, y, z = float(m.group(1)), float(m.group(2)), float(m.group(3))
+                                positions[(npc_name, zone_dir.lower())] = pos_to_grid(x, z, zone_dir, y)
                                 break
                 except OSError:
                     pass
@@ -161,7 +170,7 @@ def main():
     for (npc_lower, zone_lower), items in npc_items.items():
         zone_disp = pretty_zone(zone_lower)
         npc_disp = pretty_npc(npc_canonical[(npc_lower, zone_lower)])
-        pos = positions.get((npc_lower, zone_lower), '')
+        pos = npc_grid(npc_lower, zone_lower) or positions.get((npc_lower, zone_lower), '')
         if zone_disp not in npc_vendors:
             npc_vendors[zone_disp] = []
         npc_vendors[zone_disp].append([
@@ -188,7 +197,8 @@ def main():
         if raw_pos:
             parts = raw_pos.split(',')
             x, z = float(parts[0].strip()), float(parts[1].strip())
-            pos = pos_to_grid(x, z)
+            pos = pos_to_grid(x, z, zone)
+        pos = npc_grid(r['where_'], zone) or pos
 
         if craft not in guild_shops:
             guild_shops[craft] = {}
@@ -220,6 +230,13 @@ def main():
 
     for region in regional:
         regional[region]['items'] = sorted([[iid, p] for iid, p in regional[region]['items'].items()])
+        # Where each nation's merchant for this region stands: {"Bastok": ["Evelyn", "Port Bastok", "(J-7)"]}
+        at = {}
+        for m in re.finditer(r"([^,(]+?)\s*\((Sandoria|Bastok|Windurst)\)", regional[region]['npcs']):
+            name, nat = m[1].strip(), {'Sandoria': "San d'Oria"}.get(m[2], m[2])
+            place = npc_place(name)
+            at[nat] = [name.replace('_', ' '), place[0] if place else '', place[1] if place else '']
+        regional[region]['at'] = at
 
     # ── conquest_vendor ──
     rows = conn.execute(

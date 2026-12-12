@@ -97,6 +97,25 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
  function ord(r){return r===1?'1st':r===2?'2nd':'3rd';}
  function npc(key,nat){var a=NPC[key],i=N.indexOf(nat);return a&&i>=0?a[i]:'';}
  function when(ts){var d=new Date(ts*1000);return d.toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+ // Regional goods for the clicked region, from /vendor-data.js (loaded the first time a region is opened).
+ var VDL=0;
+ function vdReady(){if(window.VD)return true;if(!VDL){VDL=1;var s=document.createElement('script');s.src='/vendor-data.js';s.onload=function(){if(D)draw();};document.head.appendChild(s);}return false;}
+ function goods(r){
+  if(!NPC[r.key])return '';
+  if(!vdReady())return '<div style="font-size:12px;color:var(--ink-faint);margin-top:10px">Loading regional goods…</div>';
+  var info=null;Object.keys(VD.regional).forEach(function(n){if(n.toLowerCase().replace(/ /g,'_')===r.key)info=VD.regional[n];});
+  if(!info)return '';
+  var at=info.at||{},o='<div style="margin-top:12px">';
+  var held=r.owner&&r.owner!=='Beastmen'&&at[r.owner];
+  o+='<div style="font-size:12px;margin-bottom:6px">'+(held?'<b style="color:'+COL[r.owner]+'">On sale now</b> from '+h(at[r.owner][0])+' in '+h(at[r.owner][1])+' '+h(at[r.owner][2]):
+     '<b>Not on sale</b> while the beastmen hold '+h(r.name))+'</div>';
+  o+='<table style="width:100%;font-size:12px"><thead><tr><th style="text-align:left">Item</th><th style="text-align:right">Price</th></tr></thead><tbody>';
+  info.items.forEach(function(it){var nm=VD.items[it[0]]?VD.items[it[0]][0]:'Item #'+it[0];
+   o+='<tr><td><a href="/item/'+it[0]+'" data-item="'+it[0]+'">'+h(nm)+'</a></td><td style="text-align:right;font-family:var(--font-mono)">'+it[1].toLocaleString()+'</td></tr>';});
+  o+='</tbody></table><div style="font-size:11px;color:var(--ink-faint);margin-top:6px">Price before any fame discount. Each nation\'s merchant sells these only while that nation holds '+h(r.name)+': '+
+     N.map(function(n){return at[n]?h(at[n][0])+' ('+h(at[n][1])+' '+h(at[n][2])+')':'';}).filter(Boolean).join(' · ')+'.</div></div>';
+  return o;
+ }
  var D=null,OPEN=null;
  function draw(){
   var R=D.regions||[],rk=D.rank||{},cnt=D.counts||{};
@@ -122,7 +141,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   if(r){var w=r.week||{},t=tot(w);
    o='<div class="quick-ref"><div class="qr-head">'+h(r.name)+' — held by '+h(r.owner||'?')+'</div><div style="padding:10px 14px">';
    N.forEach(function(n){o+='<div class="cqp-race"><span>'+h(n)+'</span><div class="tr"><i style="width:'+(t?100*w[n]/t:0).toFixed(1)+'%;background:'+COL[n]+'"></i></div><span style="text-align:right;font-family:var(--font-mono)">'+k(w[n])+'</span><b style="text-align:right;color:'+COL[n]+'">'+pct(w[n],t)+'</b></div>';});
-   o+='<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">Monster kills '+k(r.mobKills)+' · home points '+(r.homepoints||0)+(NPC[r.key]?' · regional goods: '+(r.owner&&r.owner!=='Beastmen'?h(npc(r.key,r.owner))+' in '+h(r.owner):'closed (beastmen)'):'')+'</div></div></div>';
+   o+='<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">Monster kills '+k(r.mobKills)+' · home points '+(r.homepoints||0)+(NPC[r.key]?' · regional goods: '+(r.owner&&r.owner!=='Beastmen'?h(npc(r.key,r.owner))+' in '+h(r.owner):'closed (beastmen)'):'')+'</div>'+goods(r)+'</div></div>';
    document.getElementById('cqDetail').innerHTML=o;
   }else document.getElementById('cqDetail').innerHTML='';
   var fl=R.filter(function(x){return x.leader&&x.leader!==x.owner;}).map(function(x){var t=tot(x.week);return {r:x,gap:t?(x.week[x.leader]-(x.week[x.owner]||0))/t:0};}).sort(function(a,b){return b.gap-a.gap;});
