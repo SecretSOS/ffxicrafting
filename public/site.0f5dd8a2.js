@@ -208,6 +208,8 @@ function initChrome(){
   jobsDD+='<a href="/guides/jobs/rse"'+acl(p==='/guides/jobs/rse')+'>Race Gear (RSE)</a>';
   jobsDD+='</div></div>';
 
+  var isRecipes=p==='/recipes';
+  var isPlanner=p==='/planner';
   var isProfit=p==='/profit';
   var isVendors=p==='/vendors';
   var isFishCodex=p==='/fishing';
@@ -215,9 +217,11 @@ function initChrome(){
   var isStarlight=p==='/starlight-celebration';
   var isHarvest=p==='/harvest-festival';
   var isConquest=p==='/conquest';
-  var isTool=isProfit||isVendors||isFishCodex||isGarden||isConquest;
+  var isTool=isRecipes||isPlanner||isProfit||isVendors||isFishCodex||isGarden||isConquest;
   var toolsDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isTool)+'">Tools <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
   toolsDD+='<span class="nav-dd-label">Market Tools</span>';
+  toolsDD+='<a href="/recipes"'+acl(isRecipes)+'>Crafting Recipes</a>';
+  toolsDD+='<a href="/planner"'+acl(isPlanner)+'>Crafting Planner</a>';
   toolsDD+='<a href="/profit"'+acl(isProfit)+'>Profit Finder</a>';
   toolsDD+='<a href="/vendors"'+acl(isVendors)+'>Vendor Directory</a>';
   toolsDD+='<span class="nav-dd-sep"></span>';
@@ -289,6 +293,8 @@ function initChrome(){
   var sb=document.getElementById('sidebar');
   if(sb){
    var marketTools=[
+    ['/recipes','Crafting Recipes','calc'],
+    ['/planner','Crafting Planner','tree'],
     ['/profit','Profit Finder','profit'],
     ['/vendors','Vendor Directory','shop']
    ];

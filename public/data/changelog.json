@@ -1,8 +1,14 @@
 [
   {
+    "date": "2026-12-12",
+    "title": "New: Crafting Recipes and Crafting Planner",
+    "desc": "Crafting Recipes lists every Phoenix synthesis with your own odds (success, HQ and skill-up chance from the levels you enter), every subcraft requirement, and where to buy each ingredient with its map square. Crafting Planner builds a route from your skill to your goal: which recipe to make at each step, about how many synths, the guild rank tests on the way, and a shopping list per step. Recipes were also audited against the craftbook addon and now include Phoenix's era reversions (Fuma Shuriken makes 3, Lu Shang's repair needs Woodworking 80).",
+    "tags": ["crafting", "tools", "site"]
+  },
+  {
     "date": "2026-12-11",
     "title": "Vendor data rebuilt from the Phoenix server",
-    "desc": "Map grid squares are now worked out per zone from each NPC's server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them. Next up: reworking the item and crafting pages.",
+    "desc": "Map grid squares are now worked out per zone from each NPC's server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them, conquest overseer items are grouped by nation, and NPC dots on zone maps now line up with the map. Map positions use data from the craftbook addon by Frankie-hz. Next up: reworking the item and crafting pages.",
     "tags": ["vendors", "conquest", "site"]
   },
   {

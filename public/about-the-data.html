@@ -37,7 +37,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
  <section class="panel pad">
   <h2>The source</h2>
-  <p>The data comes from commit <a href="https://github.com/LandSandBoat/server/tree/72d0ff1ee0fc6a468ae79b12aec0511fdf12e845" rel="noopener"><code>72d0ff1ee0</code></a> of the LandSandBoat project, an open-source FFXI server emulator. A build script (<code>tools/build_db.py</code>) parses the server's SQL, Lua, YAML, and C++ files into a SQLite database. A second set of scripts generates this site's pages from that database.</p>
+  <p>The data comes from commit <a href="https://github.com/LandSandBoat/server/tree/" rel="noopener"><code></code></a> of the LandSandBoat project, an open-source FFXI server emulator. A build script (<code>tools/build_db.py</code>) parses the server's SQL, Lua, YAML, and C++ files into a SQLite database. A second set of scripts generates this site's pages from that database.</p>
   <p>Nothing is hand-written. If a number appears on an item or zone page, it was read from a specific file in the server source, and that file path is shown alongside it.</p>
  </section>
 
@@ -46,7 +46,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <table>
    <thead><tr><th>Source type</th><th style="text-align:right">Rows</th></tr></thead>
    <tbody>
-<tr><td><code>battlefield</code></td><td style="text-align:right">4,745</td></tr>
+<tr><td><code>battlefield</code></td><td style="text-align:right">4,746</td></tr>
 <tr><td><code>besieged_vendor</code></td><td style="text-align:right">6</td></tr>
 <tr><td><code>chocobo_dig</code></td><td style="text-align:right">419</td></tr>
 <tr><td><code>clamming</code></td><td style="text-align:right">72</td></tr>
@@ -55,10 +55,9 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><code>desynthesis</code></td><td style="text-align:right">1,192</td></tr>
 <tr><td><code>excavation</code></td><td style="text-align:right">50</td></tr>
 <tr><td><code>field_casket</code></td><td style="text-align:right">1,451</td></tr>
-<tr><td><code>gardening</code></td><td style="text-align:right">2,444</td></tr>
+<tr><td><code>gardening</code></td><td style="text-align:right">2,442</td></tr>
 <tr><td><code>guild_points</code></td><td style="text-align:right">8</td></tr>
-<tr><td><code>guild_shop</code></td><td style="text-align:right">2,877</td></tr>
-<tr><td><code>guild_vendor</code></td><td style="text-align:right">208</td></tr>
+<tr><td><code>guild_shop</code></td><td style="text-align:right">3,011</td></tr>
 <tr><td><code>harvesting</code></td><td style="text-align:right">75</td></tr>
 <tr><td><code>logging</code></td><td style="text-align:right">128</td></tr>
 <tr><td><code>mining</code></td><td style="text-align:right">107</td></tr>
@@ -73,7 +72,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
    </tbody>
   </table>
-  <p style="margin-top:1em">Total: <strong>40,183</strong> source rows across <strong>7,207</strong> items and <strong>4,446</strong> recipes.</p>
+  <p style="margin-top:1em">Total: <strong>40,108</strong> source rows across <strong>7,207</strong> items and <strong>4,446</strong> recipes.</p>
  </section>
 
  <section class="panel pad">
@@ -140,8 +139,13 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
  </section>
 
  <section class="panel pad">
+  <h2>Credits</h2>
+  <p>Map grid squares and vendor positions use the zone map calibration and NPC positions from the <a href="https://github.com/Frankie-hz/craftbook" rel="noopener">craftbook</a> addon by Frankie-hz, whose map calibration comes from the Libra addon by Montijin and Tako's map data. Thank you.</p>
+ </section>
+
+ <section class="panel pad">
   <h2>Verify it yourself</h2>
-  <p>The full source is at <a href="https://github.com/LandSandBoat/server" rel="noopener">github.com/LandSandBoat/server</a>. Every item has its own page with sources, recipes, and prices. All data was parsed from commit <a href="https://github.com/LandSandBoat/server/tree/72d0ff1ee0fc6a468ae79b12aec0511fdf12e845" rel="noopener"><code>72d0ff1ee0</code></a>.</p>
+  <p>The full source is at <a href="https://github.com/LandSandBoat/server" rel="noopener">github.com/LandSandBoat/server</a>. Every item has its own page with sources, recipes, and prices. All data was parsed from commit <a href="https://github.com/LandSandBoat/server/tree/" rel="noopener"><code></code></a>.</p>
  </section>
 <footer id="siteFooter"></footer>
 </main>

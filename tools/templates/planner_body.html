@@ -1,0 +1,25 @@
+<div class="cb-hero">
+ <div>
+  <div class="cb-kicker" style="color:var(--alchemy)">Crafting Planner</div>
+  <h1 id="plTitle">Your road</h1>
+  <p>A route built on Phoenix's own rules: every recipe gives skill-ups for the levels it covers, the guild rank tests are on the way, and every ingredient has a vendor and a map square, or it says AH.</p>
+ </div>
+ <a class="cb-btn" href="/recipes">All recipes</a>
+</div>
+<div class="cb-panel">
+ <div class="cb-meta" style="margin:0 0 10px"><span class="cb-kicker" style="color:var(--ink-soft)">Your crafts</span><span>Subcraft levels change which recipes the planner prefers.</span></div>
+ <div class="cb-crafts" id="cbCrafts"></div>
+</div>
+<div class="cb-panel" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+ <label class="cb-sub" style="display:flex;flex-direction:column;gap:5px">Craft<select id="plCraft" class="cb-sel" style="height:42px;min-width:160px"></select></label>
+ <label class="cb-sub" style="display:flex;flex-direction:column;gap:5px">From<input id="plFrom" class="cb-num" type="number" style="height:42px;width:68px"></label>
+ <label class="cb-sub" style="display:flex;flex-direction:column;gap:5px">To<input id="plTo" class="cb-num" type="number" style="height:42px;width:68px"></label>
+ <div style="display:flex;flex-direction:column;gap:5px"><span class="cb-sub">Route style</span><div style="display:flex;flex-wrap:wrap;gap:8px">
+  <button class="cb-chip on" data-mode="cheap">Cheapest</button><button class="cb-chip" data-mode="gil">Make gil while leveling</button><button class="cb-chip" data-mode="fast">Fewest recipe changes</button></div></div>
+ <label class="cb-sub" style="display:flex;align-items:center;gap:6px;height:42px"><input id="plKi" type="checkbox"> I have the craft key items</label>
+</div>
+<div class="cb-tiles" id="plTiles"></div>
+<h2 style="font-family:var(--font-display);font-weight:400;margin:18px 0 0">The route</h2>
+<div class="cb-route" id="plBar"></div>
+<div class="cb-legs" id="plLegs">Loading…</div>
+<p class="cb-note">Synth counts are estimates: era skill-ups are random, and this assumes about 0.13 skill per skill-up. Each leg uses a recipe 1–3 levels above you where one exists (success falls fast past that), preferring recipes whose subcrafts you already meet. A recipe that needs a higher subcraft is still used when it's the best option, with the requirement shown in red, because the low subcraft lowers your success rate. Recipes that need a key item you don't have, or with an ingredient that has no vendor and no AH price, are left out. Rank tests are traded at 2 levels under each rank cap.</p>

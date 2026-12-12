@@ -97,3 +97,23 @@ def npc_place(npc):
     ref = grid_ref(z, p[0], p[2], p[1])
     zname = _ZONE_NAMES.get(z, '').replace('San Doria', "San d'Oria").replace('Chateau Doraguille', "Chateau d'Oraguille")
     return zname, (f'({ref})' if ref else '')
+
+
+def map_percent(zone, x, z, y=None):
+    """(left %, top %) of a server position on the zone's map image, for zones with a single calibrated map.
+    None when the zone has no calibration, has several maps, or the spot falls off the map."""
+    maps = _MAPS.get(zone_id(zone))
+    if not maps or x is None or z is None:
+        return None
+    # Multi-map zones are skipped: the site's map image (first layer from the game files) doesn't always
+    # match the first calibration (Windurst Waters checked: dots land in the wrong district).
+    if len(maps) > 1:
+        return None
+    m = maps[0]
+    if not m.get('s'):
+        return None
+    px = (m['x'] + x * m['s']) / _SPAN * 100
+    py = (m['y'] - z * m['s']) / _SPAN * 100
+    if not (0 <= px <= 100 and 0 <= py <= 100):
+        return None
+    return px, py

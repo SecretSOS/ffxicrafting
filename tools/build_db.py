@@ -307,8 +307,13 @@ for m in re.finditer(r"INSERT INTO `fishing_fish` VALUES \((\d+),'([^']*)',(\d+)
     S(int(m[1]), 'fishing', None, None, None, int(m[3]), notes='lo = fishing skill', file='sql/fishing_fish.sql')
 # ---------- 12. conquest point vendors & besieged (Imperial Standing) vendors
 cq = rd(P('scripts/globals/conquest.lua'))
-for m in re.finditer(r"rank\s*=\s*(\d+),\s*cp\s*=\s*(\d+),\s*lvl\s*=\s*(\d+),\s*item\s*=\s*xi\.item\.(\w+)", cq):
-    S(enum.get(m[4]), 'conquest_vendor', None, 'nation overseer', None, int(m[3]), gate=f'nation rank {m[1]}', price=int(m[2]), notes='price in conquest points; lo = level req', file='scripts/globals/conquest.lua')
+# Nation-only stock (overseerInvNation): each nation's overseers sell their own list; zone = the nation.
+_NAT = {'SANDORIA': "San d'Oria", 'BASTOK': 'Bastok', 'WINDURST': 'Windurst'}
+_ni0 = cq.index('overseerInvNation =')
+_nbody = cq[_ni0:cq.index('\n}\n', _ni0)]
+for nm in re.finditer(r"\[xi\.nation\.(\w+)\]\s*=\s*\{(.*?)\n    \},", _nbody, re.S):
+    for m in re.finditer(r"rank\s*=\s*(\d+),\s*cp\s*=\s*(\d+),\s*lvl\s*=\s*(\d+),\s*item\s*=\s*xi\.item\.(\w+)", nm[2]):
+        S(enum.get(m[4]), 'conquest_vendor', _NAT.get(nm[1], nm[1].title()), _NAT.get(nm[1], nm[1].title()) + ' overseer', None, int(m[3]), gate=f'nation rank {m[1]}', price=int(m[2]), notes='price in conquest points; lo = level req', file='scripts/globals/conquest.lua')
 ci0 = cq.index('overseerInvCommon'); ci1 = cq.index('\n}\n', ci0)
 for m in re.finditer(r"\[(\d+)\]\s*=\s*\{([^}]+)\}", cq[ci0:ci1]):
     body = m[2]; cp = re.search(r"cp\s*=\s*(\d+)", body); lvl = re.search(r"lvl\s*=\s*(\d+)", body); itm = re.search(r"item\s*=\s*xi\.item\.(\w+)", body); rk = re.search(r"rank\s*=\s*(\d+)", body)
@@ -589,6 +594,31 @@ if PXI:
         print(f"  fishing_rods: {_rod_n} rods replaced from Phoenix fishing_rod.sql")
     else:
         print(f"  fishing_rods: SKIPPED — {_pxi_rod_path} not found")
+    # --- era synth recipe reversions (modules/era/sql/*/*synth_recipes.sql) ---
+    # Phoenix applies these (the abyssea file's Tonosama Rice Ball x2 matches the live server), e.g. Fuma Shuriken
+    # yield back to 3/6/9/12, Lu Shang's repair at Woodworking 80, pearl desynths giving Pebbles.
+    _RCOL = {'Wood':'wood','Smith':'smith','Gold':'gold','Cloth':'cloth','Leather':'leather','Bone':'bone','Alchemy':'alchemy','Cook':'cook',
+             'Result':'result','ResultHQ1':'hq1','ResultHQ2':'hq2','ResultHQ3':'hq3','ResultQty':'result_qty','ResultHQ1Qty':'hq1_qty',
+             'ResultHQ2Qty':'hq2_qty','ResultHQ3Qty':'hq3_qty','ResultName':'name','Crystal':'crystal','HQCrystal':'hq_crystal','KeyItem':'key_item'}
+    _rn = 0
+    for _f in sorted(glob.glob(_pxi('era', 'sql', '*', '*synth_recipes.sql'))):
+        for m in re.finditer(r"UPDATE `synth_recipes` SET (.+?) WHERE `ID` = (\d+);", rd(_f)):
+            sets = {}
+            for c, v in re.findall(r"`(\w+)` = ('(?:[^'\\]|\\.)*'|\d+)", m[1]):
+                if c in _RCOL: sets[_RCOL[c]] = v.strip("'").replace("\\'", "'") if v.startswith("'") else int(v)
+            if sets:
+                cur.execute("UPDATE recipes SET " + ", ".join(f"{k}=?" for k in sets) + " WHERE id=?", (*sets.values(), int(m[2])))
+                _rn += cur.rowcount
+                for k in ('result', 'hq1', 'hq2', 'hq3'):
+                    if k in sets: add_item(sets[k])
+    print(f"  recipes: {_rn} era reversions from era/sql/*/synth_recipes.sql")
+    # --- era gardening removals (era/sql/*/gardening_results.sql) ---
+    _gn = 0
+    for _f in sorted(glob.glob(_pxi('era', 'sql', '*', 'gardening_results.sql'))):
+        for m in re.finditer(r"DELETE FROM `gardening_results` WHERE `seed` = (\d+) AND `element1` = (\d+) AND `element2` = (\d+) AND `result` = (\d+);", rd(_f)):
+            cur.execute("DELETE FROM sources WHERE type='gardening' AND item_id=? AND where_=?", (int(m[4]), f'seed {m[1]} / elem {m[2]}+{m[3]}'))
+            _gn += cur.rowcount
+    print(f"  gardening: {_gn} results removed by era/sql gardening_results.sql")
     # --- GP turn-ins (abyssea era corrections, then rov /3) ---
     GUILDS_I = {0:'fishing',1:'woodworking',2:'smithing',3:'goldsmithing',4:'clothcraft',5:'leathercraft',6:'bonecraft',7:'alchemy',8:'cooking'}
     gp_sql = _pxi_rd('era/sql/abyssea/guild_item_points.sql')

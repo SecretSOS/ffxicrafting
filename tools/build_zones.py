@@ -65,10 +65,12 @@ def _has_map(zone_name):
 LSB_DIR = os.path.join(os.path.dirname(ROOT), 'lsb-server')
 
 def _load_npc_positions(zone_name):
-    """Load NPC positions from LandSandBoat YAML data.
-    Returns list of (name, pct_x, pct_y) for map overlay positioning."""
+    """NPC dots for the zone map: (name, pct_x, pct_y, kind).
+    Placed with the zone's map calibration (lib/mapgrid.py), the same scale and origin the in-game map uses,
+    so dots land where the NPC stands. Zones without a calibration get no dots rather than guessed ones;
+    in zones with several maps only NPCs on map 1 (the image shown) are drawn."""
+    from lib.mapgrid import map_percent
     npc_path = os.path.join(LSB_DIR, 'data', 'zones', zone_name, 'npcs.yaml')
-    zone_path = os.path.join(LSB_DIR, 'data', 'zones', zone_name, 'zone.yaml')
     if not os.path.exists(npc_path):
         return []
 
@@ -76,15 +78,11 @@ def _load_npc_positions(zone_name):
         npc_data = yaml.safe_load(f) or {}
     npcs = npc_data.get('npcs', {})
 
-    all_x, all_z = [], []
-    npc_entries = []
+    seen = set()
+    result = []
     for npc_id, npc in npcs.items():
         if not isinstance(npc, dict) or 'at' not in npc:
             continue
-        pos = npc['at']
-        x, z = pos[0], pos[2]
-        all_x.append(x)
-        all_z.append(z)
         lt = npc.get('render', {}).get('look', {}).get('type', '')
         ef = npc.get('render', {}).get('entity_flags')
         if lt == 'standard' and ef == 27:
@@ -92,48 +90,16 @@ def _load_npc_positions(zone_name):
         name = npc.get('display_name', npc.get('script', ''))
         if not name or name == 'blank':
             continue
-        npc_entries.append((name, x, z, lt))
-
-    if os.path.exists(zone_path):
-        with open(zone_path, 'r', encoding='utf-8') as f:
-            zone_data = yaml.safe_load(f) or {}
-        for zl in (zone_data.get('zonelines') or {}).values():
-            fr = zl.get('from', [])
-            if len(fr) >= 3:
-                all_x.append(fr[0])
-                all_z.append(fr[2])
-
-    if not all_x or not npc_entries:
-        return []
-
-    min_x, max_x = min(all_x), max(all_x)
-    min_z, max_z = min(all_z), max(all_z)
-    pad_x = (max_x - min_x) * 0.05 or 50
-    pad_z = (max_z - min_z) * 0.05 or 50
-    min_x -= pad_x; max_x += pad_x
-    min_z -= pad_z; max_z += pad_z
-    range_x = max_x - min_x or 1
-    range_z = max_z - min_z or 1
-    if range_x > range_z:
-        diff = range_x - range_z
-        min_z -= diff / 2; max_z += diff / 2; range_z = max_z - min_z
-    else:
-        diff = range_z - range_x
-        min_x -= diff / 2; max_x += diff / 2; range_x = max_x - min_x
-
-    seen = set()
-    result = []
-    for name, x, z, lt in npc_entries:
-        pct_x = (x - min_x) / range_x * 100
-        pct_y = (max_z - z) / range_z * 100
-        pct_x = max(0, min(100, pct_x))
-        pct_y = max(0, min(100, pct_y))
-        key = (round(pct_x, 1), round(pct_y, 1))
+        pos = npc['at']
+        p = map_percent(zone_name, pos[0], pos[2], pos[1])
+        if not p:
+            continue
+        key = (round(p[0], 1), round(p[1], 1))
         if key in seen:
             continue
         seen.add(key)
         kind = 'npc' if lt == 'equipped' else 'obj'
-        result.append((name, pct_x, pct_y, kind))
+        result.append((name, p[0], p[1], kind))
     return result
 
 def item_link(iid):

@@ -29,6 +29,7 @@ BUILD_STEPS = [
     'items',
     'item_data',
     'profit',
+    'recipes',
     'zones',
     'gathering',
     'nm',

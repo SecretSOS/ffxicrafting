@@ -240,12 +240,13 @@ def main():
 
     # ── conquest_vendor ──
     rows = conn.execute(
-        "SELECT item_id, price, level_lo, gate FROM sources WHERE type='conquest_vendor' ORDER BY gate, item_id"
+        "SELECT item_id, price, level_lo, gate, zone FROM sources WHERE type='conquest_vendor' ORDER BY gate, item_id"
     ).fetchall()
 
     conquest = []
     for r in rows:
-        conquest.append([r['item_id'], r['price'], r['level_lo'] or 0, r['gate'] or ''])
+        # 5th field: the nation whose overseers sell it ('' = every nation's overseers)
+        conquest.append([r['item_id'], r['price'], r['level_lo'] or 0, r['gate'] or '', r['zone'] or ''])
         item_ids_needed.add(r['item_id'])
 
     # ── curio_vendor ──

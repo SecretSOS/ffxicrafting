@@ -130,6 +130,11 @@ html += f"""\
  </section>
 
  <section class="panel pad">
+  <h2>Credits</h2>
+  <p>Map grid squares and vendor positions use the zone map calibration and NPC positions from the <a href="https://github.com/Frankie-hz/craftbook" rel="noopener">craftbook</a> addon by Frankie-hz, whose map calibration comes from the Libra addon by Montijin and Tako's map data. Thank you.</p>
+ </section>
+
+ <section class="panel pad">
   <h2>Verify it yourself</h2>
   <p>The full source is at <a href="https://github.com/LandSandBoat/server" rel="noopener">github.com/LandSandBoat/server</a>. Every item has its own page with sources, recipes, and prices. All data was parsed from commit <a href="{COMMIT_URL}" rel="noopener"><code>{short_hash}</code></a>.</p>
  </section>

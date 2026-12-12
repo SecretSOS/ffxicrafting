@@ -1,0 +1,30 @@
+<div class="cb-hero">
+ <div>
+  <div class="cb-kicker">Phoenix · Era 75</div>
+  <h1>Crafting Recipes</h1>
+  <p>Every synthesis on the server, with your odds worked out from your own skill: success, HQ and skill-up chance, plus where to buy every ingredient and what the synth is worth on the AH.</p>
+ </div>
+ <a class="cb-btn" href="/planner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Plan my route</a>
+</div>
+<div class="cb-panel">
+ <div class="cb-meta" style="margin:0 0 10px"><span class="cb-kicker" style="color:var(--ink-soft)">Your crafts</span><span>Type your levels in; they are saved in this browser. Click a craft to show its recipes.</span></div>
+ <div class="cb-crafts" id="cbCrafts"></div>
+</div>
+<div class="cb-tools">
+ <input id="cbSearch" class="cb-search" type="search" placeholder="Search a recipe or ingredient: firesand, bomb ash…" aria-label="Search recipes">
+ <button class="cb-chip" data-f="up">Skill-ups for me</button>
+ <button class="cb-chip" data-f="vendor">All ingredients from vendors</button>
+ <button class="cb-chip" data-f="profit">Makes a profit</button>
+ <button class="cb-chip" data-f="hq">Can HQ</button>
+ <label class="cb-sub" style="display:flex;align-items:center;gap:6px">Levels <input id="cbLo" class="cb-num" type="number" aria-label="From level"> – <input id="cbHi" class="cb-num" type="number" aria-label="To level"></label>
+ <label class="cb-sub" style="display:flex;align-items:center;gap:6px">Sort <select id="cbSort" class="cb-sel"><option value="level">Level</option><option value="up">Skill-up, then cheapest</option><option value="cost">Cheapest</option><option value="profit">Most profit</option></select></label>
+</div>
+<div class="cb-meta"><span id="cbCount">Loading recipes…</span><span>Subcrafts in red are above your level.</span></div>
+<div class="cb-wrap">
+<table class="cb-t">
+<thead><tr><th scope="col" style="width:17%">Recipe</th><th scope="col" style="width:13%">Levels</th><th scope="col" style="width:32%">Crystal & ingredients · where to buy</th><th scope="col" style="width:14%">Your odds</th><th scope="col" style="width:8%" class="r">Cost</th><th scope="col" style="width:8%" class="r">Sells</th><th scope="col" style="width:8%" class="r">Profit</th></tr></thead>
+<tbody id="cbRows"></tbody>
+</table>
+</div>
+<button id="cbMore" class="cb-chip cb-more" hidden>Show more</button>
+<p class="cb-note">Odds use Phoenix's era rules from the server code: skill-ups only while the recipe is above your skill (60% under skill 50, 25% from 50), and broken synths can still skill up at 1–5 levels over. Success is 95% at or above the recipe, 5% less a level for the first 3 under, then 10% a level. HQ needs every craft at or above its level. Vendor prices are before fame discount; AH prices are from the site's daily price file. Recipes include Phoenix's era reversions.</p>

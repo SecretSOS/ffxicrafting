@@ -350,15 +350,21 @@ function renderRegional(q){
 
 /* ═══ CONQUEST VENDOR ═══ */
 function renderConquest(q){
+  // Grouped by the nation whose overseers sell it; "All nations" = every overseer (conquest.lua overseerInvCommon).
   var items=VD.conquest;
-  var rows='';
-  var shown=0;
-  items.forEach(function(it){
-    if(!matchItem(it[0],q))return;
-    shown++;
-    rows+='<tr><td>'+itemLink(it[0])+'</td><td class="r price">'+gilFmt(it[1])+' CP</td><td class="r">'+it[2]+'</td><td>'+h(it[3])+'</td></tr>';
+  var order=['All nations',"San d'Oria",'Bastok','Windurst'],groups={},shown=0,out='';
+  items.forEach(function(it){var g=it[4]||'All nations';(groups[g]=groups[g]||[]).push(it);});
+  order.concat(Object.keys(groups).filter(function(g){return order.indexOf(g)<0;})).forEach(function(g){
+    var rows='',n=0;
+    (groups[g]||[]).forEach(function(it){
+      if(!matchItem(it[0],q))return;
+      shown++;n++;
+      rows+='<tr><td>'+itemLink(it[0])+'</td><td class="r price">'+gilFmt(it[1])+' CP</td><td class="r">'+it[2]+'</td><td>'+h(it[3])+'</td></tr>';
+    });
+    if(!rows)return;
+    out+='<div class="vd-group open"><div class="vd-group-head" onclick="this.closest(\'.vd-group\').classList.toggle(\'open\')"><h2>'+h(g)+'</h2><span class="vg-count">'+n+' items</span><span class="vg-arrow">&#9660;</span></div>'+
+      '<div class="vd-group-body"><table class="vd-tbl"><thead><tr><th>Item</th><th class="r">CP Cost</th><th class="r">Level Req</th><th>Rank Req</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
   });
-  var out='<div class="vd-simple-wrap"><table class="vd-tbl"><thead><tr><th>Item</th><th class="r">CP Cost</th><th class="r">Level Req</th><th>Rank Req</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   document.getElementById('pane-conquest').innerHTML=out;
   document.getElementById('tcConquest').textContent=items.length;
   resultEl.textContent=q?shown+' items match "'+q+'"':items.length+' conquest vendor items';
