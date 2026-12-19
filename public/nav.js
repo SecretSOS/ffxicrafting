@@ -187,9 +187,8 @@ function initChrome(){
   profDD+='<a href="/crafts/cooking"'+acl(p==='/crafts/cooking')+'>Cooking</a>';
   profDD+='<a href="/gathering/fishing"'+acl(p==='/gathering/fishing')+'>Fishing</a>';
   profDD+='<span class="nav-dd-sep"></span>';
-  profDD+='<a href="/guides/fishing-cooking"'+acl(isFC)+'>Fishing + Cooking</a>';
+  // Fishing + Cooking and Fishing Leveling guides hidden 2026-12-18 (pages still exist).
   profDD+='<a href="/guides/fishing-101"'+acl(isF101)+'>Fishing 101</a>';
-  profDD+='<a href="/guides/fishing-leveling"'+acl(isFLvl)+'>Fishing Leveling 1-85</a>';
   profDD+='</div></div>';
 
   var jobsDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isJob)+'">Jobs <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
