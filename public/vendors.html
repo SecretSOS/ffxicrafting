@@ -71,6 +71,7 @@
 .vd-region-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px}
 .vd-region-card h3{margin:0 0 4px;font-size:.95rem;font-weight:700;font-family:var(--font-display)}
 .vd-region-npcs{font-size:.78rem;color:var(--ink-soft);margin-bottom:4px;line-height:1.5}
+.vd-region-npc{padding:1px 0}.vd-nat{display:inline-block;min-width:76px;color:var(--ink-faint);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.vd-grid{color:var(--accent);font-family:var(--font-mono,monospace)}
 .vd-region-gate{font-size:.74rem;color:var(--accent);font-style:italic;margin-bottom:10px}
 
 /* ── Conquest / Curio simple tables ── */
@@ -336,7 +337,15 @@ function renderRegional(q){
     if(!rows&&q)return;
     out+='<div class="vd-region-card">';
     out+='<h3>'+h(region)+'</h3>';
-    out+='<div class="vd-region-npcs">'+h(info.npcs.replace(/_/g,' '))+'</div>';
+    if(info.at&&Object.keys(info.at).length){
+      out+='<div class="vd-region-npcs">';
+      ["San d'Oria",'Bastok','Windurst'].forEach(function(nat){
+        var a=info.at[nat];if(!a)return;
+        out+='<div class="vd-region-npc"><span class="vd-nat">'+h(nat)+'</span> <b>'+h(a[0])+'</b>'
+          +(a[1]?' · '+h(a[1]):'')+(a[2]?' <span class="vd-grid">'+h(a[2])+'</span>':'')+'</div>';
+      });
+      out+='</div>';
+    }else out+='<div class="vd-region-npcs">'+h(info.npcs.replace(/_/g,' '))+'</div>';
     if(info.gate)out+='<div class="vd-region-gate">'+h(info.gate)+'</div>';
     if(rows){
       out+='<table class="vd-tbl"><thead><tr><th>Item</th><th class="r">Price</th></tr></thead><tbody>'+rows+'</tbody></table>';
