@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "HD zone maps with vendor locations, tidier zone pages",
+    "desc": "104 zone pages now show Remapster's hand-drawn HD maps (CC BY-SA 4.0), with every floor for multi-floor zones and a red dot on each vendor. Each vendor shows its map square, and hovering a vendor's name highlights it on the map. Zone page sections are now tiles that open in place instead of one long scroll. The Vendor Directory categories are now tiles with icons, and regional merchants show their city and map square. Also fixed: chocobo digging weights showed 0, some vendors appeared twice, and 15 vendors had no location (now filled from Phoenix's server data).",
+    "tags": ["zones", "maps", "vendors", "site"]
+  },
+  {
     "date": "2026-12-18",
     "title": "New: Chocobo Raising guide, and a tidier menu",
     "desc": "A full chocobo raising guide built from the Phoenix server code: what each stat does, how chocobo colors work and the odds for every color, Parasite Worms, breeding, feeding, care plans, walks and ability stories, Bore and Burrow digging tables, and three digging chocobo plans (cheap, middle of the road, high roller). It sits in a new Guides section of the sidebar. Conquest moved to the top of the sidebar, and the Seasonal menu and event guides were retired.",

@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,6 +100,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Yhoator Jungle</nav>
 <header class="panel pad"><h1>Yhoator Jungle</h1>
 <div class="zone-hero">
+<div class="zone-map hd"><div class="floor" data-floor="0"><a href="/img/maps-hd/yhoator_jungle.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/yhoator_jungle.webp" alt="Map of Yhoator Jungle" loading="lazy" width="1024" height="1024"></a></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
 <div class="infobox-row"><span class="infobox-label">Monsters</span><span class="infobox-val">32 (2 NM)</span></div>
 <div class="infobox-row"><span class="infobox-label">Gathering</span><span class="infobox-val">Logging, Harvesting</span></div>
@@ -75,8 +110,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 </div>
 </header>
-<div class="jump"><a href="#gathering">Gathering</a><a href="#digging">Chocobo digging</a><a href="#caskets">Field caskets</a><a href="#nms">Notorious monsters</a><a href="#mobs">Monsters</a><a href="#steals">Steals</a></div>
-<section class="panel pad" id="gathering"><h2>Gathering</h2>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="gathering"><summary><span class="st-name">Gathering</span><span class="st-count">15 entries</span></summary><div class="st-body">
 <h3>Logging</h3>
 <table><thead><tr><th data-sort="text">Item</th><th data-sort="num" style="width:80px;text-align:right">Chance</th></tr></thead><tbody>
 <tr><td><a href="/item/688" data-item="688" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:4;--isz:20px"></span> Arrowwood Log</a></td><td class="pct" style="text-align:right">15.1%</td></tr>
@@ -98,8 +133,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/4450" data-item="4450" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:29;--isz:20px"></span> Coral Fungus</a></td><td class="pct" style="text-align:right">4.95%</td></tr>
 <tr><td><a href="/item/4449" data-item="4449" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:29;--isz:20px"></span> Reishi Mushroom</a></td><td class="pct" style="text-align:right">2.44%</td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" id="digging"><h2>Chocobo digging</h2>
+</div></details>
+<details class="panel sec-tile" id="digging"><summary><span class="st-name">Chocobo digging</span><span class="st-count">9 entries</span></summary><div class="st-body">
 <h3>Regular — requires dig rank amateur</h3>
 <table><thead><tr><th data-sort="text">Item</th><th data-sort="num" style="width:80px;text-align:right">Weight</th></tr></thead><tbody>
 <tr><td><a href="/item/880" data-item="880" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:7;--isz:20px"></span> Bone Chip</a></td><td class="pct" style="text-align:right">1250</td></tr>
@@ -112,8 +147,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/703" data-item="703" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:4;--isz:20px"></span> Petrified Log</a></td><td class="pct" style="text-align:right">90</td></tr>
 <tr><td><a href="/item/4449" data-item="4449" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:29;--isz:20px"></span> Reishi Mushroom</a></td><td class="pct" style="text-align:right">65</td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" id="caskets"><h2>Field caskets</h2>
+</div></details>
+<details class="panel sec-tile" id="caskets"><summary><span class="st-name">Field caskets</span><span class="st-count">27 entries</span></summary><div class="st-body">
 <table><thead><tr><th data-sort="text">Item</th><th data-sort="num" style="width:80px;text-align:right">Chance</th></tr></thead><tbody>
 <tr><td><a href="/item/4114" data-item="4114" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:24;--isz:20px"></span> Potion +2</a></td><td class="pct" style="text-align:right">10.9%</td></tr>
 <tr><td><a href="/item/4129" data-item="4129" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:25;--isz:20px"></span> Ether +1</a></td><td class="pct" style="text-align:right">10.7%</td></tr>
@@ -143,8 +178,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/845" data-item="845" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:6;--isz:20px"></span> Black Chocobo Feather</a></td><td class="pct" style="text-align:right">0.710%</td></tr>
 <tr><td><a href="/item/12987" data-item="12987" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:16;--ir:24;--isz:20px;--is:1"></span> Ebony Sabots</a></td><td class="pct" style="text-align:right">0.510%</td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" id="nms"><h2>Notorious monsters</h2>
+</div></details>
+<details class="panel sec-tile" id="nms"><summary><span class="st-name">Notorious monsters</span><span class="st-count">2 NMs</span></summary><div class="st-body">
 <details class="mob"><summary><span class="mob-name">Edacious Opo-opo</span> <span class="badge badge-nm">NM</span> <span class="mob-lv">Lv 55</span> <span class="mob-flags">scripted</span></summary><div class="mob-body">
 <p class="mob-spawns">1 spawns</p>
 <div class="drop"><span class="drop-rate">24.0%</span><a href="/item/4468" data-item="4468" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:29;--isz:20px"></span> Bunch Of Pamamas</a></div>
@@ -160,8 +195,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="drop"><span class="drop-rate">4.50%</span><a href="/item/700" data-item="700" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:43;--ir:4;--isz:20px"></span> Mahogany Log</a></div>
 <div class="drop"><span class="drop-rate">4.50%</span><a href="/item/703" data-item="703" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:4;--isz:20px"></span> Petrified Log</a></div>
 </div></details>
-</section>
-<section class="panel pad" id="mobs"><h2>Monsters</h2>
+</div></details>
+<details class="panel sec-tile" id="mobs"><summary><span class="st-name">Monsters</span><span class="st-count">30 monsters</span></summary><div class="st-body">
 <details class="mob"><summary><span class="mob-name">Anemone</span> <span class="mob-lv">Lv 51–54</span> <span class="mob-spawns">9 spawns</span></summary><div class="mob-body">
 <div class="drop"><span class="drop-rate">15.0%</span><a href="/item/920" data-item="920" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:8;--isz:20px"></span> Malboro Vine</a></div>
 <div class="drop"><span class="drop-rate">15.0%</span><a href="/item/920" data-item="920" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:8;--isz:20px"></span> Malboro Vine</a></div>
@@ -309,8 +344,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="drop"><span class="drop-rate">10.0%</span><a href="/item/4468" data-item="4468" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:29;--isz:20px"></span> Bunch Of Pamamas</a></div>
 <div class="drop"><span class="drop-rate">5.00%</span><a href="/item/5187" data-item="5187" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:1;--isz:20px;--is:1"></span> Elshimo Coconut</a></div>
 </div></details>
-</section>
-<section class="panel pad" id="steals"><h2>Steals</h2>
+</div></details>
+<details class="panel sec-tile" id="steals"><summary><span class="st-name">Steals</span><span class="st-count">27 entries</span></summary><div class="st-body">
 <p class="note">Steal items for this zone. The server data does not attribute steals to specific mobs.</p>
 <table><thead><tr><th data-sort="text">Item</th><th data-sort="num" style="width:80px;text-align:right">Rate</th></tr></thead><tbody>
 <tr><td><a href="/item/605" data-item="605" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:3;--isz:20px"></span> Pickaxe</a></td><td class="pct" style="text-align:right">—</td></tr>
@@ -341,8 +376,16 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a></td><td class="pct" style="text-align:right">—</td></tr>
 <tr><td><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a></td><td class="pct" style="text-align:right">—</td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No map for this zone yet. No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+</div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
+<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

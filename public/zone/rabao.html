@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -72,8 +106,9 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 </div>
 </header>
-<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
-<h3>Brave Wolf <span class="badge">15 items</span></h3>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="vendors" open><summary><span class="st-name">NPCs &amp; vendors</span><span class="st-count">4 vendors</span></summary><div class="st-body">
+<div class="npc-cards"><details class="npc-card"><summary><h3 data-npc="Brave Wolf">Brave Wolf<span class="npc-grid">(G-7)</span></h3><span class="badge">15 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12993" data-item="12993" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:24;--isz:20px;--is:1"></span> Sandals</a><span class="vendor-price gil">4,488g</span></div>
 <div class="vendor-row"><a href="/item/12737" data-item="12737" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:21;--isz:20px;--is:1"></span> White Mitts</a><span class="vendor-price gil">4,830g</span></div>
 <div class="vendor-row"><a href="/item/12865" data-item="12865" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:22;--isz:20px;--is:1"></span> Black Slacks</a><span class="vendor-price gil">6,900g</span></div>
@@ -89,7 +124,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12810" data-item="12810" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:21;--isz:20px;--is:1"></span> Breeches</a><span class="vendor-price gil">57,750g</span></div>
 <div class="vendor-row"><a href="/item/12302" data-item="12302" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:15;--isz:20px;--is:1"></span> Darksteel Buckler</a><span class="vendor-price gil">66,220g</span></div>
 <div class="vendor-row"><a href="/item/12554" data-item="12554" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:18;--isz:20px;--is:1"></span> Banded Mail</a><span class="vendor-price gil">72,600g</span></div>
-<h3>Generoit <span class="badge">8 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Generoit">Generoit<span class="npc-grid">(G-7)</span></h3><span class="badge">8 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/840" data-item="840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:6;--isz:20px"></span> Chocobo Feather</a><span class="vendor-price gil">8g</span></div>
 <div class="vendor-row"><a href="/item/17016" data-item="17016" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:25;--isz:20px;--is:2"></span> Pet Food Alpha Biscuit</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/17860" data-item="17860" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:58;--ir:2;--isz:20px;--is:3"></span> Jug Of Carrot Broth</a><span class="vendor-price gil">61g</span></div>
@@ -98,7 +134,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/17862" data-item="17862" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:2;--isz:20px;--is:3"></span> Jug Of Bug Broth</a><span class="vendor-price gil">98g</span></div>
 <div class="vendor-row"><a href="/item/17864" data-item="17864" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:2;--isz:20px;--is:3"></span> Jug Of Herbal Broth</a><span class="vendor-price gil">108g</span></div>
 <div class="vendor-row"><a href="/item/17866" data-item="17866" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:3;--isz:20px;--is:3"></span> Jug Of Carrion Broth</a><span class="vendor-price gil">301g</span></div>
-<h3>Scamplix <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Scamplix">Scamplix<span class="npc-grid">(F-7)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/4376" data-item="4376" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:27;--isz:20px"></span> Strip Of Meat Jerky</a><span class="vendor-price gil">120g</span></div>
 <div class="vendor-row"><a href="/item/4491" data-item="4491" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:29;--isz:20px"></span> Watermelon</a><span class="vendor-price gil">200g</span></div>
@@ -110,7 +147,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4163" data-item="4163" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:25;--isz:20px"></span> Flask Of Blinding Potion</a><span class="vendor-price gil">1,200g</span></div>
 <div class="vendor-row"><a href="/item/13328" data-item="13328" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:28;--isz:20px;--is:1"></span> Mythril Earring</a><span class="vendor-price gil">4,500g</span></div>
 <div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,832g</span></div>
-<h3>Shiny Teeth <span class="badge">14 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Shiny Teeth">Shiny Teeth<span class="npc-grid">(F-6)</span></h3><span class="badge">14 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
 <div class="vendor-row"><a href="/item/17340" data-item="17340" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:29;--isz:20px;--is:2"></span> Bullet</a><span class="vendor-price gil">100g</span></div>
 <div class="vendor-row"><a href="/item/17298" data-item="17298" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:28;--isz:20px;--is:2"></span> Tathlum</a><span class="vendor-price gil">320g</span></div>
@@ -125,7 +163,10 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/16553" data-item="16553" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:19;--ir:20;--isz:20px;--is:2"></span> Tulwar</a><span class="vendor-price gil">38,800g</span></div>
 <div class="vendor-row"><a href="/item/16558" data-item="16558" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:20;--isz:20px;--is:2"></span> Falchion</a><span class="vendor-price gil">68,000g</span></div>
 <div class="vendor-row"><a href="/item/16401" data-item="16401" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:18;--isz:20px;--is:2"></span> Jamadhars</a><span class="vendor-price gil">114,070g</span></div>
-</section>
+</div></details>
+</div></div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
 <section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No map for this zone yet. No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
 <footer id="siteFooter"></footer>
 </main>

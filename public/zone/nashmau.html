@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,14 +100,16 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Nashmau</nav>
 <header class="panel pad"><h1>Nashmau</h1>
 <div class="zone-hero">
+<div class="zone-map hd"><div class="floor" data-floor="0"><a href="/img/maps-hd/nashmau.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/nashmau.webp" alt="Map of Nashmau" loading="lazy" width="1024" height="1024"></a><div class="map-dots"><span class="map-dot vendor" style="left:45.14%;top:42.86%" data-name="Jajaroon (G-7)" data-npc="Jajaroon"></span><span class="map-dot vendor" style="left:51.78%;top:43.49%" data-name="Mamaroon (H-7)" data-npc="Mamaroon"></span><span class="map-dot vendor" style="left:47.54%;top:40.11%" data-name="Pipiroon (H-6)" data-npc="Pipiroon"></span><span class="map-dot vendor" style="left:46.73%;top:42.07%" data-name="Poporoon (G-7)" data-npc="Poporoon"></span><span class="map-dot vendor" style="left:48.70%;top:56.94%" data-name="Wata Khamazom (H-9)" data-npc="Wata Khamazom"></span><span class="map-dot vendor" style="left:44.64%;top:36.63%" data-name="Yoyoroon (G-6)" data-npc="Yoyoroon"></span></div></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
-<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">11 NPCs, 103 items</span></div>
+<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">6 NPCs, 70 items</span></div>
 <div class="infobox-row"><span class="infobox-label">Sources</span><span class="infobox-val">103 rows</span></div>
 </div>
 </div>
 </header>
-<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
-<h3>Jajaroon <span class="badge">8 items</span></h3>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="vendors" open><summary><span class="st-name">NPCs &amp; vendors</span><span class="st-count">6 vendors</span></summary><div class="st-body">
+<div class="npc-cards"><details class="npc-card"><summary><h3 data-npc="Jajaroon">Jajaroon<span class="npc-grid">(G-7)</span></h3><span class="badge">8 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/2176" data-item="2176" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:16;--isz:20px"></span> Fire Card</a><span class="vendor-price gil">48g</span></div>
 <div class="vendor-row"><a href="/item/2177" data-item="2177" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:16;--isz:20px"></span> Ice Card</a><span class="vendor-price gil">48g</span></div>
 <div class="vendor-row"><a href="/item/2178" data-item="2178" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:16;--isz:20px"></span> Wind Card</a><span class="vendor-price gil">48g</span></div>
@@ -82,19 +118,23 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/2181" data-item="2181" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:16;--isz:20px"></span> Water Card</a><span class="vendor-price gil">48g</span></div>
 <div class="vendor-row"><a href="/item/2182" data-item="2182" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:16;--isz:20px"></span> Light Card</a><span class="vendor-price gil">48g</span></div>
 <div class="vendor-row"><a href="/item/2183" data-item="2183" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:16;--isz:20px"></span> Dark Card</a><span class="vendor-price gil">48g</span></div>
-<h3>Mamaroon <span class="badge">2 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Mamaroon">Mamaroon<span class="npc-grid">(H-7)</span></h3><span class="badge">2 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/2501" data-item="2501" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:19;--isz:20px"></span> Black Puppet Turban</a><span class="vendor-price gil">29,950g</span></div>
 <div class="vendor-row"><a href="/item/2502" data-item="2502" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:19;--isz:20px"></span> White Puppet Turban</a><span class="vendor-price gil">29,950g</span></div>
-<h3>Pipiroon <span class="badge">3 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Pipiroon">Pipiroon<span class="npc-grid">(H-6)</span></h3><span class="badge">3 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/928" data-item="928" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:8;--isz:20px"></span> Pinch Of Bomb Ash</a><span class="vendor-price gil">515g</span></div>
 <div class="vendor-row"><a href="/item/17313" data-item="17313" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:29;--isz:20px;--is:2"></span> Grenade</a><span class="vendor-price gil">1,204g</span></div>
 <div class="vendor-row"><a href="/item/17315" data-item="17315" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:29;--isz:20px;--is:2"></span> Riot Grenade</a><span class="vendor-price gil">6,000g</span></div>
-<h3>Poporoon <span class="badge">4 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Poporoon">Poporoon<span class="npc-grid">(G-7)</span></h3><span class="badge">4 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12952" data-item="12952" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:23;--isz:20px;--is:1"></span> Leather Highboots</a><span class="vendor-price gil">336g</span></div>
 <div class="vendor-row"><a href="/item/12953" data-item="12953" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:23;--isz:20px;--is:1"></span> Lizard Ledelsens</a><span class="vendor-price gil">3,438g</span></div>
 <div class="vendor-row"><a href="/item/12954" data-item="12954" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:23;--isz:20px;--is:1"></span> Studded Boots</a><span class="vendor-price gil">11,172g</span></div>
 <div class="vendor-row"><a href="/item/12955" data-item="12955" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:23;--isz:20px;--is:1"></span> Cuir Highboots</a><span class="vendor-price gil">20,532g</span></div>
-<h3>Wata Khamazom <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Wata Khamazom">Wata Khamazom<span class="npc-grid">(H-9)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17318" data-item="17318" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:29;--isz:20px;--is:2"></span> Wooden Arrow</a><span class="vendor-price gil">4g</span></div>
 <div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
 <div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
@@ -106,7 +146,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/17153" data-item="17153" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:27;--isz:20px;--is:2"></span> Self Bow</a><span class="vendor-price gil">536g</span></div>
 <div class="vendor-row"><a href="/item/17154" data-item="17154" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:27;--isz:20px;--is:2"></span> Wrapped Bow</a><span class="vendor-price gil">7,920g</span></div>
 <div class="vendor-row"><a href="/item/17162" data-item="17162" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:16;--ir:27;--isz:20px;--is:2"></span> Great Bow</a><span class="vendor-price gil">21,812g</span></div>
-<h3>Yoyoroon <span class="badge">42 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Yoyoroon">Yoyoroon<span class="npc-grid">(G-6)</span></h3><span class="badge">42 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/2239" data-item="2239" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:17;--isz:20px"></span> Tension Spring</a><span class="vendor-price gil">4,940g</span></div>
 <div class="vendor-row"><a href="/item/2243" data-item="2243" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:17;--isz:20px"></span> Loudspeaker</a><span class="vendor-price gil">4,940g</span></div>
 <div class="vendor-row"><a href="/item/2246" data-item="2246" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:17;--isz:20px"></span> Accelerator</a><span class="vendor-price gil">4,940g</span></div>
@@ -149,46 +190,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/9043" data-item="9043" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:43;--ir:10;--isz:20px;--is:1"></span> Stealth Screen Ii</a><span class="vendor-price gil">82,992g</span></div>
 <div class="vendor-row"><a href="/item/9065" data-item="9065" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:10;--isz:20px;--is:1"></span> Inhibitor Ii</a><span class="vendor-price gil">82,992g</span></div>
 <div class="vendor-row"><a href="/item/9067" data-item="9067" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:10;--isz:20px;--is:1"></span> Repeater</a><span class="vendor-price gil">82,992g</span></div>
-<h3>jajaroon <span class="badge">8 items</span></h3>
-<div class="vendor-row"><a href="/item/2176" data-item="2176" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:16;--isz:20px"></span> Fire Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2177" data-item="2177" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:16;--isz:20px"></span> Ice Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2178" data-item="2178" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:16;--isz:20px"></span> Wind Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2179" data-item="2179" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:16;--isz:20px"></span> Earth Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2180" data-item="2180" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:16;--isz:20px"></span> Thunder Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2181" data-item="2181" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:16;--isz:20px"></span> Water Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2182" data-item="2182" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:16;--isz:20px"></span> Light Card</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/2183" data-item="2183" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:16;--isz:20px"></span> Dark Card</a><span class="vendor-price gil">48g</span></div>
-<h3>mamaroon <span class="badge">2 items</span></h3>
-<div class="vendor-row"><a href="/item/2501" data-item="2501" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:19;--isz:20px"></span> Black Puppet Turban</a><span class="vendor-price gil">29,950g</span></div>
-<div class="vendor-row"><a href="/item/2502" data-item="2502" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:19;--isz:20px"></span> White Puppet Turban</a><span class="vendor-price gil">29,950g</span></div>
-<h3>pipiroon <span class="badge">3 items</span></h3>
-<div class="vendor-row"><a href="/item/928" data-item="928" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:8;--isz:20px"></span> Pinch Of Bomb Ash</a><span class="vendor-price gil">515g</span></div>
-<div class="vendor-row"><a href="/item/17313" data-item="17313" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:29;--isz:20px;--is:2"></span> Grenade</a><span class="vendor-price gil">1,204g</span></div>
-<div class="vendor-row"><a href="/item/17315" data-item="17315" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:29;--isz:20px;--is:2"></span> Riot Grenade</a><span class="vendor-price gil">6,000g</span></div>
-<h3>poporoon <span class="badge">4 items</span></h3>
-<div class="vendor-row"><a href="/item/12952" data-item="12952" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:23;--isz:20px;--is:1"></span> Leather Highboots</a><span class="vendor-price gil">336g</span></div>
-<div class="vendor-row"><a href="/item/12953" data-item="12953" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:23;--isz:20px;--is:1"></span> Lizard Ledelsens</a><span class="vendor-price gil">3,438g</span></div>
-<div class="vendor-row"><a href="/item/12954" data-item="12954" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:23;--isz:20px;--is:1"></span> Studded Boots</a><span class="vendor-price gil">11,172g</span></div>
-<div class="vendor-row"><a href="/item/12955" data-item="12955" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:23;--isz:20px;--is:1"></span> Cuir Highboots</a><span class="vendor-price gil">20,832g</span></div>
-<h3>yoyoroon <span class="badge">16 items</span></h3>
-<div class="vendor-row"><a href="/item/2239" data-item="2239" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:17;--isz:20px"></span> Tension Spring</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2243" data-item="2243" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:17;--isz:20px"></span> Loudspeaker</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2246" data-item="2246" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:17;--isz:20px"></span> Accelerator</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2251" data-item="2251" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:17;--isz:20px"></span> Armor Plate</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2254" data-item="2254" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:17;--isz:20px"></span> Stabilizer</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2258" data-item="2258" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:17;--isz:20px"></span> Mana Jammer</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2262" data-item="2262" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:17;--isz:20px"></span> Auto-Repair Kit</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2266" data-item="2266" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:17;--isz:20px"></span> Mana Tank</a><span class="vendor-price gil">4,940g</span></div>
-<div class="vendor-row"><a href="/item/2240" data-item="2240" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:17;--isz:20px"></span> Inhibitor</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2242" data-item="2242" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:30;--ir:17;--isz:20px"></span> Mana Booster</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2247" data-item="2247" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:35;--ir:17;--isz:20px"></span> Scope</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2250" data-item="2250" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:38;--ir:17;--isz:20px"></span> Shock Absorber</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2255" data-item="2255" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:43;--ir:17;--isz:20px"></span> Volt Gun</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2260" data-item="2260" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:17;--isz:20px"></span> Stealth Screen</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2264" data-item="2264" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:17;--isz:20px"></span> Damage Gauge</a><span class="vendor-price gil">9,925g</span></div>
-<div class="vendor-row"><a href="/item/2268" data-item="2268" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:17;--isz:20px"></span> Mana Conserver</a><span class="vendor-price gil">9,925g</span></div>
-</section>
-<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No map for this zone yet. No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+</div></details>
+</div></div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
+<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

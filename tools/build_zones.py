@@ -51,6 +51,10 @@ def item_name(iid):
     return ITEMS.get(iid, f'Item #{iid}')
 
 MAP_DIR = os.path.join(ROOT, 'public', 'img', 'maps')
+# Remapster HD maps (remapster.com, CC BY-SA 4.0), 1024px WebP. Zones with several floors have slug_1, slug_2...
+HD_DIR = os.path.join(ROOT, 'public', 'img', 'maps-hd')
+# Remapster draws the 15x15 grid inside a frame: it starts 32.25px in and spans 960.75px of the 1024px image.
+HD_OFF, HD_SPAN = 32.25 / 1024, 960.75 / 1024
 
 def _icon(iid, size=20):
     return icon_html(iid, size)
@@ -59,8 +63,46 @@ def _map_slug(zone_name):
     s = zone_name.lower().replace("'", '').replace('[', '').replace(']', '')
     return re.sub(r'^_+|_+$', '', re.sub(r'[^a-z0-9]+', '_', s))
 
+def _hd_maps(zone_name):
+    """Remapster map files for the zone, one per floor, in floor order. [] when Remapster hasn't drawn it."""
+    ms = _map_slug(zone_name)
+    if os.path.exists(os.path.join(HD_DIR, f'{ms}.webp')):
+        return [f'{ms}.webp']
+    out, k = [], 1
+    while os.path.exists(os.path.join(HD_DIR, f'{ms}_{k}.webp')):
+        out.append(f'{ms}_{k}.webp'); k += 1
+    return out
+
 def _has_map(zone_name):
-    return os.path.exists(os.path.join(MAP_DIR, f'{_map_slug(zone_name)}.png'))
+    return bool(_hd_maps(zone_name)) or os.path.exists(os.path.join(MAP_DIR, f'{_map_slug(zone_name)}.png'))
+
+def _vendor_dots_hd(zone_name, vendor_names):
+    """Vendor dots for the HD maps: {floor index: [(name, left %, top %, grid)]}.
+    Positions are the server's (npc_positions.json); each NPC goes on the floor whose calibration holds it."""
+    from lib import mapgrid as M
+    zid = M.zone_id(zone_name)
+    maps = M._MAPS.get(zid) or []
+    if not maps:
+        return {}
+    want = {M._norm(n): n for n in vendor_names}
+    dots = defaultdict(list)
+    for (n, z), p in M._NPC.items():
+        if z != zid or n not in want:
+            continue
+        m = maps[0]
+        for cand in maps:
+            if M._within(cand, p[0], p[1], p[2]):
+                m = cand
+                break
+        if not m.get('s'):
+            continue
+        u = (m['x'] + p[0] * m['s']) / 256
+        v = (m['y'] - p[2] * m['s']) / 256
+        if not (0 <= u <= 1 and 0 <= v <= 1):
+            continue
+        ref = M.grid_ref(zid, p[0], p[2], p[1]) or ''
+        dots[maps.index(m)].append((want[n], (HD_OFF + u * HD_SPAN) * 100, (HD_OFF + v * HD_SPAN) * 100, ref))
+    return dots
 
 LSB_DIR = os.path.join(os.path.dirname(ROOT), 'lsb-server')
 
@@ -115,6 +157,18 @@ def fmt_pct(p):
 ZONE_CSS = """\
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -123,11 +177,33 @@ ZONE_CSS = """\
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -206,8 +282,11 @@ def build_zone_page(zone_name, sources):
         elif stype == 'treasure_coffer':
             coffers.append({'id': s['item_id'], 'key': s['gate'] or '', 'level': s['level_lo'] or 0})
         elif stype == 'npc_shop':
-            npc = (s['where_'] or 'Unknown').replace('_', ' ')
-            vendors[npc].append((s['item_id'], s['price'] or 0))
+            # The data spells some NPCs two ways ("ciqala" / "Ciqala"): merge them under one capitalised name
+            raw = (s['where_'] or 'Unknown').replace('_', ' ')
+            npc = ' '.join(w[:1].upper() + w[1:] for w in raw.split(' '))
+            if all(iid != s['item_id'] for iid, _ in vendors[npc]):
+                vendors[npc].append((s['item_id'], s['price'] or 0))
         elif stype == 'mob_drop':
             mob = (s['where_'] or 'Unknown Mob').replace('_', ' ')
             m = mobs[mob]
@@ -301,12 +380,17 @@ def build_zone_page(zone_name, sources):
 
     # NPCs / Vendors
     if vendors:
-        v_html = ''
+        v_html = '<div class="npc-cards">'
         for npc in sorted(vendors.keys()):
             items = sorted(vendors[npc], key=lambda x: x[1])
-            v_html += f'<h3>{esc(npc)} <span class="badge">{len(items)} items</span></h3>\n'
+            from lib.mapgrid import npc_grid
+            g = npc_grid(npc, zone_name)
+            gtxt = f'<span class="npc-grid">{esc(g)}</span>' if g else ''
+            v_html += f'<details class="npc-card"><summary><h3 data-npc="{esc(npc)}">{esc(npc)}{gtxt}</h3><span class="badge">{len(items)} items</span></summary><div class="npc-items">\n'
             for iid, price in items:
                 v_html += f'<div class="vendor-row">{item_link(iid)}<span class="vendor-price gil">{price:,}g</span></div>\n'
+            v_html += '</div></details>\n'
+        v_html += '</div>'
         sections.append(('vendors', 'NPCs &amp; vendors', v_html))
 
     # Notorious monsters
@@ -418,7 +502,26 @@ def build_zone_page(zone_name, sources):
 
     page += f'<header class="panel pad"><h1>{esc(zn)}</h1>\n'
     page += '<div class="zone-hero">\n'
-    if _has_map(zone_name):
+    hd = _hd_maps(zone_name)
+    if hd:
+        dots = _vendor_dots_hd(zone_name, list(vendors.keys()))
+        page += '<div class="zone-map hd">'
+        if len(hd) > 1:
+            page += '<div class="floor-tabs">' + ''.join(
+                f'<button type="button" data-floor="{k}"{" class=on" if k == 0 else ""}>Map {k + 1}{" ●" if dots.get(k) else ""}</button>'
+                for k in range(len(hd))) + '</div>'
+        for k, fn in enumerate(hd):
+            page += f'<div class="floor" data-floor="{k}"{" hidden" if k else ""}><a href="/img/maps-hd/{fn}" target="_blank" rel="noopener">'
+            page += f'<img src="/img/maps-hd/{fn}" alt="Map of {esc(zn)}{f", map {k + 1}" if len(hd) > 1 else ""}" loading="lazy" width="1024" height="1024"></a>'
+            if dots.get(k):
+                page += '<div class="map-dots">'
+                for name, px, py, ref in dots[k]:
+                    page += f'<span class="map-dot vendor" style="left:{px:.2f}%;top:{py:.2f}%" data-name="{esc(name)} ({esc(ref)})" data-npc="{esc(name)}"></span>'
+                page += '</div>'
+            page += '</div>'
+        page += '<div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div>'
+        page += '</div>\n'
+    elif _has_map(zone_name):
         ms = _map_slug(zone_name)
         page += f'<div class="zone-map"><img src="/img/maps/{ms}.png" alt="Map of {esc(zn)}" loading="lazy">'
         npc_pos = _load_npc_positions(zone_name)
@@ -431,14 +534,18 @@ def build_zone_page(zone_name, sources):
     page += infobox
     page += '</div>\n</header>\n'
 
-    if len(sections) > 2:
-        page += '<div class="jump">'
-        for sid, label, _ in sections:
-            page += f'<a href="#{sid}">{label}</a>'
-        page += '</div>\n'
-
-    for sid, label, html in sections:
-        page += f'<section class="panel pad" id="{sid}"><h2>{label}</h2>\n{html}</section>\n'
+    # Sections as a grid of tiles that open in place (an open tile spans the full width)
+    def _count(sid, html):
+        n = html.count('<details class="npc-card"') or html.count('<details class="mob"') or html.count('<tr><td')
+        unit = {'vendors': 'vendors', 'mobs': 'monsters', 'nms': 'NMs'}.get(sid, 'entries')
+        return f'{n} {unit}' if n else ''
+    page += '<div class="sec-tiles">\n'
+    for k, (sid, label, html) in enumerate(sections):
+        cnt = _count(sid, html)
+        opened = ' open' if sid == 'vendors' else ''
+        page += f'<details class="panel sec-tile" id="{sid}"{opened}><summary><span class="st-name">{label}</span><span class="st-count">{cnt}</span></summary><div class="st-body">\n{html}</div></details>\n'
+    page += '</div>\n'
+    page += """<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>\n"""
 
     # Honest gaps
     page += '<section class="panel pad" style="color:var(--ink-faint);font-size:.85rem">'
@@ -450,6 +557,14 @@ def build_zone_page(zone_name, sources):
     gaps.append('No respawn timers for the same reason.')
     page += '<p>' + ' '.join(gaps) + '</p></section>\n'
 
+    if hd:
+        page += """<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
+"""
     page += layout_close(lsb_commit)
     page += page_end()
     return page

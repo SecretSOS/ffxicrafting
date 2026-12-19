@@ -15,15 +15,18 @@
 <link rel="stylesheet" href="/style.0ccbad75.css">
 <style>
 /* ── Tabs ── */
-.vd-tabs{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
-.vd-tab{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;color:var(--ink-faint);background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .15s}
-.vd-tab:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.vd-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.vd-tab{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 16px 14px;border-radius:12px;color:var(--ink-faint);background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .15s;min-height:150px}
+.vd-tab:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);transform:translateY(-1px)}
 .vd-tab.active{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent)}
-.vd-tab .vt-name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);white-space:nowrap;min-width:130px}
-.vd-tab.active .vt-name{color:var(--accent)}
-.vd-tab:hover .vt-name{color:var(--accent)}
-.vd-tab .vt-desc{font-size:.82rem;color:var(--ink-faint);line-height:1.4}
-.vd-tab .tc{font-weight:400;font-size:.74rem;margin-left:4px;opacity:.6}
+.vd-tab .vt-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);margin-bottom:4px}
+.vd-tab .vt-ico svg{width:26px;height:26px}
+.vd-tab .vt-name{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.vd-tab.active .vt-name,.vd-tab:hover .vt-name{color:var(--accent)}
+.vd-tab .vt-desc{font-size:.78rem;color:var(--ink-faint);line-height:1.4}
+.vd-tab .tc{display:block;font-weight:400;font-size:.72rem;opacity:.7;font-family:var(--font-mono);margin-top:2px}
+@media(max-width:1100px){.vd-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.vd-tabs{grid-template-columns:repeat(2,1fr)}.vd-tab{min-height:0}.vd-tab .vt-desc{display:none}}
 .tab-pane{display:none}
 .tab-pane.active{display:block}
 
@@ -117,11 +120,11 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 
 <div class="vd-tabs" id="vdTabs">
-  <div class="vd-tab active" data-tab="npc"><span class="vt-name">NPC Shops <span class="tc" id="tcNpc"></span></span><span class="vt-desc">Standard NPC merchants — gear, consumables, and materials sold in towns and dungeons</span></div>
-  <div class="vd-tab" data-tab="guild"><span class="vt-name">Guild Shops <span class="tc" id="tcGuild"></span></span><span class="vt-desc">Craft guild vendors with rotating stock — crystals, materials, and tools by profession</span></div>
-  <div class="vd-tab" data-tab="regional"><span class="vt-name">Regional <span class="tc" id="tcRegional"></span></span><span class="vt-desc">Regional merchants that appear when your nation controls the region</span></div>
-  <div class="vd-tab" data-tab="conquest"><span class="vt-name">Conquest <span class="tc" id="tcConquest"></span></span><span class="vt-desc">Spend Conquest Points on gear and items tied to your nation's rank</span></div>
-  <div class="vd-tab" data-tab="curio"><span class="vt-name">Curio Moogle <span class="tc" id="tcCurio"></span></span><span class="vt-desc">The Curio Vendor Moogle — special items available for gil in towns</span></div>
+  <div class="vd-tab active" data-tab="npc"><span class="vt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></span><span class="vt-name">NPC Shops <span class="tc" id="tcNpc"></span></span><span class="vt-desc">Gear, consumables and materials from town and dungeon merchants</span></div>
+  <div class="vd-tab" data-tab="guild"><span class="vt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13a5 5 0 005 4h-5v2l-2 2h-4l-2-2v-2H7a4 4 0 01-4-4z"/><path d="M10 15v4"/><path d="M14 15v4"/><path d="M7 20h10"/></svg></span><span class="vt-name">Guild Shops <span class="tc" id="tcGuild"></span></span><span class="vt-desc">Crystals, materials and tools by craft guild</span></div>
+  <div class="vd-tab" data-tab="regional"><span class="vt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg></span><span class="vt-name">Regional <span class="tc" id="tcRegional"></span></span><span class="vt-desc">Region goods, sold when your nation holds the region</span></div>
+  <div class="vd-tab" data-tab="conquest"><span class="vt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/><path d="M14 21l3-3 3 3"/><path d="M17 18v-4"/></svg></span><span class="vt-name">Conquest <span class="tc" id="tcConquest"></span></span><span class="vt-desc">Gear and items bought with Conquest Points</span></div>
+  <div class="vd-tab" data-tab="curio"><span class="vt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/><path d="M6.5 12L2 10l2 5"/><path d="M17.5 12L22 10l-2 5"/><circle cx="10" cy="13.5" r=".6" fill="currentColor"/><circle cx="14" cy="13.5" r=".6" fill="currentColor"/><path d="M11 16.5h2"/></svg></span><span class="vt-name">Curio Moogle <span class="tc" id="tcCurio"></span></span><span class="vt-desc">Special items for gil from the Curio Moogle</span></div>
 </div>
 
 <div class="vd-result" id="vdResult"></div>

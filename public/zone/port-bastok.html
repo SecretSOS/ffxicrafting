@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,15 +100,16 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Port Bastok</nav>
 <header class="panel pad"><h1>Port Bastok</h1>
 <div class="zone-hero">
-<div class="zone-map"><img src="/img/maps/port_bastok.png" alt="Map of Port Bastok" loading="lazy"></div>
+<div class="zone-map hd"><div class="floor" data-floor="0"><a href="/img/maps-hd/port_bastok.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/port_bastok.webp" alt="Map of Port Bastok" loading="lazy" width="1024" height="1024"></a><div class="map-dots"><span class="map-dot vendor" style="left:46.91%;top:42.80%" data-name="Denvihr (G-7)" data-npc="Denvihr"></span><span class="map-dot vendor" style="left:33.19%;top:44.33%" data-name="Galvin (E-7)" data-npc="Galvin"></span><span class="map-dot vendor" style="left:29.52%;top:40.69%" data-name="Melloa (E-7)" data-npc="Melloa"></span><span class="map-dot vendor" style="left:34.30%;top:43.77%" data-name="Numa (E-7)" data-npc="Numa"></span><span class="map-dot vendor" style="left:30.61%;top:38.95%" data-name="Sawyer (E-6)" data-npc="Sawyer"></span><span class="map-dot vendor" style="left:46.75%;top:40.94%" data-name="Sugandhi (G-7)" data-npc="Sugandhi"></span></div></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
 <div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">6 NPCs, 65 items</span></div>
 <div class="infobox-row"><span class="infobox-label">Sources</span><span class="infobox-val">65 rows</span></div>
 </div>
 </div>
 </header>
-<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
-<h3>Denvihr <span class="badge">9 items</span></h3>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="vendors" open><summary><span class="st-name">NPCs &amp; vendors</span><span class="st-count">6 vendors</span></summary><div class="st-body">
+<div class="npc-cards"><details class="npc-card"><summary><h3 data-npc="Denvihr">Denvihr<span class="npc-grid">(G-7)</span></h3><span class="badge">9 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/640" data-item="640" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:3;--isz:20px"></span> Chunk Of Copper Ore</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/833" data-item="833" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:6;--isz:20px"></span> Clump Of Moko Grass</a><span class="vendor-price gil">20g</span></div>
 <div class="vendor-row"><a href="/item/4570" data-item="4570" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:30;--isz:20px"></span> Bird Egg</a><span class="vendor-price gil">55g</span></div>
@@ -84,7 +119,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/644" data-item="644" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:3;--isz:20px"></span> Chunk Of Mythril Ore</a><span class="vendor-price gil">1,981g</span></div>
 <div class="vendor-row"><a href="/item/694" data-item="694" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:4;--isz:20px"></span> Chestnut Log</a><span class="vendor-price gil">2,826g</span></div>
 <div class="vendor-row"><a href="/item/699" data-item="699" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:4;--isz:20px"></span> Oak Log</a><span class="vendor-price gil">6,260g</span></div>
-<h3>Galvin <span class="badge">8 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Galvin">Galvin<span class="npc-grid">(E-7)</span></h3><span class="badge">8 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17318" data-item="17318" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:29;--isz:20px;--is:2"></span> Wooden Arrow</a><span class="vendor-price gil">4g</span></div>
 <div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
 <div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
@@ -93,7 +129,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4112" data-item="4112" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:24;--isz:20px"></span> Potion</a><span class="vendor-price gil">910g</span></div>
 <div class="vendor-row"><a href="/item/4150" data-item="4150" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:25;--isz:20px"></span> Flask Of Eye Drops</a><span class="vendor-price gil">2,595g</span></div>
 <div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,786g</span></div>
-<h3>Melloa <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Melloa">Melloa<span class="npc-grid">(E-7)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/4391" data-item="4391" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:10;--ir:28;--isz:20px"></span> Bretzel</a><span class="vendor-price gil">24g</span></div>
 <div class="vendor-row"><a href="/item/4499" data-item="4499" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:29;--isz:20px"></span> Loaf Of Iron Bread</a><span class="vendor-price gil">100g</span></div>
@@ -105,7 +142,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4437" data-item="4437" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:28;--isz:20px"></span> Slice Of Roast Mutton</a><span class="vendor-price gil">720g</span></div>
 <div class="vendor-row"><a href="/item/4424" data-item="4424" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:28;--isz:20px"></span> Bottle Of Melon Juice</a><span class="vendor-price gil">1,100g</span></div>
 <div class="vendor-row"><a href="/item/4417" data-item="4417" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:35;--ir:28;--isz:20px"></span> Bowl Of Egg Soup</a><span class="vendor-price gil">3,300g</span></div>
-<h3>Numa <span class="badge">13 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Numa">Numa<span class="npc-grid">(E-7)</span></h3><span class="badge">13 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/704" data-item="704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:4;--isz:20px"></span> Bamboo Stick</a><span class="vendor-price gil">144g</span></div>
 <div class="vendor-row"><a href="/item/605" data-item="605" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:3;--isz:20px"></span> Pickaxe</a><span class="vendor-price gil">200g</span></div>
 <div class="vendor-row"><a href="/item/12968" data-item="12968" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:23;--isz:20px;--is:1"></span> Kyahan</a><span class="vendor-price gil">635g</span></div>
@@ -119,7 +157,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12457" data-item="12457" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:17;--isz:20px;--is:1"></span> Cotton Hachimaki</a><span class="vendor-price gil">4,838g</span></div>
 <div class="vendor-row"><a href="/item/12841" data-item="12841" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:23;--ir:22;--isz:20px;--is:1"></span> Cotton Sitabaki</a><span class="vendor-price gil">5,841g</span></div>
 <div class="vendor-row"><a href="/item/12585" data-item="12585" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:19;--isz:20px;--is:1"></span> Cotton Dogi</a><span class="vendor-price gil">7,290g</span></div>
-<h3>Sawyer <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Sawyer">Sawyer<span class="npc-grid">(E-6)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/4391" data-item="4391" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:10;--ir:28;--isz:20px"></span> Bretzel</a><span class="vendor-price gil">25g</span></div>
 <div class="vendor-row"><a href="/item/4499" data-item="4499" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:29;--isz:20px"></span> Loaf Of Iron Bread</a><span class="vendor-price gil">100g</span></div>
@@ -131,7 +170,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4437" data-item="4437" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:28;--isz:20px"></span> Slice Of Roast Mutton</a><span class="vendor-price gil">720g</span></div>
 <div class="vendor-row"><a href="/item/4424" data-item="4424" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:28;--isz:20px"></span> Bottle Of Melon Juice</a><span class="vendor-price gil">1,100g</span></div>
 <div class="vendor-row"><a href="/item/4417" data-item="4417" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:35;--ir:28;--isz:20px"></span> Bowl Of Egg Soup</a><span class="vendor-price gil">3,269g</span></div>
-<h3>Sugandhi <span class="badge">13 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Sugandhi">Sugandhi<span class="npc-grid">(G-7)</span></h3><span class="badge">13 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/16405" data-item="16405" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:18;--isz:20px;--is:2"></span> Cat Baghnakhs</a><span class="vendor-price gil">116g</span></div>
 <div class="vendor-row"><a href="/item/16465" data-item="16465" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:19;--isz:20px;--is:2"></span> Bronze Knife</a><span class="vendor-price gil">164g</span></div>
 <div class="vendor-row"><a href="/item/16535" data-item="16535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:20;--isz:20px;--is:2"></span> Bronze Sword</a><span class="vendor-price gil">268g</span></div>
@@ -145,8 +185,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/16545" data-item="16545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:20;--isz:20px;--is:2"></span> Broadsword</a><span class="vendor-price gil">23,185g</span></div>
 <div class="vendor-row"><a href="/item/16537" data-item="16537" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:20;--isz:20px;--is:2"></span> Mythril Sword</a><span class="vendor-price gil">34,400g</span></div>
 <div class="vendor-row"><a href="/item/16558" data-item="16558" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:20;--isz:20px;--is:2"></span> Falchion</a><span class="vendor-price gil">67,353g</span></div>
-</section>
+</div></details>
+</div></div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
 <section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

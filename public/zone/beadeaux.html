@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,7 +100,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Beadeaux</nav>
 <header class="panel pad"><h1>Beadeaux</h1>
 <div class="zone-hero">
-<div class="zone-map"><img src="/img/maps/beadeaux.png" alt="Map of Beadeaux" loading="lazy"></div>
+<div class="zone-map hd"><div class="floor-tabs"><button type="button" data-floor="0" class=on>Map 1</button><button type="button" data-floor="1">Map 2</button></div><div class="floor" data-floor="0"><a href="/img/maps-hd/beadeaux_1.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/beadeaux_1.webp" alt="Map of Beadeaux, map 1" loading="lazy" width="1024" height="1024"></a></div><div class="floor" data-floor="1" hidden><a href="/img/maps-hd/beadeaux_2.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/beadeaux_2.webp" alt="Map of Beadeaux, map 2" loading="lazy" width="1024" height="1024"></a></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
 <div class="infobox-row"><span class="infobox-label">Monsters</span><span class="infobox-val">33 (1 NM)</span></div>
 <div class="infobox-row"><span class="infobox-label">Chests</span><span class="infobox-val">6 items</span></div>
@@ -75,8 +109,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 </div>
 </header>
-<div class="jump"><a href="#chests">Treasure chests</a><a href="#coffers">Treasure coffers</a><a href="#nms">Notorious monsters</a><a href="#mobs">Monsters</a><a href="#steals">Steals</a></div>
-<section class="panel pad" id="chests"><h2>Treasure chests</h2>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="chests"><summary><span class="st-name">Treasure chests</span><span class="st-count">6 entries</span></summary><div class="st-body">
 <p style="font-size:.88rem;color:var(--ink-soft)">Key: Beadeaux Chest Key · Level 40</p>
 <table><thead><tr><th>Item</th></tr></thead><tbody>
 <tr><td><a href="/item/790" data-item="790" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:6;--isz:20px"></span> Garnet</a></td></tr>
@@ -86,8 +120,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/811" data-item="811" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:26;--ir:6;--isz:20px"></span> Ametrine</a></td></tr>
 <tr><td><a href="/item/815" data-item="815" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:30;--ir:6;--isz:20px"></span> Sphene</a></td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" id="coffers"><h2>Treasure coffers</h2>
+</div></details>
+<details class="panel sec-tile" id="coffers"><summary><span class="st-name">Treasure coffers</span><span class="st-count">9 entries</span></summary><div class="st-body">
 <p style="font-size:.88rem;color:var(--ink-soft)">Key: Beadeaux Coffer Key · Level 60</p>
 <table><thead><tr><th>Item</th></tr></thead><tbody>
 <tr><td><a href="/item/784" data-item="784" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:5;--isz:20px"></span> Jadeite</a></td></tr>
@@ -100,14 +134,14 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/805" data-item="805" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:6;--isz:20px"></span> Zircon</a></td></tr>
 <tr><td><a href="/item/810" data-item="810" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:6;--isz:20px"></span> Fluorite</a></td></tr>
 </tbody></table>
-</section>
-<section class="panel pad" id="nms"><h2>Notorious monsters</h2>
+</div></details>
+<details class="panel sec-tile" id="nms"><summary><span class="st-name">Notorious monsters</span><span class="st-count">1 NMs</span></summary><div class="st-body">
 <details class="mob"><summary><span class="mob-name">ZoKhu Blackcloud</span> <span class="badge badge-nm">NM</span> <span class="mob-lv">Lv 36–38</span></summary><div class="mob-body">
 <div class="drop"><span class="drop-rate">90.0%</span><a href="/item/13839" data-item="13839" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:2;--isz:20px;--is:2"></span> Marine Hat</a></div>
 <div class="drop"><span class="drop-rate">10.0%</span><a href="/item/12343" data-item="12343" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:16;--isz:20px;--is:1"></span> Faerie Shield</a></div>
 </div></details>
-</section>
-<section class="panel pad" id="mobs"><h2>Monsters</h2>
+</div></details>
+<details class="panel sec-tile" id="mobs"><summary><span class="st-name">Monsters</span><span class="st-count">32 monsters</span></summary><div class="st-body">
 <details class="mob"><summary><span class="mob-name">Ancient Quadav</span> <span class="mob-lv">Lv 62–66</span> <span class="mob-spawns">10 spawns</span></summary><div class="mob-body">
 <div class="drop"><span class="drop-rate">0.100%</span><a href="/item/12417" data-item="12417" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:17;--isz:20px;--is:1"></span> Mythril Sallet</a></div>
 <div class="drop"><span class="drop-rate">0.100%</span><a href="/item/12673" data-item="12673" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:20;--isz:20px;--is:1"></span> Mythril Gauntlets</a></div>
@@ -277,8 +311,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="drop"><span class="drop-rate">0.100%</span><a href="/item/12858" data-item="12858" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:38;--ir:22;--isz:20px;--is:1"></span> Wool Slops</a></div>
 <div class="drop"><span class="drop-rate">0.100%</span><a href="/item/12986" data-item="12986" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:24;--isz:20px;--is:1"></span> Chestnut Sabots</a></div>
 </div></details>
-</section>
-<section class="panel pad" id="steals"><h2>Steals</h2>
+</div></details>
+<details class="panel sec-tile" id="steals"><summary><span class="st-name">Steals</span><span class="st-count">24 entries</span></summary><div class="st-body">
 <p class="note">Steal items for this zone. The server data does not attribute steals to specific mobs.</p>
 <table><thead><tr><th data-sort="text">Item</th><th data-sort="num" style="width:80px;text-align:right">Rate</th></tr></thead><tbody>
 <tr><td><a href="/item/748" data-item="748" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:5;--isz:20px"></span> Gold Beastcoin</a></td><td class="pct" style="text-align:right">—</td></tr>
@@ -306,8 +340,16 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <tr><td><a href="/item/864" data-item="864" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:7;--isz:20px"></span> Handful Of Fish Scales</a></td><td class="pct" style="text-align:right">—</td></tr>
 <tr><td><a href="/item/4409" data-item="4409" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:28;--isz:20px"></span> Hard-Boiled Egg</a></td><td class="pct" style="text-align:right">—</td></tr>
 </tbody></table>
-</section>
+</div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
 <section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,15 +100,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Southern San Doria</nav>
 <header class="panel pad"><h1>Southern San Doria</h1>
 <div class="zone-hero">
-<div class="zone-map"><img src="/img/maps/southern_san_doria.png" alt="Map of Southern San Doria" loading="lazy"></div>
+<div class="zone-map hd"><div class="floor" data-floor="0"><a href="/img/maps-hd/southern_san_doria.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/southern_san_doria.webp" alt="Map of Southern San Doria" loading="lazy" width="1024" height="1024"></a><div class="map-dots"><span class="map-dot vendor" style="left:66.36%;top:43.92%" data-name="Ashene (K-7)" data-npc="Ashene"></span><span class="map-dot vendor" style="left:35.93%;top:45.80%" data-name="Aveline (F-7)" data-npc="Aveline"></span><span class="map-dot vendor" style="left:35.56%;top:45.71%" data-name="Benaige (F-7)" data-npc="Benaige"></span><span class="map-dot vendor" style="left:66.32%;top:47.22%" data-name="Carautia (K-8)" data-npc="Carautia"></span><span class="map-dot vendor" style="left:57.93%;top:67.04%" data-name="Ferdoulemiont (I-11)" data-npc="Ferdoulemiont"></span><span class="map-dot vendor" style="left:35.62%;top:50.84%" data-name="Lusiane (F-8)" data-npc="Lusiane"></span><span class="map-dot vendor" style="left:66.32%;top:47.57%" data-name="Miogique (K-8)" data-npc="Miogique"></span><span class="map-dot vendor" style="left:35.27%;top:54.72%" data-name="Ostalie (F-9)" data-npc="Ostalie"></span><span class="map-dot vendor" style="left:69.97%;top:35.81%" data-name="Shilah (K-6)" data-npc="Shilah"></span><span class="map-dot vendor" style="left:66.36%;top:43.57%" data-name="Thadiene (K-7)" data-npc="Thadiene"></span><span class="map-dot vendor" style="left:35.05%;top:54.72%" data-name="Capucine (F-9)" data-npc="Capucine"></span><span class="map-dot vendor" style="left:66.32%;top:47.40%" data-name="Victoire (K-8)" data-npc="Victoire"></span></div></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
-<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">17 NPCs, 208 items</span></div>
+<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">12 NPCs, 144 items</span></div>
 <div class="infobox-row"><span class="infobox-label">Sources</span><span class="infobox-val">208 rows</span></div>
 </div>
 </div>
 </header>
-<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
-<h3>Ashene <span class="badge">15 items</span></h3>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="vendors" open><summary><span class="st-name">NPCs &amp; vendors</span><span class="st-count">12 vendors</span></summary><div class="st-body">
+<div class="npc-cards"><details class="npc-card"><summary><h3 data-npc="Ashene">Ashene<span class="npc-grid">(K-7)</span></h3><span class="badge">16 items</span></summary><div class="npc-items">
+<div class="vendor-row"><a href="/item/16385" data-item="16385" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:18;--isz:20px;--is:2"></span> Cesti</a><span class="vendor-price gil">144g</span></div>
 <div class="vendor-row"><a href="/item/16448" data-item="16448" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:18;--isz:20px;--is:2"></span> Bronze Dagger</a><span class="vendor-price gil">156g</span></div>
 <div class="vendor-row"><a href="/item/16535" data-item="16535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:20;--isz:20px;--is:2"></span> Bronze Sword</a><span class="vendor-price gil">268g</span></div>
 <div class="vendor-row"><a href="/item/16530" data-item="16530" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:19;--isz:20px;--is:2"></span> Xiphos</a><span class="vendor-price gil">672g</span></div>
@@ -90,7 +126,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/16532" data-item="16532" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:20;--isz:20px;--is:2"></span> Gladius</a><span class="vendor-price gil">18,816g</span></div>
 <div class="vendor-row"><a href="/item/16545" data-item="16545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:20;--isz:20px;--is:2"></span> Broadsword</a><span class="vendor-price gil">23,408g</span></div>
 <div class="vendor-row"><a href="/item/16576" data-item="16576" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:20;--isz:20px;--is:2"></span> Hunting Sword</a><span class="vendor-price gil">39,744g</span></div>
-<h3>Aveline <span class="badge">10 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Aveline">Aveline<span class="npc-grid">(F-7)</span></h3><span class="badge">10 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/633" data-item="633" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:3;--isz:20px"></span> Flask Of Olive Oil</a><span class="vendor-price gil">15g</span></div>
 <div class="vendor-row"><a href="/item/4366" data-item="4366" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:27;--isz:20px"></span> La Theine Cabbage</a><span class="vendor-price gil">24g</span></div>
 <div class="vendor-row"><a href="/item/4382" data-item="4382" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:28;--isz:20px"></span> Frost Turnip</a><span class="vendor-price gil">33g</span></div>
@@ -101,7 +138,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/625" data-item="625" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:32;--ir:3;--isz:20px"></span> Bottle Of Apple Vinegar</a><span class="vendor-price gil">88g</span></div>
 <div class="vendor-row"><a href="/item/623" data-item="623" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:30;--ir:3;--isz:20px"></span> Handful Of Bay Leaves</a><span class="vendor-price gil">130g</span></div>
 <div class="vendor-row"><a href="/item/638" data-item="638" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:3;--isz:20px"></span> Sprig Of Sage</a><span class="vendor-price gil">185g</span></div>
-<h3>Benaige <span class="badge">13 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Benaige">Benaige<span class="npc-grid">(F-7)</span></h3><span class="badge">13 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/936" data-item="936" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:8;--isz:20px"></span> Chunk Of Rock Salt</a><span class="vendor-price gil">15g</span></div>
 <div class="vendor-row"><a href="/item/621" data-item="621" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:3;--isz:20px"></span> Pot Of Crying Mustard</a><span class="vendor-price gil">28g</span></div>
@@ -115,7 +153,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/5726" data-item="5726" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:4;--isz:20px;--is:1"></span> Zucchini</a><span class="vendor-price gil">492g</span></div>
 <div class="vendor-row"><a href="/item/5740" data-item="5740" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:5;--isz:20px;--is:1"></span> Cluster Of Paprika</a><span class="vendor-price gil">568g</span></div>
 <div class="vendor-row"><a href="/item/1840" data-item="1840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:14;--isz:20px"></span> Bag Of Semolina</a><span class="vendor-price gil">2,000g</span></div>
-<h3>Capucine <span class="badge">9 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Capucine">Capucine<span class="npc-grid">(F-9)</span></h3><span class="badge">9 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12992" data-item="12992" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:24;--isz:20px;--is:1"></span> Solea</a><span class="vendor-price gil">605g</span></div>
 <div class="vendor-row"><a href="/item/12736" data-item="12736" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:21;--isz:20px;--is:1"></span> Mitts</a><span class="vendor-price gil">655g</span></div>
 <div class="vendor-row"><a href="/item/12864" data-item="12864" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:44;--ir:22;--isz:20px;--is:1"></span> Slacks</a><span class="vendor-price gil">935g</span></div>
@@ -125,7 +164,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12473" data-item="12473" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:17;--isz:20px;--is:1"></span> Poets Circlet</a><span class="vendor-price gil">2,070g</span></div>
 <div class="vendor-row"><a href="/item/12857" data-item="12857" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:22;--isz:20px;--is:1"></span> Linen Slops</a><span class="vendor-price gil">2,520g</span></div>
 <div class="vendor-row"><a href="/item/12601" data-item="12601" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:19;--isz:20px;--is:1"></span> Linen Robe</a><span class="vendor-price gil">3,085g</span></div>
-<h3>Carautia <span class="badge">14 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Carautia">Carautia<span class="npc-grid">(K-8)</span></h3><span class="badge">14 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12289" data-item="12289" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:15;--isz:20px;--is:1"></span> Lauan Shield</a><span class="vendor-price gil">120g</span></div>
 <div class="vendor-row"><a href="/item/12960" data-item="12960" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:23;--isz:20px;--is:1"></span> Bronze Leggings</a><span class="vendor-price gil">128g</span></div>
 <div class="vendor-row"><a href="/item/12832" data-item="12832" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:22;--isz:20px;--is:1"></span> Bronze Subligar</a><span class="vendor-price gil">208g</span></div>
@@ -140,7 +180,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12306" data-item="12306" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:15;--isz:20px;--is:1"></span> Kite Shield</a><span class="vendor-price gil">11,424g</span></div>
 <div class="vendor-row"><a href="/item/12808" data-item="12808" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:21;--isz:20px;--is:1"></span> Chain Hose</a><span class="vendor-price gil">12,600g</span></div>
 <div class="vendor-row"><a href="/item/12826" data-item="12826" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:22;--isz:20px;--is:1"></span> Studded Trousers</a><span class="vendor-price gil">18,392g</span></div>
-<h3>Ferdoulemiont <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Ferdoulemiont">Ferdoulemiont<span class="npc-grid">(I-11)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/840" data-item="840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:6;--isz:20px"></span> Chocobo Feather</a><span class="vendor-price gil">8g</span></div>
 <div class="vendor-row"><a href="/item/17307" data-item="17307" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:28;--isz:20px;--is:2"></span> Dart</a><span class="vendor-price gil">10g</span></div>
 <div class="vendor-row"><a href="/item/17016" data-item="17016" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:25;--isz:20px;--is:2"></span> Pet Food Alpha Biscuit</a><span class="vendor-price gil">12g</span></div>
@@ -152,13 +193,15 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/17866" data-item="17866" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:3;--isz:20px;--is:3"></span> Jug Of Carrion Broth</a><span class="vendor-price gil">301g</span></div>
 <div class="vendor-row"><a href="/item/845" data-item="845" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:6;--isz:20px"></span> Black Chocobo Feather</a><span class="vendor-price gil">1,250g</span></div>
 <div class="vendor-row"><a href="/item/2343" data-item="2343" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:18;--isz:20px"></span> Bag Of La Theine Millet</a><span class="vendor-price gil">2,205g</span></div>
-<h3>Lusiane <span class="badge">5 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Lusiane">Lusiane<span class="npc-grid">(F-8)</span></h3><span class="badge">5 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17396" data-item="17396" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:30;--isz:20px;--is:2"></span> Little Worm</a><span class="vendor-price gil">4g</span></div>
 <div class="vendor-row"><a href="/item/17395" data-item="17395" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:7;--ir:30;--isz:20px;--is:2"></span> Lugworm</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/17391" data-item="17391" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:30;--isz:20px;--is:2"></span> Willow Fishing Rod</a><span class="vendor-price gil">72g</span></div>
 <div class="vendor-row"><a href="/item/17390" data-item="17390" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:30;--isz:20px;--is:2"></span> Yew Fishing Rod</a><span class="vendor-price gil">236g</span></div>
 <div class="vendor-row"><a href="/item/17389" data-item="17389" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:30;--isz:20px;--is:2"></span> Bamboo Fishing Rod</a><span class="vendor-price gil">540g</span></div>
-<h3>Miogique <span class="badge">16 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Miogique">Miogique<span class="npc-grid">(K-8)</span></h3><span class="badge">16 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12704" data-item="12704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:20;--isz:20px;--is:1"></span> Bronze Mittens</a><span class="vendor-price gil">140g</span></div>
 <div class="vendor-row"><a href="/item/12448" data-item="12448" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:17;--isz:20px;--is:1"></span> Bronze Cap</a><span class="vendor-price gil">168g</span></div>
 <div class="vendor-row"><a href="/item/12576" data-item="12576" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:19;--isz:20px;--is:1"></span> Bronze Harness</a><span class="vendor-price gil">256g</span></div>
@@ -175,7 +218,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12552" data-item="12552" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:18;--isz:20px;--is:1"></span> Chainmail</a><span class="vendor-price gil">15,840g</span></div>
 <div class="vendor-row"><a href="/item/12570" data-item="12570" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:19;--isz:20px;--is:1"></span> Studded Vest</a><span class="vendor-price gil">22,800g</span></div>
 <div class="vendor-row"><a href="/item/12672" data-item="12672" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:20;--isz:20px;--is:1"></span> Gauntlets</a><span class="vendor-price gil">25,920g</span></div>
-<h3>Ostalie <span class="badge">16 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Ostalie">Ostalie<span class="npc-grid">(F-9)</span></h3><span class="badge">16 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12728" data-item="12728" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:21;--isz:20px;--is:1"></span> Cuffs</a><span class="vendor-price gil">132g</span></div>
 <div class="vendor-row"><a href="/item/12472" data-item="12472" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:17;--isz:20px;--is:1"></span> Circlet</a><span class="vendor-price gil">160g</span></div>
 <div class="vendor-row"><a href="/item/12856" data-item="12856" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:36;--ir:22;--isz:20px;--is:1"></span> Slops</a><span class="vendor-price gil">192g</span></div>
@@ -192,7 +236,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,832g</span></div>
 <div class="vendor-row"><a href="/item/1023" data-item="1023" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:8;--isz:20px"></span> Living Key</a><span class="vendor-price gil">5,308g</span></div>
 <div class="vendor-row"><a href="/item/13196" data-item="13196" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:26;--isz:20px;--is:1"></span> Silver Belt</a><span class="vendor-price gil">11,172g</span></div>
-<h3>Shilah <span class="badge">13 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Shilah">Shilah<span class="npc-grid">(K-6)</span></h3><span class="badge">13 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
 <div class="vendor-row"><a href="/item/4364" data-item="4364" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:27;--isz:20px"></span> Loaf Of Black Bread</a><span class="vendor-price gil">120g</span></div>
 <div class="vendor-row"><a href="/item/4356" data-item="4356" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:27;--isz:20px"></span> Loaf Of White Bread</a><span class="vendor-price gil">200g</span></div>
@@ -206,7 +251,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/4494" data-item="4494" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:29;--isz:20px"></span> Pot Of San Dorian Tea</a><span class="vendor-price gil">2,772g</span></div>
 <div class="vendor-row"><a href="/item/4434" data-item="4434" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:28;--isz:20px"></span> Plate Of Mushroom Risotto</a><span class="vendor-price gil">5,000g</span></div>
 <div class="vendor-row"><a href="/item/4419" data-item="4419" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:28;--isz:20px"></span> Bowl Of Mushroom Soup</a><span class="vendor-price gil">7,000g</span></div>
-<h3>Thadiene <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Thadiene">Thadiene<span class="npc-grid">(K-7)</span></h3><span class="badge">11 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17318" data-item="17318" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:29;--isz:20px;--is:2"></span> Wooden Arrow</a><span class="vendor-price gil">4g</span></div>
 <div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
 <div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
@@ -218,7 +264,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/17280" data-item="17280" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:38;--ir:28;--isz:20px;--is:2"></span> Boomerang</a><span class="vendor-price gil">1,750g</span></div>
 <div class="vendor-row"><a href="/item/17154" data-item="17154" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:27;--isz:20px;--is:2"></span> Wrapped Bow</a><span class="vendor-price gil">7,920g</span></div>
 <div class="vendor-row"><a href="/item/17162" data-item="17162" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:16;--ir:27;--isz:20px;--is:2"></span> Great Bow</a><span class="vendor-price gil">21,812g</span></div>
-<h3>Victoire <span class="badge">10 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Victoire">Victoire<span class="npc-grid">(K-8)</span></h3><span class="badge">10 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12944" data-item="12944" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:38;--ir:23;--isz:20px;--is:1"></span> Scale Greaves</a><span class="vendor-price gil">1,085g</span></div>
 <div class="vendor-row"><a href="/item/12688" data-item="12688" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:30;--ir:20;--isz:20px;--is:1"></span> Scale Finger Gauntlets</a><span class="vendor-price gil">1,190g</span></div>
 <div class="vendor-row"><a href="/item/12976" data-item="12976" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:24;--isz:20px;--is:1"></span> Gaiters</a><span class="vendor-price gil">1,410g</span></div>
@@ -229,78 +276,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12848" data-item="12848" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:22;--isz:20px;--is:1"></span> Brais</a><span class="vendor-price gil">2,110g</span></div>
 <div class="vendor-row"><a href="/item/12560" data-item="12560" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:19;--isz:20px;--is:1"></span> Scale Mail</a><span class="vendor-price gil">2,230g</span></div>
 <div class="vendor-row"><a href="/item/12592" data-item="12592" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:19;--isz:20px;--is:1"></span> Doublet</a><span class="vendor-price gil">2,745g</span></div>
-<h3>ashene <span class="badge">14 items</span></h3>
-<div class="vendor-row"><a href="/item/16385" data-item="16385" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:18;--isz:20px;--is:2"></span> Cesti</a><span class="vendor-price gil">144g</span></div>
-<div class="vendor-row"><a href="/item/16448" data-item="16448" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:18;--isz:20px;--is:2"></span> Bronze Dagger</a><span class="vendor-price gil">156g</span></div>
-<div class="vendor-row"><a href="/item/16535" data-item="16535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:20;--isz:20px;--is:2"></span> Bronze Sword</a><span class="vendor-price gil">268g</span></div>
-<div class="vendor-row"><a href="/item/16449" data-item="16449" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:18;--isz:20px;--is:2"></span> Brass Dagger</a><span class="vendor-price gil">930g</span></div>
-<div class="vendor-row"><a href="/item/16565" data-item="16565" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:20;--isz:20px;--is:2"></span> Spatha</a><span class="vendor-price gil">1,860g</span></div>
-<div class="vendor-row"><a href="/item/16450" data-item="16450" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:18;--isz:20px;--is:2"></span> Dagger</a><span class="vendor-price gil">2,030g</span></div>
-<div class="vendor-row"><a href="/item/16531" data-item="16531" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:20;--isz:20px;--is:2"></span> Brass Xiphos</a><span class="vendor-price gil">3,915g</span></div>
-<div class="vendor-row"><a href="/item/16455" data-item="16455" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:19;--isz:20px;--is:2"></span> Baselard</a><span class="vendor-price gil">4,788g</span></div>
-<div class="vendor-row"><a href="/item/16536" data-item="16536" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:20;--isz:20px;--is:2"></span> Iron Sword</a><span class="vendor-price gil">7,920g</span></div>
-<div class="vendor-row"><a href="/item/16566" data-item="16566" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:20;--isz:20px;--is:2"></span> Longsword</a><span class="vendor-price gil">9,216g</span></div>
-<div class="vendor-row"><a href="/item/16524" data-item="16524" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:19;--isz:20px;--is:2"></span> Fleuret</a><span class="vendor-price gil">14,896g</span></div>
-<div class="vendor-row"><a href="/item/16532" data-item="16532" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:20;--isz:20px;--is:2"></span> Gladius</a><span class="vendor-price gil">18,816g</span></div>
-<div class="vendor-row"><a href="/item/16545" data-item="16545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:20;--isz:20px;--is:2"></span> Broadsword</a><span class="vendor-price gil">27,778g</span></div>
-<div class="vendor-row"><a href="/item/16576" data-item="16576" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:20;--isz:20px;--is:2"></span> Hunting Sword</a><span class="vendor-price gil">39,744g</span></div>
-<h3>benaige <span class="badge">11 items</span></h3>
-<div class="vendor-row"><a href="/item/4509" data-item="4509" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:29;--isz:20px"></span> Flask Of Distilled Water</a><span class="vendor-price gil">12g</span></div>
-<div class="vendor-row"><a href="/item/936" data-item="936" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:8;--isz:20px"></span> Chunk Of Rock Salt</a><span class="vendor-price gil">15g</span></div>
-<div class="vendor-row"><a href="/item/621" data-item="621" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:3;--isz:20px"></span> Pot Of Crying Mustard</a><span class="vendor-price gil">28g</span></div>
-<div class="vendor-row"><a href="/item/611" data-item="611" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:19;--ir:3;--isz:20px"></span> Bag Of Rye Flour</a><span class="vendor-price gil">40g</span></div>
-<div class="vendor-row"><a href="/item/627" data-item="627" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:3;--isz:20px"></span> Pot Of Maple Sugar</a><span class="vendor-price gil">40g</span></div>
-<div class="vendor-row"><a href="/item/622" data-item="622" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:29;--ir:3;--isz:20px"></span> Pinch Of Dried Marjoram</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/629" data-item="629" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:36;--ir:3;--isz:20px"></span> Ear Of Millioncorn</a><span class="vendor-price gil">48g</span></div>
-<div class="vendor-row"><a href="/item/610" data-item="610" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:3;--isz:20px"></span> Bag Of San Dorian Flour</a><span class="vendor-price gil">61g</span></div>
-<div class="vendor-row"><a href="/item/5234" data-item="5234" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:1;--isz:20px;--is:1"></span> Sprig Of Cibol</a><span class="vendor-price gil">220g</span></div>
-<div class="vendor-row"><a href="/item/628" data-item="628" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:35;--ir:3;--isz:20px"></span> Stick Of Cinnamon</a><span class="vendor-price gil">260g</span></div>
-<div class="vendor-row"><a href="/item/1840" data-item="1840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:14;--isz:20px"></span> Bag Of Semolina</a><span class="vendor-price gil">2,000g</span></div>
-<h3>carautia <span class="badge">13 items</span></h3>
-<div class="vendor-row"><a href="/item/12960" data-item="12960" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:23;--isz:20px;--is:1"></span> Bronze Leggings</a><span class="vendor-price gil">128g</span></div>
-<div class="vendor-row"><a href="/item/12832" data-item="12832" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:22;--isz:20px;--is:1"></span> Bronze Subligar</a><span class="vendor-price gil">208g</span></div>
-<div class="vendor-row"><a href="/item/12952" data-item="12952" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:23;--isz:20px;--is:1"></span> Leather Highboots</a><span class="vendor-price gil">336g</span></div>
-<div class="vendor-row"><a href="/item/12824" data-item="12824" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:22;--isz:20px;--is:1"></span> Leather Trousers</a><span class="vendor-price gil">536g</span></div>
-<div class="vendor-row"><a href="/item/12290" data-item="12290" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:41;--ir:15;--isz:20px;--is:1"></span> Maple Shield</a><span class="vendor-price gil">605g</span></div>
-<div class="vendor-row"><a href="/item/12961" data-item="12961" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:23;--isz:20px;--is:1"></span> Brass Leggings</a><span class="vendor-price gil">1,240g</span></div>
-<div class="vendor-row"><a href="/item/12833" data-item="12833" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:22;--isz:20px;--is:1"></span> Brass Subligar</a><span class="vendor-price gil">2,000g</span></div>
-<div class="vendor-row"><a href="/item/12292" data-item="12292" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:43;--ir:15;--isz:20px;--is:1"></span> Mahogany Shield</a><span class="vendor-price gil">4,980g</span></div>
-<div class="vendor-row"><a href="/item/12936" data-item="12936" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:31;--ir:23;--isz:20px;--is:1"></span> Greaves</a><span class="vendor-price gil">7,740g</span></div>
-<div class="vendor-row"><a href="/item/12954" data-item="12954" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:23;--isz:20px;--is:1"></span> Studded Boots</a><span class="vendor-price gil">11,172g</span></div>
-<div class="vendor-row"><a href="/item/12306" data-item="12306" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:15;--isz:20px;--is:1"></span> Kite Shield</a><span class="vendor-price gil">11,424g</span></div>
-<div class="vendor-row"><a href="/item/12808" data-item="12808" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:57;--ir:21;--isz:20px;--is:1"></span> Chain Hose</a><span class="vendor-price gil">12,600g</span></div>
-<div class="vendor-row"><a href="/item/12826" data-item="12826" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:22;--isz:20px;--is:1"></span> Studded Trousers</a><span class="vendor-price gil">18,392g</span></div>
-<h3>ferdoulemiont <span class="badge">11 items</span></h3>
-<div class="vendor-row"><a href="/item/840" data-item="840" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:55;--ir:6;--isz:20px"></span> Chocobo Feather</a><span class="vendor-price gil">8g</span></div>
-<div class="vendor-row"><a href="/item/17307" data-item="17307" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:28;--isz:20px;--is:2"></span> Dart</a><span class="vendor-price gil">10g</span></div>
-<div class="vendor-row"><a href="/item/17016" data-item="17016" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:25;--isz:20px;--is:2"></span> Pet Food Alpha Biscuit</a><span class="vendor-price gil">12g</span></div>
-<div class="vendor-row"><a href="/item/4545" data-item="4545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:30;--isz:20px"></span> Bunch Of Gysahl Greens</a><span class="vendor-price gil">67g</span></div>
-<div class="vendor-row"><a href="/item/17017" data-item="17017" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:35;--ir:25;--isz:20px;--is:2"></span> Pet Food Beta Biscuit</a><span class="vendor-price gil">89g</span></div>
-<div class="vendor-row"><a href="/item/17860" data-item="17860" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:58;--ir:2;--isz:20px;--is:3"></span> Jug Of Carrot Broth</a><span class="vendor-price gil">90g</span></div>
-<div class="vendor-row"><a href="/item/17864" data-item="17864" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:2;--isz:20px;--is:3"></span> Jug Of Herbal Broth</a><span class="vendor-price gil">138g</span></div>
-<div class="vendor-row"><a href="/item/17862" data-item="17862" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:2;--isz:20px;--is:3"></span> Jug Of Bug Broth</a><span class="vendor-price gil">756g</span></div>
-<div class="vendor-row"><a href="/item/17866" data-item="17866" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:3;--isz:20px;--is:3"></span> Jug Of Carrion Broth</a><span class="vendor-price gil">756g</span></div>
-<div class="vendor-row"><a href="/item/845" data-item="845" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:6;--isz:20px"></span> Black Chocobo Feather</a><span class="vendor-price gil">1,250g</span></div>
-<div class="vendor-row"><a href="/item/2343" data-item="2343" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:18;--isz:20px"></span> Bag Of La Theine Millet</a><span class="vendor-price gil">2,205g</span></div>
-<h3>ostalie <span class="badge">16 items</span></h3>
-<div class="vendor-row"><a href="/item/12728" data-item="12728" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:5;--ir:21;--isz:20px;--is:1"></span> Cuffs</a><span class="vendor-price gil">132g</span></div>
-<div class="vendor-row"><a href="/item/12472" data-item="12472" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:17;--isz:20px;--is:1"></span> Circlet</a><span class="vendor-price gil">160g</span></div>
-<div class="vendor-row"><a href="/item/12856" data-item="12856" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:36;--ir:22;--isz:20px;--is:1"></span> Slops</a><span class="vendor-price gil">192g</span></div>
-<div class="vendor-row"><a href="/item/605" data-item="605" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:3;--isz:20px"></span> Pickaxe</a><span class="vendor-price gil">200g</span></div>
-<div class="vendor-row"><a href="/item/12600" data-item="12600" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:19;--isz:20px;--is:1"></span> Robe</a><span class="vendor-price gil">240g</span></div>
-<div class="vendor-row"><a href="/item/4148" data-item="4148" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:25;--isz:20px"></span> Antidote</a><span class="vendor-price gil">316g</span></div>
-<div class="vendor-row"><a href="/item/13192" data-item="13192" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:26;--isz:20px;--is:1"></span> Leather Belt</a><span class="vendor-price gil">425g</span></div>
-<div class="vendor-row"><a href="/item/1021" data-item="1021" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:8;--isz:20px"></span> Hatchet</a><span class="vendor-price gil">500g</span></div>
-<div class="vendor-row"><a href="/item/4151" data-item="4151" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:25;--isz:20px"></span> Flask Of Echo Drops</a><span class="vendor-price gil">800g</span></div>
-<div class="vendor-row"><a href="/item/4112" data-item="4112" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:24;--isz:20px"></span> Potion</a><span class="vendor-price gil">910g</span></div>
-<div class="vendor-row"><a href="/item/4150" data-item="4150" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:25;--isz:20px"></span> Flask Of Eye Drops</a><span class="vendor-price gil">2,595g</span></div>
-<div class="vendor-row"><a href="/item/13193" data-item="13193" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:26;--isz:20px;--is:1"></span> Lizard Belt</a><span class="vendor-price gil">2,700g</span></div>
-<div class="vendor-row"><a href="/item/1022" data-item="1022" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:47;--ir:8;--isz:20px"></span> Set Of Thiefs Tools</a><span class="vendor-price gil">3,999g</span></div>
-<div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,832g</span></div>
-<div class="vendor-row"><a href="/item/1023" data-item="1023" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:8;--isz:20px"></span> Living Key</a><span class="vendor-price gil">6,467g</span></div>
-<div class="vendor-row"><a href="/item/13196" data-item="13196" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:26;--isz:20px;--is:1"></span> Silver Belt</a><span class="vendor-price gil">11,172g</span></div>
-</section>
+</div></details>
+</div></div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
 <section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

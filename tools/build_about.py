@@ -132,6 +132,7 @@ html += f"""\
  <section class="panel pad">
   <h2>Credits</h2>
   <p>Map grid squares and vendor positions use the zone map calibration and NPC positions from the <a href="https://github.com/Frankie-hz/craftbook" rel="noopener">craftbook</a> addon by Frankie-hz, whose map calibration comes from the Libra addon by Montijin and Tako's map data. Thank you.</p>
+  <p>Zone maps are the hand-drawn HD maps by <a href="https://remapster.com" rel="noopener">Remapster</a> (<a href="https://github.com/AkadenTK/remapster_maps" rel="noopener">remapster_maps</a>), used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. The vendor dots drawn over them are ours, and the marked-up maps are shared under the same license. A few NPC positions the craftbook data lacked come from Phoenix's own server data (<a href="https://github.com/phoenixffxi/Phoenix" rel="noopener">phoenixffxi/Phoenix</a>, GPLv3).</p>
  </section>
 
  <section class="panel pad">

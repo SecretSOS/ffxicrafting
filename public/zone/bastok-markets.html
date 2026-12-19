@@ -16,6 +16,18 @@
 <style>
 .zone-hero{display:flex;gap:16px;align-items:flex-start;margin-top:8px}
 .zone-map{border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;flex:0 0 320px;max-width:320px}
+.zone-map.hd{flex:0 0 460px;max-width:460px;overflow:visible;border:0}
+.zone-map.hd .floor{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.zone-map.hd .floor[hidden]{display:none}
+.zone-map.hd .map-dot.vendor{width:12px;height:12px;background:#e63946;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.zone-map.hd .map-dot.vendor:hover,.zone-map.hd .map-dot.vendor.hl{width:16px;height:16px;z-index:3}
+.floor-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.floor-tabs button{font:inherit;font-size:.74rem;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.floor-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.map-credit{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+.map-credit a{color:var(--ink-faint);text-decoration:underline}
+.npc-grid{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:400;margin-left:6px}
+.npc-floor{font-size:.72rem;color:var(--ink-faint);margin-left:4px}
 .zone-map img{display:block;width:100%;height:auto;image-rendering:auto}
 .zone-hero .infobox{float:none;width:auto;flex:1;margin:0;min-width:180px}
 .map-dots{position:absolute;inset:0;pointer-events:none}
@@ -24,11 +36,33 @@
 .map-dot.obj{background:#5ba8c8}
 .map-dot:hover{z-index:2;width:10px;height:10px;border-width:2px}
 .map-dot[data-name]:hover::after{content:attr(data-name);position:absolute;left:12px;top:-2px;background:var(--bg);color:var(--ink);font-size:.72rem;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);white-space:nowrap;pointer-events:none}
-@media(max-width:600px){.zone-hero{flex-direction:column}.zone-map{flex:none;max-width:100%;width:100%}}
+@media(max-width:900px){.zone-hero{flex-direction:column}.zone-map,.zone-map.hd{flex:none;max-width:100%;width:100%}}
 .pct{font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge-nm{border-color:var(--gil);color:var(--gil)}
 .badge-wotg{border-color:var(--lightning);color:var(--lightning)}
 .jump{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0}
+.sec-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0;align-items:start}
+.sec-tile{margin:0;padding:0}
+.sec-tile[open]{grid-column:1/-1}
+.sec-tile>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;border-radius:10px}
+.sec-tile>summary::-webkit-details-marker{display:none}
+.sec-tile>summary:hover .st-name,.sec-tile[open]>summary .st-name{color:var(--accent)}
+.sec-tile[open]>summary{border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.st-name{font-family:var(--font-display);font-size:1.1rem;color:var(--ink)}
+.st-name::after{content:' +';color:var(--ink-faint)}
+.sec-tile[open] .st-name::after{content:' −'}
+.st-count{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-faint)}
+.st-body{padding:12px 18px 16px}
+.npc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.npc-card{border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.npc-card[open]{grid-column:1/-1}
+.npc-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.npc-card>summary::-webkit-details-marker{display:none}
+.npc-card>summary h3{margin:0;font-size:.98rem}
+.npc-card:hover{border-color:var(--frame)}
+.npc-card[open]>summary{border-bottom:1px solid var(--rule)}
+.npc-items{padding:6px 12px 10px;columns:2 260px;column-gap:24px}
+.npc-items .vendor-row{break-inside:avoid}
 .jump a{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-soft);font-size:.82rem}
 .jump a:hover{border-color:var(--frame);color:var(--ink)}
 details.mob{margin-bottom:2px}
@@ -66,15 +100,16 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/zone/">Zones</a><span class="sep">&rsaquo;</span>Bastok Markets</nav>
 <header class="panel pad"><h1>Bastok Markets</h1>
 <div class="zone-hero">
-<div class="zone-map"><img src="/img/maps/bastok_markets.png" alt="Map of Bastok Markets" loading="lazy"></div>
+<div class="zone-map hd"><div class="floor" data-floor="0"><a href="/img/maps-hd/bastok_markets.webp" target="_blank" rel="noopener"><img src="/img/maps-hd/bastok_markets.webp" alt="Map of Bastok Markets" loading="lazy" width="1024" height="1024"></a><div class="map-dots"><span class="map-dot vendor" style="left:36.02%;top:63.58%" data-name="Brunhilde (F-10)" data-npc="Brunhilde"></span><span class="map-dot vendor" style="left:58.61%;top:51.47%" data-name="Carmelide (I-8)" data-npc="Carmelide"></span><span class="map-dot vendor" style="left:36.65%;top:64.31%" data-name="Charging Chocobo (F-10)" data-npc="Charging Chocobo"></span><span class="map-dot vendor" style="left:39.34%;top:62.33%" data-name="Ciqala (F-10)" data-npc="Ciqala"></span><span class="map-dot vendor" style="left:69.13%;top:61.07%" data-name="Harmodios (K-10)" data-npc="Harmodios"></span><span class="map-dot vendor" style="left:34.10%;top:67.37%" data-name="Mjoll (E-11)" data-npc="Mjoll"></span><span class="map-dot vendor" style="left:33.63%;top:66.10%" data-name="Olwyn (E-11)" data-npc="Olwyn"></span><span class="map-dot vendor" style="left:38.77%;top:62.17%" data-name="Peritrage (F-10)" data-npc="Peritrage"></span><span class="map-dot vendor" style="left:58.97%;top:52.25%" data-name="Raghd (I-8)" data-npc="Raghd"></span><span class="map-dot vendor" style="left:38.52%;top:61.07%" data-name="Zhikkom (F-10)" data-npc="Zhikkom"></span><span class="map-dot vendor" style="left:36.87%;top:64.94%" data-name="Balthilda (F-10)" data-npc="Balthilda"></span></div></div><div class="map-credit">Map by <a href="https://remapster.com" rel="noopener">Remapster</a>, CC BY-SA 4.0. Red dots are vendors.</div></div>
 <div class="infobox"><div class="infobox-head">Zone Information</div>
-<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">17 NPCs, 158 items</span></div>
+<div class="infobox-row"><span class="infobox-label">Vendors</span><span class="infobox-val">11 NPCs, 122 items</span></div>
 <div class="infobox-row"><span class="infobox-label">Sources</span><span class="infobox-val">158 rows</span></div>
 </div>
 </div>
 </header>
-<section class="panel pad" id="vendors"><h2>NPCs &amp; vendors</h2>
-<h3>Balthilda <span class="badge">10 items</span></h3>
+<div class="sec-tiles">
+<details class="panel sec-tile" id="vendors" open><summary><span class="st-name">NPCs &amp; vendors</span><span class="st-count">11 vendors</span></summary><div class="st-body">
+<div class="npc-cards"><details class="npc-card"><summary><h3 data-npc="Balthilda">Balthilda<span class="npc-grid">(F-10)</span></h3><span class="badge">10 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12992" data-item="12992" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:24;--isz:20px;--is:1"></span> Solea</a><span class="vendor-price gil">605g</span></div>
 <div class="vendor-row"><a href="/item/12736" data-item="12736" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:21;--isz:20px;--is:1"></span> Mitts</a><span class="vendor-price gil">655g</span></div>
 <div class="vendor-row"><a href="/item/12864" data-item="12864" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:44;--ir:22;--isz:20px;--is:1"></span> Slacks</a><span class="vendor-price gil">935g</span></div>
@@ -85,7 +120,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12473" data-item="12473" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:17;--isz:20px;--is:1"></span> Poets Circlet</a><span class="vendor-price gil">2,070g</span></div>
 <div class="vendor-row"><a href="/item/12857" data-item="12857" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:37;--ir:22;--isz:20px;--is:1"></span> Linen Slops</a><span class="vendor-price gil">2,520g</span></div>
 <div class="vendor-row"><a href="/item/12601" data-item="12601" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:40;--ir:19;--isz:20px;--is:1"></span> Linen Robe</a><span class="vendor-price gil">3,085g</span></div>
-<h3>Brunhilde <span class="badge">13 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Brunhilde">Brunhilde<span class="npc-grid">(F-10)</span></h3><span class="badge">13 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12704" data-item="12704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:20;--isz:20px;--is:1"></span> Bronze Mittens</a><span class="vendor-price gil">140g</span></div>
 <div class="vendor-row"><a href="/item/12448" data-item="12448" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:17;--isz:20px;--is:1"></span> Bronze Cap</a><span class="vendor-price gil">168g</span></div>
 <div class="vendor-row"><a href="/item/12576" data-item="12576" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:19;--isz:20px;--is:1"></span> Bronze Harness</a><span class="vendor-price gil">256g</span></div>
@@ -99,7 +135,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12416" data-item="12416" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:10;--ir:17;--isz:20px;--is:1"></span> Sallet</a><span class="vendor-price gil">31,860g</span></div>
 <div class="vendor-row"><a href="/item/12544" data-item="12544" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:18;--isz:20px;--is:1"></span> Breastplate</a><span class="vendor-price gil">48,672g</span></div>
 <div class="vendor-row"><a href="/item/12417" data-item="12417" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:17;--isz:20px;--is:1"></span> Mythril Sallet</a><span class="vendor-price gil">56,295g</span></div>
-<h3>Carmelide <span class="badge">9 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Carmelide">Carmelide<span class="npc-grid">(I-8)</span></h3><span class="badge">9 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/13454" data-item="13454" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:29;--isz:20px;--is:1"></span> Copper Ring</a><span class="vendor-price gil">76g</span></div>
 <div class="vendor-row"><a href="/item/795" data-item="795" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:10;--ir:6;--isz:20px"></span> Lapis Lazuli</a><span class="vendor-price gil">1,863g</span></div>
 <div class="vendor-row"><a href="/item/796" data-item="796" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:6;--isz:20px"></span> Light Opal</a><span class="vendor-price gil">1,863g</span></div>
@@ -109,7 +146,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/807" data-item="807" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:6;--isz:20px"></span> Sardonyx</a><span class="vendor-price gil">1,863g</span></div>
 <div class="vendor-row"><a href="/item/809" data-item="809" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:6;--isz:20px"></span> Clear Topaz</a><span class="vendor-price gil">1,863g</span></div>
 <div class="vendor-row"><a href="/item/814" data-item="814" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:29;--ir:6;--isz:20px"></span> Amber Stone</a><span class="vendor-price gil">1,863g</span></div>
-<h3>Charging Chocobo <span class="badge">14 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Charging Chocobo">Charging Chocobo<span class="npc-grid">(F-10)</span></h3><span class="badge">14 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/12960" data-item="12960" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:23;--isz:20px;--is:1"></span> Bronze Leggings</a><span class="vendor-price gil">128g</span></div>
 <div class="vendor-row"><a href="/item/12832" data-item="12832" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:22;--isz:20px;--is:1"></span> Bronze Subligar</a><span class="vendor-price gil">208g</span></div>
 <div class="vendor-row"><a href="/item/13192" data-item="13192" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:26;--isz:20px;--is:1"></span> Leather Belt</a><span class="vendor-price gil">425g</span></div>
@@ -124,7 +162,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/12800" data-item="12800" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:21;--isz:20px;--is:1"></span> Cuisses</a><span class="vendor-price gil">37,800g</span></div>
 <div class="vendor-row"><a href="/item/12929" data-item="12929" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:26;--ir:23;--isz:20px;--is:1"></span> Mythril Leggings</a><span class="vendor-price gil">39,550g</span></div>
 <div class="vendor-row"><a href="/item/12801" data-item="12801" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:21;--isz:20px;--is:1"></span> Mythril Cuisses</a><span class="vendor-price gil">63,238g</span></div>
-<h3>Ciqala <span class="badge">15 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Ciqala">Ciqala<span class="npc-grid">(F-10)</span></h3><span class="badge">20 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17049" data-item="17049" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:26;--isz:20px;--is:2"></span> Maple Wand</a><span class="vendor-price gil">51g</span></div>
 <div class="vendor-row"><a href="/item/17088" data-item="17088" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:26;--isz:20px;--is:2"></span> Ash Staff</a><span class="vendor-price gil">64g</span></div>
 <div class="vendor-row"><a href="/item/17024" data-item="17024" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:42;--ir:25;--isz:20px;--is:2"></span> Ash Club</a><span class="vendor-price gil">71g</span></div>
@@ -132,21 +171,28 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/16405" data-item="16405" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:18;--isz:20px;--is:2"></span> Cat Baghnakhs</a><span class="vendor-price gil">116g</span></div>
 <div class="vendor-row"><a href="/item/16385" data-item="16385" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:18;--isz:20px;--is:2"></span> Cesti</a><span class="vendor-price gil">144g</span></div>
 <div class="vendor-row"><a href="/item/16390" data-item="16390" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:18;--isz:20px;--is:2"></span> Bronze Knuckles</a><span class="vendor-price gil">244g</span></div>
+<div class="vendor-row"><a href="/item/16640" data-item="16640" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:21;--isz:20px;--is:2"></span> Bronze Axe</a><span class="vendor-price gil">328g</span></div>
 <div class="vendor-row"><a href="/item/17042" data-item="17042" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:58;--ir:25;--isz:20px;--is:2"></span> Bronze Hammer</a><span class="vendor-price gil">340g</span></div>
 <div class="vendor-row"><a href="/item/17095" data-item="17095" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:29;--ir:26;--isz:20px;--is:2"></span> Ash Pole</a><span class="vendor-price gil">420g</span></div>
 <div class="vendor-row"><a href="/item/17081" data-item="17081" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:26;--isz:20px;--is:2"></span> Brass Rod</a><span class="vendor-price gil">690g</span></div>
+<div class="vendor-row"><a href="/item/16704" data-item="16704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:22;--isz:20px;--is:2"></span> Butterfly Axe</a><span class="vendor-price gil">698g</span></div>
 <div class="vendor-row"><a href="/item/16391" data-item="16391" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:18;--isz:20px;--is:2"></span> Brass Knuckles</a><span class="vendor-price gil">900g</span></div>
+<div class="vendor-row"><a href="/item/16641" data-item="16641" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:23;--ir:21;--isz:20px;--is:2"></span> Brass Axe</a><span class="vendor-price gil">1,622g</span></div>
 <div class="vendor-row"><a href="/item/16407" data-item="16407" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:29;--ir:18;--isz:20px;--is:2"></span> Brass Baghnakhs</a><span class="vendor-price gil">1,690g</span></div>
 <div class="vendor-row"><a href="/item/17043" data-item="17043" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:25;--isz:20px;--is:2"></span> Brass Hammer</a><span class="vendor-price gil">2,315g</span></div>
+<div class="vendor-row"><a href="/item/16705" data-item="16705" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:7;--ir:22;--isz:20px;--is:2"></span> Greataxe</a><span class="vendor-price gil">4,732g</span></div>
 <div class="vendor-row"><a href="/item/16392" data-item="16392" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:18;--isz:20px;--is:2"></span> Metal Knuckles</a><span class="vendor-price gil">5,188g</span></div>
 <div class="vendor-row"><a href="/item/17044" data-item="17044" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:25;--isz:20px;--is:2"></span> Warhammer</a><span class="vendor-price gil">6,496g</span></div>
-<h3>Harmodios <span class="badge">5 items</span></h3>
+<div class="vendor-row"><a href="/item/16643" data-item="16643" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:21;--isz:20px;--is:2"></span> Battleaxe</a><span class="vendor-price gil">12,150g</span></div>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Harmodios">Harmodios<span class="npc-grid">(K-10)</span></h3><span class="badge">5 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17345" data-item="17345" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:26;--ir:29;--isz:20px;--is:2"></span> Flute</a><span class="vendor-price gil">49g</span></div>
 <div class="vendor-row"><a href="/item/17353" data-item="17353" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:29;--isz:20px;--is:2"></span> Maple Harp</a><span class="vendor-price gil">49g</span></div>
 <div class="vendor-row"><a href="/item/17344" data-item="17344" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:29;--isz:20px;--is:2"></span> Cornette</a><span class="vendor-price gil">244g</span></div>
 <div class="vendor-row"><a href="/item/17347" data-item="17347" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:29;--isz:20px;--is:2"></span> Piccolo</a><span class="vendor-price gil">1,090g</span></div>
 <div class="vendor-row"><a href="/item/17351" data-item="17351" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:32;--ir:29;--isz:20px;--is:2"></span> Gemshorn</a><span class="vendor-price gil">5,159g</span></div>
-<h3>Mjoll <span class="badge">9 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Mjoll">Mjoll<span class="npc-grid">(E-11)</span></h3><span class="badge">9 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/17318" data-item="17318" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:29;--isz:20px;--is:2"></span> Wooden Arrow</a><span class="vendor-price gil">4g</span></div>
 <div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
 <div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
@@ -156,91 +202,48 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/17298" data-item="17298" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:28;--isz:20px;--is:2"></span> Tathlum</a><span class="vendor-price gil">319g</span></div>
 <div class="vendor-row"><a href="/item/17217" data-item="17217" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:27;--isz:20px;--is:2"></span> Crossbow</a><span class="vendor-price gil">2,355g</span></div>
 <div class="vendor-row"><a href="/item/17218" data-item="17218" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:27;--isz:20px;--is:2"></span> Zamburak</a><span class="vendor-price gil">15,243g</span></div>
-<h3>Olwyn <span class="badge">5 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Olwyn">Olwyn<span class="npc-grid">(E-11)</span></h3><span class="badge">5 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/4148" data-item="4148" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:25;--isz:20px"></span> Antidote</a><span class="vendor-price gil">316g</span></div>
 <div class="vendor-row"><a href="/item/4151" data-item="4151" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:21;--ir:25;--isz:20px"></span> Flask Of Echo Drops</a><span class="vendor-price gil">800g</span></div>
 <div class="vendor-row"><a href="/item/4112" data-item="4112" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:48;--ir:24;--isz:20px"></span> Potion</a><span class="vendor-price gil">910g</span></div>
 <div class="vendor-row"><a href="/item/4150" data-item="4150" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:25;--isz:20px"></span> Flask Of Eye Drops</a><span class="vendor-price gil">2,595g</span></div>
 <div class="vendor-row"><a href="/item/4128" data-item="4128" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:25;--isz:20px"></span> Ether</a><span class="vendor-price gil">4,786g</span></div>
-<h3>Peritrage <span class="badge">11 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Peritrage">Peritrage<span class="npc-grid">(F-10)</span></h3><span class="badge">17 items</span></summary><div class="npc-items">
+<div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
+<div class="vendor-row"><a href="/item/17337" data-item="17337" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:29;--isz:20px;--is:2"></span> Mythril Bolt</a><span class="vendor-price gil">24g</span></div>
 <div class="vendor-row"><a href="/item/16448" data-item="16448" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:61;--ir:18;--isz:20px;--is:2"></span> Bronze Dagger</a><span class="vendor-price gil">156g</span></div>
 <div class="vendor-row"><a href="/item/16465" data-item="16465" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:19;--isz:20px;--is:2"></span> Bronze Knife</a><span class="vendor-price gil">164g</span></div>
+<div class="vendor-row"><a href="/item/17216" data-item="17216" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:27;--isz:20px;--is:2"></span> Light Crossbow</a><span class="vendor-price gil">179g</span></div>
 <div class="vendor-row"><a href="/item/16640" data-item="16640" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:21;--isz:20px;--is:2"></span> Bronze Axe</a><span class="vendor-price gil">316g</span></div>
+<div class="vendor-row"><a href="/item/17298" data-item="17298" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:28;--isz:20px;--is:2"></span> Tathlum</a><span class="vendor-price gil">320g</span></div>
 <div class="vendor-row"><a href="/item/16704" data-item="16704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:22;--isz:20px;--is:2"></span> Butterfly Axe</a><span class="vendor-price gil">672g</span></div>
 <div class="vendor-row"><a href="/item/16449" data-item="16449" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:62;--ir:18;--isz:20px;--is:2"></span> Brass Dagger</a><span class="vendor-price gil">930g</span></div>
 <div class="vendor-row"><a href="/item/16641" data-item="16641" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:23;--ir:21;--isz:20px;--is:2"></span> Brass Axe</a><span class="vendor-price gil">1,560g</span></div>
 <div class="vendor-row"><a href="/item/16450" data-item="16450" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:18;--isz:20px;--is:2"></span> Dagger</a><span class="vendor-price gil">2,030g</span></div>
 <div class="vendor-row"><a href="/item/16466" data-item="16466" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:19;--isz:20px;--is:2"></span> Knife</a><span class="vendor-price gil">2,425g</span></div>
+<div class="vendor-row"><a href="/item/17217" data-item="17217" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:27;--isz:20px;--is:2"></span> Crossbow</a><span class="vendor-price gil">2,449g</span></div>
 <div class="vendor-row"><a href="/item/16705" data-item="16705" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:7;--ir:22;--isz:20px;--is:2"></span> Greataxe</a><span class="vendor-price gil">4,550g</span></div>
 <div class="vendor-row"><a href="/item/16473" data-item="16473" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:19;--isz:20px;--is:2"></span> Kukri</a><span class="vendor-price gil">6,151g</span></div>
 <div class="vendor-row"><a href="/item/16643" data-item="16643" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:21;--isz:20px;--is:2"></span> Battleaxe</a><span class="vendor-price gil">12,150g</span></div>
-<h3>Raghd <span class="badge">4 items</span></h3>
+<div class="vendor-row"><a href="/item/17218" data-item="17218" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:27;--isz:20px;--is:2"></span> Zamburak</a><span class="vendor-price gil">15,243g</span></div>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Raghd">Raghd<span class="npc-grid">(I-8)</span></h3><span class="badge">4 items</span></summary><div class="npc-items">
 <div class="vendor-row"><a href="/item/13454" data-item="13454" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:29;--isz:20px;--is:1"></span> Copper Ring</a><span class="vendor-price gil">76g</span></div>
 <div class="vendor-row"><a href="/item/13465" data-item="13465" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:1;--ir:30;--isz:20px;--is:1"></span> Brass Ring</a><span class="vendor-price gil">200g</span></div>
 <div class="vendor-row"><a href="/item/13327" data-item="13327" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:28;--isz:20px;--is:1"></span> Silver Earring</a><span class="vendor-price gil">1,250g</span></div>
 <div class="vendor-row"><a href="/item/13456" data-item="13456" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:56;--ir:29;--isz:20px;--is:1"></span> Silver Ring</a><span class="vendor-price gil">1,250g</span></div>
-<h3>Zhikkom <span class="badge">12 items</span></h3>
+</div></details>
+<details class="npc-card"><summary><h3 data-npc="Zhikkom">Zhikkom<span class="npc-grid">(F-10)</span></h3><span class="badge">16 items</span></summary><div class="npc-items">
+<div class="vendor-row"><a href="/item/16405" data-item="16405" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:18;--isz:20px;--is:2"></span> Cat Baghnakhs</a><span class="vendor-price gil">116g</span></div>
+<div class="vendor-row"><a href="/item/16465" data-item="16465" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:19;--isz:20px;--is:2"></span> Bronze Knife</a><span class="vendor-price gil">164g</span></div>
 <div class="vendor-row"><a href="/item/16535" data-item="16535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:20;--isz:20px;--is:2"></span> Bronze Sword</a><span class="vendor-price gil">268g</span></div>
 <div class="vendor-row"><a href="/item/16530" data-item="16530" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:19;--isz:20px;--is:2"></span> Xiphos</a><span class="vendor-price gil">672g</span></div>
 <div class="vendor-row"><a href="/item/16551" data-item="16551" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:20;--isz:20px;--is:2"></span> Sapara</a><span class="vendor-price gil">776g</span></div>
 <div class="vendor-row"><a href="/item/16565" data-item="16565" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:20;--isz:20px;--is:2"></span> Spatha</a><span class="vendor-price gil">1,860g</span></div>
-<div class="vendor-row"><a href="/item/16512" data-item="16512" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:19;--isz:20px;--is:2"></span> Bilbo</a><span class="vendor-price gil">3,495g</span></div>
-<div class="vendor-row"><a href="/item/16552" data-item="16552" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:20;--isz:20px;--is:2"></span> Scimitar</a><span class="vendor-price gil">4,525g</span></div>
-<div class="vendor-row"><a href="/item/16536" data-item="16536" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:20;--isz:20px;--is:2"></span> Iron Sword</a><span class="vendor-price gil">7,920g</span></div>
-<div class="vendor-row"><a href="/item/16517" data-item="16517" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:50;--ir:19;--isz:20px;--is:2"></span> Degen</a><span class="vendor-price gil">10,224g</span></div>
-<div class="vendor-row"><a href="/item/16513" data-item="16513" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:46;--ir:19;--isz:20px;--is:2"></span> Tuck</a><span class="vendor-price gil">12,754g</span></div>
-<div class="vendor-row"><a href="/item/16545" data-item="16545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:20;--isz:20px;--is:2"></span> Broadsword</a><span class="vendor-price gil">23,185g</span></div>
-<div class="vendor-row"><a href="/item/16537" data-item="16537" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:20;--isz:20px;--is:2"></span> Mythril Sword</a><span class="vendor-price gil">34,073g</span></div>
-<div class="vendor-row"><a href="/item/16558" data-item="16558" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:20;--isz:20px;--is:2"></span> Falchion</a><span class="vendor-price gil">67,353g</span></div>
-<h3>charging chocobo <span class="badge">11 items</span></h3>
-<div class="vendor-row"><a href="/item/12960" data-item="12960" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:23;--isz:20px;--is:1"></span> Bronze Leggings</a><span class="vendor-price gil">128g</span></div>
-<div class="vendor-row"><a href="/item/12832" data-item="12832" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:22;--isz:20px;--is:1"></span> Bronze Subligar</a><span class="vendor-price gil">208g</span></div>
-<div class="vendor-row"><a href="/item/12944" data-item="12944" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:38;--ir:23;--isz:20px;--is:1"></span> Scale Greaves</a><span class="vendor-price gil">1,085g</span></div>
-<div class="vendor-row"><a href="/item/12816" data-item="12816" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:63;--ir:21;--isz:20px;--is:1"></span> Scale Cuisses</a><span class="vendor-price gil">1,790g</span></div>
-<div class="vendor-row"><a href="/item/12945" data-item="12945" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:39;--ir:23;--isz:20px;--is:1"></span> Brass Greaves</a><span class="vendor-price gil">9,152g</span></div>
-<div class="vendor-row"><a href="/item/12817" data-item="12817" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:22;--isz:20px;--is:1"></span> Brass Cuisses</a><span class="vendor-price gil">15,456g</span></div>
-<div class="vendor-row"><a href="/item/13080" data-item="13080" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:25;--isz:20px;--is:1"></span> Gorget</a><span class="vendor-price gil">18,360g</span></div>
-<div class="vendor-row"><a href="/item/12928" data-item="12928" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:23;--isz:20px;--is:1"></span> Plate Leggings</a><span class="vendor-price gil">23,760g</span></div>
-<div class="vendor-row"><a href="/item/12800" data-item="12800" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:21;--isz:20px;--is:1"></span> Cuisses</a><span class="vendor-price gil">37,800g</span></div>
-<div class="vendor-row"><a href="/item/12929" data-item="12929" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:26;--ir:23;--isz:20px;--is:1"></span> Mythril Leggings</a><span class="vendor-price gil">39,550g</span></div>
-<div class="vendor-row"><a href="/item/12801" data-item="12801" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:21;--isz:20px;--is:1"></span> Mythril Cuisses</a><span class="vendor-price gil">63,238g</span></div>
-<h3>ciqala <span class="badge">13 items</span></h3>
-<div class="vendor-row"><a href="/item/17049" data-item="17049" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:0;--ir:26;--isz:20px;--is:2"></span> Maple Wand</a><span class="vendor-price gil">51g</span></div>
-<div class="vendor-row"><a href="/item/17088" data-item="17088" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:24;--ir:26;--isz:20px;--is:2"></span> Ash Staff</a><span class="vendor-price gil">64g</span></div>
-<div class="vendor-row"><a href="/item/16390" data-item="16390" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:18;--isz:20px;--is:2"></span> Bronze Knuckles</a><span class="vendor-price gil">244g</span></div>
-<div class="vendor-row"><a href="/item/16640" data-item="16640" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:21;--isz:20px;--is:2"></span> Bronze Axe</a><span class="vendor-price gil">328g</span></div>
-<div class="vendor-row"><a href="/item/17042" data-item="17042" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:58;--ir:25;--isz:20px;--is:2"></span> Bronze Hammer</a><span class="vendor-price gil">340g</span></div>
-<div class="vendor-row"><a href="/item/16704" data-item="16704" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:22;--isz:20px;--is:2"></span> Butterfly Axe</a><span class="vendor-price gil">698g</span></div>
-<div class="vendor-row"><a href="/item/16391" data-item="16391" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:14;--ir:18;--isz:20px;--is:2"></span> Brass Knuckles</a><span class="vendor-price gil">900g</span></div>
-<div class="vendor-row"><a href="/item/16641" data-item="16641" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:23;--ir:21;--isz:20px;--is:2"></span> Brass Axe</a><span class="vendor-price gil">1,622g</span></div>
-<div class="vendor-row"><a href="/item/17043" data-item="17043" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:59;--ir:25;--isz:20px;--is:2"></span> Brass Hammer</a><span class="vendor-price gil">2,315g</span></div>
-<div class="vendor-row"><a href="/item/16705" data-item="16705" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:7;--ir:22;--isz:20px;--is:2"></span> Greataxe</a><span class="vendor-price gil">4,732g</span></div>
-<div class="vendor-row"><a href="/item/16392" data-item="16392" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:15;--ir:18;--isz:20px;--is:2"></span> Metal Knuckles</a><span class="vendor-price gil">5,188g</span></div>
-<div class="vendor-row"><a href="/item/17044" data-item="17044" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:60;--ir:25;--isz:20px;--is:2"></span> Warhammer</a><span class="vendor-price gil">6,496g</span></div>
-<div class="vendor-row"><a href="/item/16643" data-item="16643" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:21;--isz:20px;--is:2"></span> Battleaxe</a><span class="vendor-price gil">12,150g</span></div>
-<h3>harmodios <span class="badge">5 items</span></h3>
-<div class="vendor-row"><a href="/item/17345" data-item="17345" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:26;--ir:29;--isz:20px;--is:2"></span> Flute</a><span class="vendor-price gil">49g</span></div>
-<div class="vendor-row"><a href="/item/17353" data-item="17353" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:34;--ir:29;--isz:20px;--is:2"></span> Maple Harp</a><span class="vendor-price gil">49g</span></div>
-<div class="vendor-row"><a href="/item/17344" data-item="17344" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:25;--ir:29;--isz:20px;--is:2"></span> Cornette</a><span class="vendor-price gil">244g</span></div>
-<div class="vendor-row"><a href="/item/17347" data-item="17347" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:28;--ir:29;--isz:20px;--is:2"></span> Piccolo</a><span class="vendor-price gil">1,090g</span></div>
-<div class="vendor-row"><a href="/item/17351" data-item="17351" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:32;--ir:29;--isz:20px;--is:2"></span> Gemshorn</a><span class="vendor-price gil">5,159g</span></div>
-<h3>mjoll <span class="badge">3 items</span></h3>
-<div class="vendor-row"><a href="/item/17318" data-item="17318" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:6;--ir:29;--isz:20px;--is:2"></span> Wooden Arrow</a><span class="vendor-price gil">4g</span></div>
-<div class="vendor-row"><a href="/item/17320" data-item="17320" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:8;--ir:29;--isz:20px;--is:2"></span> Iron Arrow</a><span class="vendor-price gil">8g</span></div>
-<div class="vendor-row"><a href="/item/17321" data-item="17321" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:9;--ir:29;--isz:20px;--is:2"></span> Silver Arrow</a><span class="vendor-price gil">17g</span></div>
-<h3>peritrage <span class="badge">6 items</span></h3>
-<div class="vendor-row"><a href="/item/17336" data-item="17336" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:29;--isz:20px;--is:2"></span> Crossbow Bolt</a><span class="vendor-price gil">6g</span></div>
-<div class="vendor-row"><a href="/item/17337" data-item="17337" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:29;--isz:20px;--is:2"></span> Mythril Bolt</a><span class="vendor-price gil">24g</span></div>
-<div class="vendor-row"><a href="/item/17216" data-item="17216" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:52;--ir:27;--isz:20px;--is:2"></span> Light Crossbow</a><span class="vendor-price gil">179g</span></div>
-<div class="vendor-row"><a href="/item/17298" data-item="17298" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:51;--ir:28;--isz:20px;--is:2"></span> Tathlum</a><span class="vendor-price gil">320g</span></div>
-<div class="vendor-row"><a href="/item/17217" data-item="17217" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:53;--ir:27;--isz:20px;--is:2"></span> Crossbow</a><span class="vendor-price gil">2,449g</span></div>
-<div class="vendor-row"><a href="/item/17218" data-item="17218" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:54;--ir:27;--isz:20px;--is:2"></span> Zamburak</a><span class="vendor-price gil">15,243g</span></div>
-<h3>zhikkom <span class="badge">13 items</span></h3>
-<div class="vendor-row"><a href="/item/16405" data-item="16405" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:27;--ir:18;--isz:20px;--is:2"></span> Cat Baghnakhs</a><span class="vendor-price gil">116g</span></div>
-<div class="vendor-row"><a href="/item/16465" data-item="16465" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:12;--ir:19;--isz:20px;--is:2"></span> Bronze Knife</a><span class="vendor-price gil">164g</span></div>
-<div class="vendor-row"><a href="/item/16535" data-item="16535" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:2;--ir:20;--isz:20px;--is:2"></span> Bronze Sword</a><span class="vendor-price gil">268g</span></div>
-<div class="vendor-row"><a href="/item/16551" data-item="16551" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:17;--ir:20;--isz:20px;--is:2"></span> Sapara</a><span class="vendor-price gil">776g</span></div>
 <div class="vendor-row"><a href="/item/16466" data-item="16466" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:13;--ir:19;--isz:20px;--is:2"></span> Knife</a><span class="vendor-price gil">2,425g</span></div>
+<div class="vendor-row"><a href="/item/16512" data-item="16512" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:45;--ir:19;--isz:20px;--is:2"></span> Bilbo</a><span class="vendor-price gil">3,495g</span></div>
 <div class="vendor-row"><a href="/item/16552" data-item="16552" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:18;--ir:20;--isz:20px;--is:2"></span> Scimitar</a><span class="vendor-price gil">4,525g</span></div>
 <div class="vendor-row"><a href="/item/16473" data-item="16473" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:20;--ir:19;--isz:20px;--is:2"></span> Kukri</a><span class="vendor-price gil">6,151g</span></div>
 <div class="vendor-row"><a href="/item/16536" data-item="16536" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:3;--ir:20;--isz:20px;--is:2"></span> Iron Sword</a><span class="vendor-price gil">7,920g</span></div>
@@ -249,8 +252,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="vendor-row"><a href="/item/16545" data-item="16545" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:11;--ir:20;--isz:20px;--is:2"></span> Broadsword</a><span class="vendor-price gil">23,185g</span></div>
 <div class="vendor-row"><a href="/item/16537" data-item="16537" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:4;--ir:20;--isz:20px;--is:2"></span> Mythril Sword</a><span class="vendor-price gil">34,073g</span></div>
 <div class="vendor-row"><a href="/item/16558" data-item="16558" style="display:inline-flex;align-items:center;gap:4px"><span class="icon" style="--ic:22;--ir:20;--isz:20px;--is:2"></span> Falchion</a><span class="vendor-price gil">67,353g</span></div>
-</section>
+</div></details>
+</div></div></details>
+</div>
+<script>(function(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}})();</script>
 <section class="panel pad" style="color:var(--ink-faint);font-size:.85rem"><h2>What this page doesn't have</h2><p>No mob aggro/link/detect behaviour — those are in mob pool Lua files we haven't parsed yet. No respawn timers for the same reason.</p></section>
+<script>(function(){var w=document.querySelector('.zone-map.hd');if(!w)return;
+w.querySelectorAll('.floor-tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.floor;
+w.querySelectorAll('.floor-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+w.querySelectorAll('.floor').forEach(function(f){f.hidden=f.dataset.floor!==k})})});
+document.querySelectorAll('h3[data-npc]').forEach(function(h){var n=h.dataset.npc;function hl(on){w.querySelectorAll('.map-dot[data-npc]').forEach(function(d){if(d.dataset.npc===n)d.classList.toggle('hl',on)})}
+h.addEventListener('mouseenter',function(){hl(true)});h.addEventListener('mouseleave',function(){hl(false)})});})();</script>
 <footer id="siteFooter"></footer>
 </main>
 </div>
