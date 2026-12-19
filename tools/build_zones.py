@@ -192,8 +192,9 @@ def build_zone_page(zone_name, sources):
             helm[stype].append((s['item_id'], s['pct']))
         elif stype == 'chocobo_dig':
             w = 0
-            try: w = float(s['notes']) if s['notes'] else 0
-            except: pass
+            # notes hold 'weight 1250' (text), so pull the number out
+            m = re.search(r'[\d.]+', s['notes'] or '')
+            w = float(m.group()) if m else 0
             digging.append({'id': s['item_id'], 'layer': s['where_'] or 'regular',
                             'rank': s['gate'] or '', 'weight': w})
         elif stype == 'fishing':
