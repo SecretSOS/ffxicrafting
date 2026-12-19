@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "New: Chocobo Raising guide, and a tidier menu",
+    "desc": "A full chocobo raising guide built from the Phoenix server code: what each stat does, how chocobo colors work and the odds for every color, Parasite Worms, breeding, feeding, care plans, walks and ability stories, Bore and Burrow digging tables, and three digging chocobo plans (cheap, middle of the road, high roller). It sits in a new Guides section of the sidebar. Conquest moved to the top of the sidebar, and the Seasonal menu and event guides were retired.",
+    "tags": ["guides", "chocobo", "site"]
+  },
+  {
     "date": "2026-12-12",
     "title": "New: Crafting Recipes and Crafting Planner",
     "desc": "Crafting Recipes lists every Phoenix synthesis with your own odds (success, HQ and skill-up chance from the levels you enter), every subcraft requirement, and where to buy each ingredient with its map square. Crafting Planner builds a route from your skill to your goal: which recipe to make at each step, about how many synths, the guild rank tests on the way, and a shopping list per step. Recipes were also audited against the craftbook addon and now include Phoenix's era reversions (Fuma Shuriken makes 3, Lu Shang's repair needs Woodworking 80).",

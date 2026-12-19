@@ -33,6 +33,7 @@ GUIDES = [
     ('red-mage.html', 'Red Mage Crimson Duelist Compendium', 'Complete RDM guide: Refresh, Haste, enfeebling formulas, 1-75 leveling, gear, AF.'),
     ('black-mage.html', 'Black Mage Elemental Fury Compendium', 'Complete BLM guide: nuke formula, Magic Burst, Ancient Magic, 1-75 leveling, gear, AF.'),
     ('paladin.html', 'Paladin Holy Bulwark Compendium', 'Complete PLD guide: Sentinel, enmity, shield blocking, 1-75 leveling, gear, AF.'),
+    ('corsair.html', 'Corsair Loaded Dice Compendium', 'Complete COR guide: every Phantom Roll, Double-Up and bust odds, Quick Draw, 1-75 leveling, gear, AF.'),
     ('rse.html', 'Race Specific Equipment (RSE)',
      'RSE guide: The Goblin Tailor, the weekly race and dungeon rotation, chest keys, every race set.'),
 ]

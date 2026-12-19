@@ -204,6 +204,7 @@ function initChrome(){
   jobsDD+='<span class="nav-dd-sep"></span>';
   jobsDD+='<a href="/guides/jobs/beastmaster"'+acl(p==='/guides/jobs/beastmaster')+'>Beastmaster</a>';
   jobsDD+='<a href="/guides/jobs/ninja"'+acl(p==='/guides/jobs/ninja')+'>Ninja</a>';
+  jobsDD+='<a href="/guides/jobs/corsair"'+acl(p==='/guides/jobs/corsair')+'>Corsair</a>';
   jobsDD+='<span class="nav-dd-sep"></span>';
   jobsDD+='<a href="/guides/jobs/rse"'+acl(p==='/guides/jobs/rse')+'>Race Gear (RSE)</a>';
   jobsDD+='</div></div>';
@@ -214,8 +215,6 @@ function initChrome(){
   var isVendors=p==='/vendors';
   var isFishCodex=p==='/fishing';
   var isGarden=p==='/gathering/gardening';
-  var isStarlight=p==='/starlight-celebration';
-  var isHarvest=p==='/harvest-festival';
   var isConquest=p==='/conquest';
   var isTool=isRecipes||isPlanner||isProfit||isVendors||isFishCodex||isGarden||isConquest;
   var toolsDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isTool)+'">Tools <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
@@ -232,19 +231,14 @@ function initChrome(){
   toolsDD+='<a href="/conquest"'+acl(isConquest)+'>Conquest</a>';
   toolsDD+='</div></div>';
 
-  var seasonDD='<div class="nav-dd"><span class="nav-dd-btn'+ac(isStarlight||isHarvest)+'">Seasonal <span class="nav-dd-arr">&#9662;</span></span><div class="nav-dd-menu">';
-  seasonDD+='<a href="/starlight-celebration"'+acl(isStarlight)+'>Starlight Celebration</a>';
-  seasonDD+='<a href="/harvest-festival"'+acl(isHarvest)+'>Harvest Festival</a>';
-  seasonDD+='</div></div>';
-
   tb.innerHTML=
    '<button class="hamburger" id="menuBtn" type="button" aria-label="Open menu">&#9776;</button>'+
    '<a href="/" class="logo">FFXI Crafting</a>'+
-   '<div class="nav-links">'+toolsDD+gdd+
+   // Tools dropdown hidden 2026-12-18: the sidebar already lists every tool. Add toolsDD back here to restore it.
+   '<div class="nav-links">'+gdd+
    profDD+jobsDD+
    '<a href="/nm/" class="nav-link'+ac(isNM)+'">NMs</a>'+
    '<a href="/bcnm" class="nav-link'+ac(isBCNM)+'">BCNMs</a>'+
-   seasonDD+
    '</div>';
  }
 
@@ -303,6 +297,10 @@ function initChrome(){
     ['/gathering/gardening','Gardening Lookup','garden']
    ];
    var sh='<div class="sb-search"><input type="search" id="search" placeholder="Search items…" autocomplete="off" aria-label="Search items"><span class="kbd">/</span><div id="searchResults" class="search-results" hidden></div></div>';
+   // Conquest: top of the sidebar, its own section with no heading
+   sh+='<div class="sb-section" style="border-bottom:1px solid var(--border);padding-bottom:6px">';
+   sh+='<a href="/conquest"'+(p==='/conquest'?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-conquest"/></svg>Conquest</span></a>';
+   sh+='</div>';
    sh+='<div class="sb-section"><div class="sb-heading">Market Tools</div>';
    for(var i=0;i<marketTools.length;i++){
     var t=marketTools[i],href=t[0],label=t[1],icon=t[2];
@@ -317,9 +315,16 @@ function initChrome(){
     sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+label+'</span></a>';
    }
    sh+='</div>';
-   // Conquest: its own section, no heading, set apart from the tool groups above
-   sh+='<div class="sb-section" style="border-top:1px solid var(--border);padding-top:6px">';
-   sh+='<a href="/conquest"'+(p==='/conquest'?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-conquest"/></svg>Conquest</span></a>';
+   // Guides: hand-written strategy guides
+   var guides=[
+    ['/guides/chocobo-raising','Chocobo Raising','guide']
+   ];
+   sh+='<div class="sb-section"><div class="sb-heading">Guides</div>';
+   for(var i=0;i<guides.length;i++){
+    var t=guides[i],href=t[0],label=t[1],icon=t[2];
+    var isAct=p===href.replace(/\/$/,'');
+    sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+label+'</span></a>';
+   }
    sh+='</div>';
    sh+='<div class="sb-footer"><div class="sb-footer-card">';
    sh+='<div class="sb-footer-info">';

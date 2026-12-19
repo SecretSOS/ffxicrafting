@@ -13,7 +13,9 @@
     { "source": "/bcnm/profit", "destination": "/bcnm", "permanent": true },
     { "source": "/shopping", "destination": "/profit", "permanent": true },
     { "source": "/fishing-cooking", "destination": "/guides/fishing-cooking", "permanent": true },
-    { "source": "/fishing-101", "destination": "/guides/fishing-101", "permanent": true }
+    { "source": "/fishing-101", "destination": "/guides/fishing-101", "permanent": true },
+    { "source": "/starlight-celebration", "destination": "/", "permanent": false },
+    { "source": "/harvest-festival", "destination": "/", "permanent": false }
   ],
   "headers": [
     {

@@ -1,0 +1,3402 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corsair Loaded Dice Compendium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ /* layout: printed strategy-guide spreads — masthead, chapter bands, boxed callouts, dense tables */
+ --paper:#f6f3ec; --ink:#1d2333; --muted:#5b6275; --rule:#d8d2c4;
+ --accent:#b3202f; --gold:#d9a521; --band:#161a26;
+ --tip:#0f766e; --warn:#c2410c; --gil:#3f7d20; --code:#5b3fa6; --chal:#b45309; --check:#1d5fb8;
+ --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+ color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:960px;margin:0 auto;padding:0 20px 80px}
+.cover{background:var(--band);color:#fff;margin:0 -20px;padding:48px 28px 36px;border-bottom:8px solid var(--gold);position:relative;overflow:hidden}
+.cover:after{content:"COR";position:absolute;right:-10px;bottom:-40px;font:200px/1 var(--display);color:rgba(255,255,255,.06)}
+.cover .kick{font:600 13px/1 var(--body);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.cover h1{font:clamp(48px,9vw,96px)/.95 var(--display);margin:12px 0 8px;letter-spacing:.01em;text-wrap:balance}
+.cover p{margin:0;font-size:18px;color:#d6dbe6;max-width:60ch}
+.cover .seal{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;font:700 12px/1 var(--body);letter-spacing:.12em;padding:8px 12px;text-transform:uppercase}
+h1.mast{display:none}
+main>h2:first-of-type{display:none}
+h2{font:28px/1.1 var(--display);letter-spacing:.02em;margin:40px 0 12px;text-transform:uppercase;text-wrap:balance}
+h3{font:600 19px/1.3 var(--body);margin:28px 0 8px;padding-left:10px;border-left:5px solid var(--accent)}
+p,li{max-width:72ch}
+em{color:var(--muted)}
+.band{background:var(--band);color:#fff;margin:56px -20px 20px;padding:22px 28px 18px;border-left:14px solid var(--accent);display:flex;flex-direction:column;gap:4px}
+.band .num{font:700 12px/1 var(--body);letter-spacing:.25em;color:var(--gold)}
+.band h2.ch{margin:0;font-size:clamp(28px,5vw,44px);color:#fff}
+.band+p em{font-size:17px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;background:#fff;border:2px solid var(--ink);padding:18px 20px;margin:28px 0}
+.toc b{grid-column:1/-1;font:20px var(--display);letter-spacing:.08em}
+.toc a{color:var(--ink);text-decoration:none;font-size:14px;border-bottom:1px dotted var(--rule);padding:3px 0}
+.toc a:hover,.toc a:focus{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tw{overflow-x:auto;margin:14px 0 18px;border:2px solid var(--ink);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{background:var(--ink);color:#fff;text-align:left;font:600 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:9px 10px;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:#f6f8fa}
+code{font:13px var(--mono);background:#e3e8ef;padding:1px 5px;border-radius:3px}
+pre{background:var(--ink);color:#e9edf5;padding:14px 16px;overflow-x:auto;border-left:6px solid var(--gold)}
+pre code{background:none;color:inherit;padding:0}
+.box{margin:18px 0;padding:14px 18px 12px;background:#fff;border:2px solid var(--c);border-left-width:10px;position:relative}
+.box p{margin:4px 0}.box ul{margin:6px 0;padding-left:20px}
+.box>p:first-child strong:first-child,.box>ul:first-child{}
+.box strong:first-child{color:var(--c);letter-spacing:.06em}
+.tip{--c:var(--tip)}.warn{--c:var(--warn)}.gil{--c:var(--gil)}.code{--c:var(--code);background:#f5f2fc}.chal{--c:var(--chal)}.check{--c:var(--check)}
+.recap{--c:var(--ink);background:var(--ink);color:#fff}.recap strong:first-child{color:var(--gold)!important}
+.legend{--c:var(--gold);background:#fffaf0}.legend ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 18px}.legend li strong{color:var(--ink)!important}
+.st{color:var(--accent)}.st.off{color:var(--rule)}
+.q{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:var(--warn);color:#fff;font-weight:700;border-radius:50%;font-size:12px}
+.ok{color:#15803d;font-weight:800;font-size:1.15em}
+.edge{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;font-size:1.05em;line-height:1;vertical-align:middle;background:radial-gradient(circle,#fff 30%,#e7f6ec 100%);border:2px solid #22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.15),0 0 10px rgba(34,163,90,.55)}
+.edge2{background:radial-gradient(circle,#fff 25%,#fff3c4 100%);border:2px solid #d4a017;box-shadow:0 0 0 3px #fff,0 0 0 5px #d4a017,0 0 14px 3px rgba(240,180,20,.75)}
+.fx{font-size:1.35em;line-height:1;white-space:nowrap}
+.curechart{margin:18px 0;background:#fff;border:2px solid var(--ink);padding:14px 10px 8px}
+.curechart svg{width:100%;height:auto;display:block}
+.curechart .bn{fill:#0f766e}.curechart .bo{fill:#d9a521}.curechart .bs{fill:#b3202f}.curechart .bp{fill:#1d5fb8}.curechart .bb{fill:#d9a521}
+.curechart .cl{font:600 13px var(--body);fill:var(--ink)}
+.curechart .cv{font:600 12px var(--mono);fill:var(--ink)}
+.curechart .ct{font:11px var(--mono);fill:var(--muted)}
+.curechart .gl{stroke:var(--rule);stroke-width:1}
+.curechart .lg{font:600 12px var(--body);fill:var(--ink)}
+.curechart figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+details{background:#fff;border:2px solid var(--ink);padding:10px 16px;margin:14px 0}
+details summary{cursor:pointer;font-weight:600}
+.foodchain{margin:18px 0;background:#fff;border:2px solid var(--ink);padding:14px 10px 8px}
+.foodchain svg{width:100%;height:auto;display:block}
+.foodchain .fp{font-size:14px}
+.foodchain .fn{font:17px var(--display);fill:#fff;letter-spacing:.04em}
+.foodchain .fs{font:600 11px var(--body);fill:#fff;opacity:.9}
+.foodchain .ft{font:700 13px var(--body);letter-spacing:.2em;fill:var(--muted)}
+.foodchain .fa{stroke:#d9381e;stroke-width:3}
+.foodchain .fl{font:600 11px var(--body);fill:#d9381e;text-transform:uppercase;letter-spacing:.1em}
+.foodchain figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.set-tp{--s:#b3202f}.set-ws{--s:#b45309}.set-eva{--s:#1d4ed8}.set-nin{--s:#0f766e}
+.curechart .sa{stroke:#1d5fb8}.curechart .sb{stroke:#b3202f}.curechart .lsa{fill:#1d5fb8}.curechart .lsb{fill:#b3202f}
+.set{margin:40px 0;border:3px solid var(--s);background:#fff;padding:0 18px 6px;position:relative}
+.sethead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 -18px 14px;padding:14px 18px;background:var(--s);color:#fff}
+.sethead h2{margin:0;color:#fff;font-size:clamp(24px,4vw,34px)}
+.setnum{font:700 12px/1 var(--body);letter-spacing:.25em;background:#fff;color:var(--s);padding:5px 8px}
+.seticon{font-size:26px;line-height:1}
+.settag{margin-left:auto;font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.set .tw{border-color:var(--s)}.set th{background:var(--s)}
+.set td:first-child{font-weight:600;white-space:nowrap;background:#f9fafb}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:18px 0 24px;counter-reset:f}
+.fstep{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 26px 14px 16px;background:var(--s);color:#fff;text-decoration:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.fstep:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.fstep b{font-size:22px;line-height:1}.fstep span{font:700 11px/1 var(--body);letter-spacing:.2em;opacity:.85}
+.fstep em{font:22px/1.1 var(--display);font-style:normal;text-transform:uppercase;color:#fff!important}
+.fstep small{font-size:12px;opacity:.9}
+.fstep:hover,.fstep:focus-visible{filter:brightness(1.1)}
+@media (max-width:700px){.flow{grid-template-columns:1fr 1fr;gap:6px}.fstep,.fstep:first-child{clip-path:none}}
+@media (max-width:520px){.band,.cover{margin-left:-16px;margin-right:-16px}main{padding:0 16px 60px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<section class="cover"><div class="kick">Phoenix Edition · Level 75 Era · Official-style Strategy Guide</div><h1>Corsair</h1><p>The loaded dice compendium: every Phantom Roll with its lucky and unlucky numbers, Double-Up and bust rules, Quick Draw, Random Deal and Wild Card straight from the server code, a gunner&#x27;s report for every classic camp, four gear sets, AF and merits.</p><span class="seal">Built from Phoenix's server code</span></section>
+<h1 class="mast">CORSAIR</h1>
+<h2>The Loaded Dice Compendium — Phoenix Edition</h2>
+<p><em>Everyone else brings a skill. You bring the odds.</em></p>
+
+<nav class="toc"><b>CONTENTS</b><a href="#chapter-1">CHAPTER 1 · MEET THE CORSAIR</a><a href="#chapter-2">CHAPTER 2 · BECOMING A CORSAIR</a><a href="#chapter-3">CHAPTER 3 · CHOOSE YOUR SIDEKICK (SUBJOBS)</a><a href="#chapter-4">CHAPTER 4 · THE ARSENAL (SKILLS AND WEAPON SKILLS)</a><a href="#chapter-5">CHAPTER 5 · CORSAIR MATH (ROLLS, DICE AND CARDS)</a><a href="#chapter-6">CHAPTER 6 · THE ROAD TO 75 (LEVELING WALKTHROUGH)</a><a href="#chapter-7">CHAPTER 7 · THE ARMORY (GEAR PROGRESSION)</a><a href="#chapter-8">CHAPTER 8 · LEGENDARY QUESTS (ARTIFACT ARMOR)</a><a href="#chapter-9">CHAPTER 9 · MERITS AT 75 (ToAU RULES)</a><a href="#chapter-10">CHAPTER 10 · THE ENDGAME CORSAIR</a><a href="#appendix-a">APPENDIX A · MACRO CHEAT SHEET</a><a href="#appendix-b">APPENDIX B · LEVEL-BY-LEVEL CHECKLIST</a><a href="#appendix-c">APPENDIX C · SOURCES</a></nav>
+<h2>HOW TO USE THIS GUIDE</h2>
+<p>Most Corsair guides on the web describe the game after 2009: Triple Shot, Crooked Cards, Cutting Cards, Bolter's and Caster's Rolls, Leaden Salute spam, rolls that are learned automatically and an 11 that resets your Phantom Roll timer. <strong>None of that is on Phoenix.</strong> This guide uses Phoenix's own server code (github.com/phoenixffxi/Phoenix) with its era-revert modules applied. Roll values, lucky and unlucky numbers, Quick Draw, Random Deal, Wild Card, skill caps, gear stats and drops all come from that code. Quest walkthroughs were read straight from the quest scripts and checked against BG Wiki, because the code can't tell you where an NPC stands.</p>
+<p>Look for these boxes:</p>
+<aside class="box legend">
+<ul>
+<li><strong>PRO TIP</strong> — technique that saves time, gil or a wipe</li>
+<li><strong>WARNING</strong> — a common way to die or waste gil</li>
+<li><strong>MONEY MAKER</strong> — gil on the side</li>
+<li><strong>FROM THE CODE</strong> — mechanics read straight from Phoenix's scripts</li>
+<li><strong>GAMBLER'S CHALLENGE</strong> — optional, harder goals</li>
+<li><strong>CHECKPOINT</strong> — what you should have before moving on</li>
+</ul>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — four things this guide can't settle from the code.</strong></p>
+<ul>
+<li><strong>Healer's Roll and Gallant's Roll.</strong> Phoenix's era module changes both: Healer's Roll raises <strong>MP recovered while resting</strong>, and Gallant's Roll reflects part of the <strong>physical damage you take</strong> back at the attacker. The code marks both with "TODO: find a patch note". If they behave differently in game, the server has changed them.</li>
+<li><strong>Quick Draw charges.</strong> Phoenix's ability data gives Quick Draw <strong>2 charges, one back every 60 seconds</strong>. That's what the code says. It may not match 2007 retail exactly.</li>
+<li><strong>Live server settings</strong> such as EXP rates aren't public. Numbers here are the code defaults.</li>
+<li><strong>Mob resistances</strong> in the gunner's report come from the server's family data. Individual mobs can differ.</li>
+</ul>
+</aside>
+
+
+<h2>CORSAIR AT A GLANCE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Party buffer first, ranged damage second. Two rolls on everyone within 8 yalms</td>
+</tr>
+<tr>
+<td><strong>Party rating</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st off">☆</span> — two good rolls beat almost any single damage dealer. Groups fight over a COR at 60+</td>
+</tr>
+<tr>
+<td><strong>Solo rating</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st off">☆</span><span class="st off">☆</span><span class="st off">☆</span> — a gun, Quick Draw and /NIN shadows. Fine on Easy Prey, slow beyond it</td>
+</tr>
+<tr>
+<td><strong>Gil rating</strong></td>
+<td><span class="st">★</span><span class="st off">☆</span><span class="st off">☆</span><span class="st off">☆</span><span class="st off">☆</span> — every shot costs a bullet, and rolls cost dice. The most expensive job to level</td>
+</tr>
+<tr>
+<td><strong>Difficulty</strong></td>
+<td><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st">★</span><span class="st off">☆</span> — easy to roll, hard to roll <em>well</em>. Knowing when to Double-Up is the job</td>
+</tr>
+<tr>
+<td><strong>Main weapons</strong></td>
+<td>Gun (Marksmanship B), Dagger (B+), Sword (B−)</td>
+</tr>
+<tr>
+<td><strong>Key stats</strong></td>
+<td>AGI (gun damage, Quick Draw accuracy), ranged accuracy, ranged attack</td>
+</tr>
+<tr>
+<td><strong>Gear-up cost</strong></td>
+<td>Low to 50. Bullets and dice are the real cost. The 60+ dice are 60,000–108,000 gil each</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="chapter-1"><span class="num">CHAPTER 1</span><h2 class="ch">MEET THE CORSAIR</h2></header>
+<p><em>The pirates of Aht Urhgan don't fight fair. They fight lucky.</em></p>
+<p>On Phoenix a COR does four things, in this order of importance:</p>
+<ol>
+<li><strong>Roll.</strong> Two Phantom Rolls up at all times, on everyone within 8 yalms. A lucky Chaos Roll is +25% Attack for the whole party.</li>
+<li><strong>Shoot.</strong> Gun ranged attacks with Rapid Shot from level 15, Slug Shot from skill 175.</li>
+<li><strong>Quick Draw.</strong> An elemental shot that hits like a nuke, boosts the party's Dia, Bio and enfeebles, or sleeps an add with Light Shot.</li>
+<li><strong>Fix the timers.</strong> Random Deal resets one random ability for each party member. Wild Card resets them all.</li>
+</ol>
+<h3>Job abilities on Phoenix (era-reverted)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Ability</th>
+<th>Recast</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Wild Card</strong> (2-hour)</td>
+<td>2:00:00</td>
+<td>Rolls a die. Every result resets the party's normal abilities. Higher numbers also reset TP, MP and other people's 2-hours</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Phantom Roll</strong></td>
+<td>1:00</td>
+<td>Starts a roll. You learn each roll from a die (Chapter 2)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Double-Up</strong></td>
+<td>0:07</td>
+<td>Adds 1–6 to your current roll. Over 11 is a bust</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>Quick Draw</strong></td>
+<td>2 charges, 1 per 0:60</td>
+<td>Eight elemental shots. Needs a card for that element</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>Random Deal</strong></td>
+<td>20:00</td>
+<td>Resets one random ability for every party member</td>
+</tr>
+<tr>
+<td>75</td>
+<td><strong>Snake Eye</strong> (merit)</td>
+<td>15:00</td>
+<td>Your next Double-Up adds exactly 1</td>
+</tr>
+<tr>
+<td>75</td>
+<td><strong>Fold</strong> (merit)</td>
+<td>15:00</td>
+<td>Removes your newest roll or bust</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rolls by level</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Roll</th>
+<th>Lv</th>
+<th>Roll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Corsair's Roll (EXP)</td>
+<td>34</td>
+<td>Beast Roll (pet Attack)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ninja Roll (Evasion)</td>
+<td>37</td>
+<td>Samurai Roll (Store TP)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Hunter's Roll (Accuracy)</td>
+<td>40</td>
+<td>Evoker's Roll (Refresh)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Chaos Roll (Attack)</td>
+<td>43</td>
+<td>Rogue's Roll (Critical hit rate)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Magus's Roll (Magic Defense)</td>
+<td>46</td>
+<td>Warlock's Roll (Magic Accuracy)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Healer's Roll (resting MP)</td>
+<td>49</td>
+<td>Fighter's Roll (Double Attack)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Drachen Roll (wyvern)</td>
+<td>52</td>
+<td>Puppet Roll (automaton)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Choral Roll (spell interruption)</td>
+<td>55</td>
+<td>Gallant's Roll (damage reflect)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Monk's Roll (Subtle Blow)</td>
+<td>58</td>
+<td>Wizard's Roll (Magic Attack)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chapter 5 has every number.</p>
+<h3>Job traits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Trait</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 / 25 / 45 / 65</td>
+<td><strong>Resist Paralyze</strong> I–IV</td>
+<td>+10 / +15 / +20 / +25</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Rapid Shot</strong></td>
+<td>Chance to skip most of a ranged attack's aim time</td>
+</tr>
+<tr>
+<td>merit</td>
+<td><strong>Winning Streak</strong></td>
+<td>+20 seconds roll duration per rank</td>
+</tr>
+<tr>
+<td>merit</td>
+<td><strong>Loaded Deck</strong></td>
+<td>Random Deal only picks abilities that are on cooldown</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What's NOT on Phoenix</h3>
+<aside class="box warn">
+<p><strong>WARNING — skip these.</strong> They're on every modern Corsair page and none of them work here.</p>
+<ul>
+<li><strong>Triple Shot, Crooked Cards, Cutting Cards</strong> — later abilities. Not in the game.</li>
+<li><strong>Dancer's, Scholar's, Bolter's, Caster's, Courser's, Blitzer's, Tactician's, Allies', Miser's, Companion's, Avenger's, Naturalist's, Runeist's Rolls</strong> — Wings of the Goddess and later.</li>
+<li><strong>Rolling an 11 resets your Phantom Roll timer</strong> — not on Phoenix. The era module removes it.</li>
+<li><strong>Snake Eye guarantees an 11</strong> — not here. Era Snake Eye only makes the next Double-Up add 1.</li>
+<li><strong>Leaden Salute and Death Penalty</strong> — the mythic gun needs Nyzul Isle, and Phoenix hides that NPC. Treat Leaden Salute as unavailable.</li>
+<li><strong>Luzaf's Ring for free</strong> — it's a Besieged reward (Chapter 7), not a drop.</li>
+</ul>
+</aside>
+
+<h3>Base stats at 75 by race (COR75 / NIN37, no gear, no merits)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Race</th>
+<th>HP</th>
+<th>STR</th>
+<th>DEX</th>
+<th>AGI</th>
+<th>INT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hume</td>
+<td>1216</td>
+<td>63</td>
+<td>70</td>
+<td>72</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Elvaan</td>
+<td>1256</td>
+<td><strong>68</strong></td>
+<td>67</td>
+<td>66</td>
+<td>61</td>
+</tr>
+<tr>
+<td>Tarutaru</td>
+<td>1186</td>
+<td>57</td>
+<td>70</td>
+<td>75</td>
+<td><strong>75</strong></td>
+</tr>
+<tr>
+<td>Mithra</td>
+<td>1216</td>
+<td>60</td>
+<td><strong>77</strong></td>
+<td><strong>77</strong></td>
+<td>67</td>
+</tr>
+<tr>
+<td>Galka</td>
+<td><strong>1316</strong></td>
+<td>66</td>
+<td>70</td>
+<td>69</td>
+<td>64</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — every race can roll.</strong> Rolls don't care about your race. AGI does matter for your gun and Quick Draw. Mithra has the most AGI and DEX. Tarutaru matches the AGI and has the most INT (not used by the gun). Galka gives up 8 AGI and gets 100 more HP than a Mithra, which matters when you're the one standing in AoE range for rolls. Elvaan has the most STR for Savage Blade.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Rolls first, gun second, Quick Draw third. A COR who forgets to roll is a weak Ranger.</li>
+<li>No Triple Shot, no 11-resets, no Leaden Salute. Plan around it.</li>
+<li>Two rolls, 8 yalms. Stand where everyone is.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-2"><span class="num">CHAPTER 2</span><h2 class="ch">BECOMING A CORSAIR</h2></header>
+<p><em>Aht Urhgan's pirates want a recruit who can find her own way back from a shipwreck.</em></p>
+<p>You need a level 30 main job and Treasures of Aht Urhgan access. The quest is <em>Luck of the Draw</em>, given by <strong>Ratihb</strong> in Aht Urhgan Whitegate.</p>
+<h3>Luck of the Draw (main job level 30+)</h3>
+<ol>
+<li><strong>Talk to Ratihb</strong> in Aht Urhgan Whitegate (by the Mercenary quarter, <code>!pos 75 -6 -137</code>). He sends you to his partner.</li>
+<li><strong>Talk to Mafwahb</strong> in Whitegate (<code>!pos 151 -2 -3</code>).</li>
+<li><strong>Arrapago Reef — the ??? (<code>!pos 468.8 -12.3 111.8</code>).</strong> Examine it for a cutscene.</li>
+<li><strong>Talacca Cove — the ??? (<code>!pos -61.5 -9.9 -138.7</code>).</strong> You get the key item <strong>Forgotten Hexagun</strong>.</li>
+<li><strong>Talacca Cove — the Rock Slab (<code>!pos -100 -9.4 -87</code>).</strong> Cutscene. Corsair is unlocked, you get a <strong>Corsair Die</strong> and the title <em>Seagull Phratrie Crew Member</em>.</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — Arrapago Reef at level 30.</strong> The Reef is a level 70+ zone. Go with Sneak and Invisible, or get an escort. Talacca Cove is reached through the Reef.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — talk to Ratihb once more.</strong> After the unlock, talking to Ratihb starts the AF1 setup. Do it now while you're in town, so the quest's ready when you hit 40.</p>
+</aside>
+
+<h3>Learning rolls: the dice</h3>
+<p>On Phoenix you <strong>buy each roll</strong> as a die and use it, like a spell scroll. You can only use a die at or above the roll's level. Two Imperial vendors sell them:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Dice (gil)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chayaya</strong>, Al Zahbi</td>
+<td>Monk 22,400 · White Mage 5,000 · Black Mage 108,000 · Red Mage 62,000 · Thief 50,400 · Paladin 90,750 · Dark Knight 2,205 · Beastmaster 26,600 · Bard 12,780 · Ranger 1,300 · Warrior 68,000</td>
+</tr>
+<tr>
+<td><strong>Jajaroon</strong>, Nashmau</td>
+<td>Samurai 35,200 · Ninja 600 · Dragoon 9,216 · Summoner 40,000 · Blue Mage 3,525 · Corsair 316 · Puppetmaster 82,500. Also every elemental <strong>card</strong> for Quick Draw, 48 gil each</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Die</th>
+<th>Teaches</th>
+<th>Lv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corsair</td>
+<td>Corsair's Roll</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Ninja</td>
+<td>Ninja Roll</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Ranger</td>
+<td>Hunter's Roll</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Dark Knight</td>
+<td>Chaos Roll</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Blue Mage</td>
+<td>Magus's Roll</td>
+<td>17</td>
+</tr>
+<tr>
+<td>White Mage</td>
+<td>Healer's Roll</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Dragoon</td>
+<td>Drachen Roll</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Bard</td>
+<td>Choral Roll</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Monk</td>
+<td>Monk's Roll</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Beastmaster</td>
+<td>Beast Roll</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Samurai</td>
+<td>Samurai Roll</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Summoner</td>
+<td>Evoker's Roll</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Thief</td>
+<td>Rogue's Roll</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Red Mage</td>
+<td>Warlock's Roll</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Warrior</td>
+<td>Fighter's Roll</td>
+<td>49</td>
+</tr>
+<tr>
+<td>Puppetmaster</td>
+<td>Puppet Roll</td>
+<td>52</td>
+</tr>
+<tr>
+<td>Paladin</td>
+<td>Gallant's Roll</td>
+<td>55</td>
+</tr>
+<tr>
+<td>Black Mage</td>
+<td>Wizard's Roll</td>
+<td>58</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box gil">
+<p><strong>MONEY MAKER — you don't need every die.</strong> Buying all eighteen costs about 620,000 gil. Buy them in this order and skip the rest until you're rich: <strong>Corsair (316), Chaos (2,205), Hunter's (1,300), Ninja (600)</strong> — all under 5,000 together. Then <strong>Samurai (35,200)</strong> at 37, <strong>Evoker's (40,000)</strong> at 40, <strong>Rogue's (50,400)</strong> at 43, <strong>Fighter's (68,000)</strong> at 49. Warlock's, Wizard's and Gallant's are for magic and tank groups. Puppet, Beast and Drachen are niche: buy them if your static has that job.</p>
+</aside>
+
+<h3>Your first shopping list (levels 1–20)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corsair Die</strong></td>
+<td>Unlock quest (free)</td>
+<td>Corsair's Roll at 5. More EXP for the whole party</td>
+</tr>
+<tr>
+<td><strong>Mars's Hexagun</strong> (Lv30)</td>
+<td>Woodworking 33 / Smithing 57 / Goldsmithing 16, or the AH</td>
+<td>Your gun from 30 to 50</td>
+</tr>
+<tr>
+<td><strong>Bullets</strong> (Lv22)</td>
+<td>Goldsmithing 18 / Alchemy 41, AH</td>
+<td>DMG 46. Buy stacks of 99</td>
+</tr>
+<tr>
+<td><strong>Iron Bullets</strong> (Lv50)</td>
+<td>Smithing 22 / Alchemy 45, AH</td>
+<td>DMG 55</td>
+</tr>
+<tr>
+<td><strong>Fire / Ice / … Cards</strong></td>
+<td>Jajaroon, Nashmau (48 gil)</td>
+<td>Quick Draw from 40. Carry all eight</td>
+</tr>
+<tr>
+<td>A dagger or sword</td>
+<td>AH</td>
+<td>Melee to build TP at low level, or a Ninja sub at 37</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box warn">
+<p><strong>WARNING — the bullet bill.</strong> A gun shot uses one bullet. At 46–70 damage you'll fire several hundred an hour in a party. Budget a stack (99) per session at 30+, and check the Gunner's Report (Chapter 6) to see where shooting isn't worth it.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box check">
+<p><strong>CHECKPOINT — level 30</strong></p>
+<ul>
+<li>Corsair unlocked, Corsair's, Ninja, Hunter's and Chaos Rolls learned.</li>
+<li>A gun, a stack of bullets, and a dagger.</li>
+<li>Subjob quest done (Chapter 3), /NIN or /WAR at 15.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-3"><span class="num">CHAPTER 3</span><h2 class="ch">CHOOSE YOUR SIDEKICK (SUBJOBS)</h2></header>
+<p><em>Your main job buffs the party. Your subjob keeps you alive while you do it.</em></p>
+<p>Unlock subjobs at 18 with the usual quest in your home nation. At 75 your subjob is level 37.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sub</th>
+<th>What you get at 37</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>/NIN</strong></td>
+<td>Utsusemi: Ichi, <strong>Dual Wield II</strong>, Resist Bind</td>
+<td>Default. Shadows keep you alive when you get hit standing in range for rolls. Dual Wield for melee</td>
+</tr>
+<tr>
+<td><strong>/RNG</strong></td>
+<td>Sharpshot, Barrage, Camouflage, Scavenge, <strong>Accuracy Bonus II</strong></td>
+<td>Shooting groups. Barrage + Slug Shot is your best burst. Scavenge gets bullets back after a fight</td>
+</tr>
+<tr>
+<td><strong>/WAR</strong></td>
+<td>Provoke, Berserk, Defender, Warcry, <strong>Double Attack</strong>, <strong>Attack Bonus</strong></td>
+<td>Melee groups. Berserk and Warcry help a gun too: Attack boosts work for ranged attacks</td>
+</tr>
+<tr>
+<td><strong>/SAM</strong></td>
+<td>Third Eye, Meditate, <strong>Store TP II</strong>, <strong>Zanshin II</strong></td>
+<td>Slug Shot and Savage Blade spam. Meditate is 60 TP every 3 minutes</td>
+</tr>
+<tr>
+<td><strong>/WHM</strong></td>
+<td>Cure III, Raise, Protect, Shell, Poisona…</td>
+<td>Low-man groups and support. Cure at 37 is weak but real</td>
+</tr>
+<tr>
+<td><strong>/DRG, /BLM, /RDM</strong></td>
+<td>Niche</td>
+<td>Rarely worth it</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — /NIN until 50, then pick by party.</strong> You don't need /NIN for rolls, but you'll eat TP moves while you're standing near the tank. Shadows fix that. Once you have Slug Shot (skill 175, around level 52), switch to <strong>/RNG</strong> for shooting groups and <strong>/WAR</strong> or <strong>/SAM</strong> for melee groups.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — Dancer isn't on Phoenix.</strong> /DNC builds you'll see online don't exist here.</p>
+</aside>
+
+<h3>When you're the sub: /COR on other jobs</h3>
+<p>At 37, a /COR has Phantom Roll with up to 15 rolls (Corsair's through Samurai Roll at 37), Double-Up and Resist Paralyze II. A subjob COR keeps <strong>one</strong> roll up, and the roll's values are scaled down if the target is above your subjob level (Chapter 5). Rolls from a subjob still need the dice, so you'll have to buy them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Main</th>
+<th>Why /COR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RNG</strong></td>
+<td>Hunter's Roll on yourself. Hunter's is the ranged accuracy roll and RNG gets its job bonus</td>
+</tr>
+<tr>
+<td><strong>BLU</strong></td>
+<td>Magus's Roll, or Chaos for melee</td>
+</tr>
+<tr>
+<td><strong>THF</strong></td>
+<td>Rogue's Roll gets the THF job bonus</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="chapter-4"><span class="num">CHAPTER 4</span><h2 class="ch">THE ARSENAL (SKILLS AND WEAPON SKILLS)</h2></header>
+<p><em>A gun in one hand, a knife in the other, and a deck of cards in your sleeve.</em></p>
+<h3>Your skills at 75 (era caps)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank</th>
+<th>Cap at 75</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marksmanship</strong></td>
+<td>B</td>
+<td>250</td>
+<td>Your main damage. Reaches 175 (Slug Shot) at <strong>56</strong> and 250 (Detonator) only at <strong>75</strong></td>
+</tr>
+<tr>
+<td><strong>Dagger</strong></td>
+<td>B+</td>
+<td>256</td>
+<td>Best melee skill. 230 for Evisceration at <strong>70</strong></td>
+</tr>
+<tr>
+<td><strong>Sword</strong></td>
+<td>B−</td>
+<td>240</td>
+<td>240 for Savage Blade only at <strong>75</strong></td>
+</tr>
+<tr>
+<td><strong>Throwing</strong></td>
+<td>C+</td>
+<td>230</td>
+<td>Not useful. COR shoots, it doesn't throw</td>
+</tr>
+<tr>
+<td><strong>Parry</strong></td>
+<td>A</td>
+<td>269</td>
+<td>You'll parry more than you'd expect when you get hit</td>
+</tr>
+<tr>
+<td><strong>Evasion</strong></td>
+<td>D</td>
+<td>210</td>
+<td>Low. Shadows do the dodging</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — no skill-ups from Quick Draw.</strong> On modern servers Quick Draw gives TP and Marksmanship skill-ups. Phoenix's era module takes both out (<code>modules/era/lua/globals/job_utils/corsair.lua</code>). You skill up Marksmanship by shooting.</p>
+</aside>
+
+<h3>Marksmanship weapon skills (era values)</h3>
+<p>Every gun weapon skill has a <strong>15-yalm range</strong> on Phoenix and uses <strong>AGI 30%</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>WS</th>
+<th>Skill</th>
+<th>Lv (COR)</th>
+<th>Skillchain</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hot Shot</strong></td>
+<td>5</td>
+<td>10</td>
+<td>Liquefaction, Transfixion</td>
+<td>Fire hybrid shot. fTP 0.5 / 0.75 / 1.0. Magic Attack Bonus helps</td>
+</tr>
+<tr>
+<td><strong>Split Shot</strong></td>
+<td>40</td>
+<td>14</td>
+<td>Reverberation, Transfixion</td>
+<td>fTP 1.0, ignores 0 / 37.5 / 75% of Defense by TP, +30 ranged accuracy</td>
+</tr>
+<tr>
+<td><strong>Sniper Shot</strong></td>
+<td>80</td>
+<td>27</td>
+<td>Liquefaction, Transfixion</td>
+<td>Critical rate 20 / 50 / 100% by TP. Adds INT Down</td>
+</tr>
+<tr>
+<td><strong>Slug Shot</strong></td>
+<td>175</td>
+<td>56</td>
+<td>Reverberation, Transfixion, Detonation</td>
+<td><strong>fTP 5.0</strong> at every TP. Ranged accuracy −50 / −25 / 0 at 100 / 200 / 300% TP</td>
+</tr>
+<tr>
+<td><strong>Detonator</strong></td>
+<td>250</td>
+<td>75</td>
+<td>Fusion, Transfixion</td>
+<td>Quest only. fTP 1.5 / 2.0 / 2.5, <strong>Attack ×2</strong>, +100 ranged accuracy</td>
+</tr>
+<tr>
+<td>Leaden Salute</td>
+<td>—</td>
+<td>—</td>
+<td>Gravitation, Transfixion</td>
+<td>Needs the mythic Death Penalty. Not obtainable on Phoenix</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — Slug Shot at 100% TP is a gamble.</strong> fTP 5.0 is the biggest number a COR gets, and it doesn't grow with TP. What grows is the <strong>accuracy</strong>: −50 at 100%, −25 at 200%, 0 at 300%. On a mob you hit easily, fire at 100%. On a tough mob, wait for 200% or use <strong>Split Shot</strong> (+30 accuracy) instead.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — Detonator needs capped skill.</strong> The quest <em>Shoot First, Ask Questions Later</em> (Cid, Bastok Metalworks) won't start until your Marksmanship is <strong>250</strong>. COR reaches that only at 75 with skill capped. You fill the Gun of Trials with weapon skill points (300), then find the Annals of Truth. Ranger gets there long before you.</p>
+</aside>
+
+<h3>Melee weapon skills worth knowing</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>WS</th>
+<th>Skill</th>
+<th>COR reaches it</th>
+<th>Skillchain</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wasp Sting</td>
+<td>Dagger 10</td>
+<td>Lv 3</td>
+<td>Scission</td>
+<td>Poison. Early filler</td>
+</tr>
+<tr>
+<td>Gust Slash</td>
+<td>Dagger 40</td>
+<td>Lv 14</td>
+<td>Detonation</td>
+<td>Wind magic. Weak</td>
+</tr>
+<tr>
+<td>Shadowstitch</td>
+<td>Dagger 70</td>
+<td>Lv 24</td>
+<td>Reverberation</td>
+<td>Bind</td>
+</tr>
+<tr>
+<td>Energy Steal</td>
+<td>Dagger 150</td>
+<td>Lv 51</td>
+<td>—</td>
+<td>Steals MP. You don't have any</td>
+</tr>
+<tr>
+<td><strong>Evisceration</strong></td>
+<td>Dagger 230</td>
+<td><strong>Lv 70</strong></td>
+<td>Gravitation, Transfixion</td>
+<td>Quest <em>Cloak and Dagger</em>. Best dagger WS</td>
+</tr>
+<tr>
+<td>Fast Blade</td>
+<td>Sword 10</td>
+<td>Lv 3</td>
+<td>Scission</td>
+<td>Early filler</td>
+</tr>
+<tr>
+<td>Burning Blade</td>
+<td>Sword 30</td>
+<td>Lv 10</td>
+<td>Liquefaction</td>
+<td></td>
+</tr>
+<tr>
+<td>Shining Blade</td>
+<td>Sword 100</td>
+<td>Lv 34</td>
+<td>Scission</td>
+<td></td>
+</tr>
+<tr>
+<td>Circle Blade</td>
+<td>Sword 150</td>
+<td>Lv 51</td>
+<td>Reverberation</td>
+<td>AoE. Don't use it in a party</td>
+</tr>
+<tr>
+<td>Spirits Within</td>
+<td>Sword 175</td>
+<td>Lv 56</td>
+<td>—</td>
+<td>Damage from your HP</td>
+</tr>
+<tr>
+<td><strong>Savage Blade</strong></td>
+<td>Sword 240</td>
+<td><strong>Lv 75</strong></td>
+<td>Fragmentation, Scission</td>
+<td>Quest <em>Old Wounds</em>. B− only reaches 240 at 75</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Skillchains that matter</h3>
+<p>Your gun WS all have <strong>Transfixion</strong>, and Slug Shot adds Reverberation and Detonation. Checked against the skillchain table in <code>src/map/utils/battleutils.cpp</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>First WS</th>
+<th>Second WS</th>
+<th>Skillchain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Any gun WS</strong> (Transfixion)</td>
+<td>Savage Blade, Fast Blade, any <strong>Scission</strong> WS</td>
+<td><strong>Distortion</strong> (level 2, ice and water)</td>
+</tr>
+<tr>
+<td><strong>Slug Shot</strong> (Detonation)</td>
+<td>Penta Thrust, Black Halo, any <strong>Compression</strong> WS</td>
+<td><strong>Gravitation</strong> (level 2, earth and dark)</td>
+</tr>
+<tr>
+<td><strong>Any gun WS</strong> (Transfixion)</td>
+<td>Any <strong>Compression</strong> WS</td>
+<td>Compression</td>
+</tr>
+<tr>
+<td>Savage Blade, Fast Blade (<strong>Scission</strong>)</td>
+<td><strong>Slug Shot</strong></td>
+<td>Detonation</td>
+</tr>
+<tr>
+<td>Raging Rush (<strong>Induration</strong>)</td>
+<td><strong>Slug Shot</strong> or Split Shot</td>
+<td><strong>Fragmentation</strong> (level 2, wind and thunder)</td>
+</tr>
+<tr>
+<td>Savage Blade (<strong>Fragmentation</strong>)</td>
+<td><strong>Detonator</strong> (Fusion)</td>
+<td><strong>Light</strong> (level 3)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — open, don't close.</strong> Your gun WS are great openers. <strong>Slug Shot → Savage Blade = Distortion</strong>, a level 2 chain, and any WAR, PLD or RDM in a melee party has Savage Blade. At 75 with Detonator, <strong>Savage Blade → Detonator = Light</strong>.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Marksmanship B: Slug Shot at 56, Detonator at 75.</li>
+<li>Dagger B+ is your best melee skill. Evisceration at 70.</li>
+<li>Slug Shot's accuracy grows with TP, not its damage.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-5"><span class="num">CHAPTER 5</span><h2 class="ch">CORSAIR MATH (ROLLS, DICE AND CARDS)</h2></header>
+<p><em>Lucky is a number. So is bust.</em></p>
+<h3>How a Phantom Roll works</h3>
+<ol>
+<li><strong>Phantom Roll</strong> picks a number from 1 to 6 and gives that roll's value to everyone in range (8 yalms, 16 with Luzaf's Ring).</li>
+<li>For the next <strong>45 seconds</strong> you can <strong>Double-Up</strong>. It adds another 1–6 to the total. Each roll has a value for every total from 1 to 11.</li>
+<li>Go over 11 and you <strong>bust</strong>. The party loses the roll. You alone get a penalty.</li>
+<li>A roll lasts <strong>5 minutes</strong> (Winning Streak merits add 20 seconds a rank).</li>
+</ol>
+<aside class="box code">
+<p><strong>FROM THE CODE — the roll rules on Phoenix.</strong> From <code>scripts/globals/job_utils/corsair.lua</code> with the era module on top:</p>
+<ul>
+<li><strong>Two rolls</strong> at once as a main-job COR, <strong>one</strong> as a subjob. A third roll replaces your oldest.</li>
+<li><strong>Job bonus:</strong> if anyone in the party has the roll's job, everyone gets the bonus value on top. <strong>Commodore Tricorne</strong> gives a 33% chance of the bonus anyway.</li>
+<li><strong>Level scaling:</strong> if a party member is higher level than you, the roll's value is scaled down for them.</li>
+<li><strong>Bust:</strong> the bust penalty goes on the COR only, for 5 minutes (minus 10 seconds per Bust Duration merit). The party just loses the roll.</li>
+<li><strong>No 11 reset.</strong> On modern servers an 11 resets your Phantom Roll timer. Not on Phoenix.</li>
+<li><strong>No bust protection</strong> from Snake Eye. Era Snake Eye only makes your next Double-Up add exactly 1.</li>
+</ul>
+</aside>
+
+<h3>Every roll on Phoenix</h3>
+<p>The numbers in this table are the roll's value at the lucky number, the unlucky number and 11. The job bonus is added when someone in the party has that job.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Roll</th>
+<th>Lv</th>
+<th>Effect</th>
+<th>Lucky</th>
+<th>Unlucky</th>
+<th>11</th>
+<th>Job bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corsair's</strong></td>
+<td>5</td>
+<td>EXP +%</td>
+<td><strong>5</strong> → 20</td>
+<td>9 → 8</td>
+<td>24</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Ninja</strong></td>
+<td>8</td>
+<td>Evasion +</td>
+<td><strong>4</strong> → 25</td>
+<td>8 → 2</td>
+<td>30</td>
+<td>+10 (NIN)</td>
+</tr>
+<tr>
+<td><strong>Hunter's</strong></td>
+<td>11</td>
+<td>Accuracy and Ranged Accuracy +</td>
+<td><strong>4</strong> → 40</td>
+<td>8 → 5</td>
+<td>50</td>
+<td>+15 (RNG)</td>
+</tr>
+<tr>
+<td><strong>Chaos</strong></td>
+<td>14</td>
+<td>Attack and Ranged Attack +%</td>
+<td><strong>4</strong> → 25</td>
+<td>8 → 3</td>
+<td>31</td>
+<td>+10 (DRK)</td>
+</tr>
+<tr>
+<td><strong>Magus's</strong></td>
+<td>17</td>
+<td>Magic Defense +</td>
+<td><strong>2</strong> → 20</td>
+<td>6 → 3</td>
+<td>25</td>
+<td>+8 (BLU)</td>
+</tr>
+<tr>
+<td><strong>Healer's</strong> ⚑</td>
+<td>20</td>
+<td>MP recovered while resting +</td>
+<td><strong>3</strong> → 10</td>
+<td>7 → 1</td>
+<td>12</td>
+<td>+3 (WHM)</td>
+</tr>
+<tr>
+<td><strong>Drachen</strong> ⚑</td>
+<td>23</td>
+<td>Wyvern Magic Attack and Magic Accuracy +</td>
+<td><strong>3</strong> → 18</td>
+<td>7 → 2</td>
+<td>22</td>
+<td>+8 (DRG)</td>
+</tr>
+<tr>
+<td><strong>Choral</strong> ⚑</td>
+<td>26</td>
+<td>Spell interruption rate −%</td>
+<td><strong>2</strong> → 17</td>
+<td>6 → 2</td>
+<td>21</td>
+<td>+8 (BRD)</td>
+</tr>
+<tr>
+<td><strong>Monk's</strong></td>
+<td>31</td>
+<td>Subtle Blow +</td>
+<td><strong>3</strong> → 32</td>
+<td>7 → 4</td>
+<td>40</td>
+<td>+10 (MNK)</td>
+</tr>
+<tr>
+<td><strong>Beast</strong> ⚑</td>
+<td>34</td>
+<td>Pet Attack +%</td>
+<td><strong>4</strong> → 19</td>
+<td>8 → 2</td>
+<td>23</td>
+<td>+8 (BST)</td>
+</tr>
+<tr>
+<td><strong>Samurai</strong></td>
+<td>37</td>
+<td>Store TP +</td>
+<td><strong>2</strong> → 32</td>
+<td>6 → 4</td>
+<td>40</td>
+<td>+10 (SAM)</td>
+</tr>
+<tr>
+<td><strong>Evoker's</strong></td>
+<td>40</td>
+<td>Refresh (MP per tick)</td>
+<td><strong>5</strong> → 3</td>
+<td>9 → 1</td>
+<td>4</td>
+<td>+1 (SMN)</td>
+</tr>
+<tr>
+<td><strong>Rogue's</strong></td>
+<td>43</td>
+<td>Critical hit rate +%</td>
+<td><strong>5</strong> → 12</td>
+<td>9 → 1</td>
+<td>19</td>
+<td>+6 (THF)</td>
+</tr>
+<tr>
+<td><strong>Warlock's</strong> ⚑</td>
+<td>46</td>
+<td>Magic Accuracy +</td>
+<td><strong>4</strong> → 10</td>
+<td>8 → 1</td>
+<td>12</td>
+<td>+4 (RDM)</td>
+</tr>
+<tr>
+<td><strong>Fighter's</strong></td>
+<td>49</td>
+<td>Double Attack +%</td>
+<td><strong>5</strong> → 12</td>
+<td>9 → 1</td>
+<td>18</td>
+<td>+6 (WAR)</td>
+</tr>
+<tr>
+<td><strong>Puppet</strong> ⚑</td>
+<td>52</td>
+<td>Automaton Accuracy and Ranged Accuracy +</td>
+<td><strong>4</strong> → 40</td>
+<td>8 → 5</td>
+<td>50</td>
+<td>+15 (PUP)</td>
+</tr>
+<tr>
+<td><strong>Gallant's</strong> ⚑</td>
+<td>55</td>
+<td>Reflects % of physical damage taken</td>
+<td><strong>3</strong> → 15</td>
+<td>7 → 3</td>
+<td>20</td>
+<td>+10 (PLD)</td>
+</tr>
+<tr>
+<td><strong>Wizard's</strong></td>
+<td>58</td>
+<td>Magic Attack Bonus +</td>
+<td><strong>5</strong> → 10</td>
+<td>9 → 1</td>
+<td>12</td>
+<td>+4 (BLM)</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚑ = Phoenix's era module changes this roll from the modern version. Healer's, Drachen, Choral, Beast, Warlock's, Puppet and Gallant's work the old way.</p>
+<figure class="curechart rolls"><svg viewBox="0 0 746 484" role="img" aria-label="Value of every Phantom Roll at totals 1 to 11, lucky and unlucky numbers marked"><text class="ct" x="138.0" y="34" text-anchor="middle">1</text><text class="ct" x="194.0" y="34" text-anchor="middle">2</text><text class="ct" x="250.0" y="34" text-anchor="middle">3</text><text class="ct" x="306.0" y="34" text-anchor="middle">4</text><text class="ct" x="362.0" y="34" text-anchor="middle">5</text><text class="ct" x="418.0" y="34" text-anchor="middle">6</text><text class="ct" x="474.0" y="34" text-anchor="middle">7</text><text class="ct" x="530.0" y="34" text-anchor="middle">8</text><text class="ct" x="586.0" y="34" text-anchor="middle">9</text><text class="ct" x="642.0" y="34" text-anchor="middle">10</text><text class="ct" x="698.0" y="34" text-anchor="middle">11</text><text class="cl" x="102" y="59" text-anchor="end">Corsair's</text><rect x="112" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="138.0" y="59" text-anchor="middle">10</text><rect x="168" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.48"/><text class="cv" x="194.0" y="59" text-anchor="middle">11</text><rect x="224" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.48"/><text class="cv" x="250.0" y="59" text-anchor="middle">11</text><rect x="280" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="306.0" y="59" text-anchor="middle">12</text><rect x="336" y="46" width="52" height="18" fill="#d9a521" fill-opacity="0.77" stroke="#1d2333" stroke-width="2"/><text class="cv" x="362.0" y="59" text-anchor="middle">20</text><rect x="392" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.54"/><text class="cv" x="418.0" y="59" text-anchor="middle">13</text><rect x="448" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.61"/><text class="cv" x="474.0" y="59" text-anchor="middle">15</text><rect x="504" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.64"/><text class="cv" x="530.0" y="59" text-anchor="middle">16</text><rect x="560" y="46" width="52" height="18" fill="#b3202f" fill-opacity="0.38" stroke="#1d2333" stroke-width="2"/><text class="cv" x="586.0" y="59" text-anchor="middle">8</text><rect x="616" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.67"/><text class="cv" x="642.0" y="59" text-anchor="middle">17</text><rect x="672" y="46" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="59" text-anchor="middle">24</text><text class="cl" x="102" y="81" text-anchor="end">Ninja</text><rect x="112" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.22"/><text class="cv" x="138.0" y="81" text-anchor="middle">4</text><rect x="168" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="194.0" y="81" text-anchor="middle">6</text><rect x="224" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.33"/><text class="cv" x="250.0" y="81" text-anchor="middle">8</text><rect x="280" y="68" width="52" height="18" fill="#d9a521" fill-opacity="0.77" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="81" text-anchor="middle">25</text><rect x="336" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="362.0" y="81" text-anchor="middle">10</text><rect x="392" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="81" text-anchor="middle">12</text><rect x="448" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.48"/><text class="cv" x="474.0" y="81" text-anchor="middle">14</text><rect x="504" y="68" width="52" height="18" fill="#b3202f" fill-opacity="0.17" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="81" text-anchor="middle">2</text><rect x="560" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.56"/><text class="cv" x="586.0" y="81" text-anchor="middle">17</text><rect x="616" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.64"/><text class="cv" x="642.0" y="81" text-anchor="middle">20</text><rect x="672" y="68" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="81" text-anchor="middle">30</text><text class="cl" x="102" y="103" text-anchor="end">Hunter's</text><rect x="112" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="103" text-anchor="middle">10</text><rect x="168" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="103" text-anchor="middle">13</text><rect x="224" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="250.0" y="103" text-anchor="middle">15</text><rect x="280" y="90" width="52" height="18" fill="#d9a521" fill-opacity="0.74" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="103" text-anchor="middle">40</text><rect x="336" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.40"/><text class="cv" x="362.0" y="103" text-anchor="middle">18</text><rect x="392" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="103" text-anchor="middle">20</text><rect x="448" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="474.0" y="103" text-anchor="middle">25</text><rect x="504" y="90" width="52" height="18" fill="#b3202f" fill-opacity="0.20" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="103" text-anchor="middle">5</text><rect x="560" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.56"/><text class="cv" x="586.0" y="103" text-anchor="middle">28</text><rect x="616" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="103" text-anchor="middle">30</text><rect x="672" y="90" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="103" text-anchor="middle">50</text><text class="cl" x="102" y="125" text-anchor="end">Chaos</text><rect x="112" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.27"/><text class="cv" x="138.0" y="125" text-anchor="middle">6</text><rect x="168" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="125" text-anchor="middle">8</text><rect x="224" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="250.0" y="125" text-anchor="middle">9</text><rect x="280" y="112" width="52" height="18" fill="#d9a521" fill-opacity="0.75" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="125" text-anchor="middle">25</text><rect x="336" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.40"/><text class="cv" x="362.0" y="125" text-anchor="middle">11</text><rect x="392" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="418.0" y="125" text-anchor="middle">13</text><rect x="448" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.52"/><text class="cv" x="474.0" y="125" text-anchor="middle">16</text><rect x="504" y="112" width="52" height="18" fill="#b3202f" fill-opacity="0.20" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="125" text-anchor="middle">3</text><rect x="560" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.55"/><text class="cv" x="586.0" y="125" text-anchor="middle">17</text><rect x="616" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.60"/><text class="cv" x="642.0" y="125" text-anchor="middle">19</text><rect x="672" y="112" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="125" text-anchor="middle">31</text><text class="cl" x="102" y="147" text-anchor="end">Magus's</text><rect x="112" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="147" text-anchor="middle">5</text><rect x="168" y="134" width="52" height="18" fill="#d9a521" fill-opacity="0.74" stroke="#1d2333" stroke-width="2"/><text class="cv" x="194.0" y="147" text-anchor="middle">20</text><rect x="224" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.31"/><text class="cv" x="250.0" y="147" text-anchor="middle">6</text><rect x="280" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.37"/><text class="cv" x="306.0" y="147" text-anchor="middle">8</text><rect x="336" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.40"/><text class="cv" x="362.0" y="147" text-anchor="middle">9</text><rect x="392" y="134" width="52" height="18" fill="#b3202f" fill-opacity="0.21" stroke="#1d2333" stroke-width="2"/><text class="cv" x="418.0" y="147" text-anchor="middle">3</text><rect x="448" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="474.0" y="147" text-anchor="middle">10</text><rect x="504" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.53"/><text class="cv" x="530.0" y="147" text-anchor="middle">13</text><rect x="560" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.56"/><text class="cv" x="586.0" y="147" text-anchor="middle">14</text><rect x="616" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="147" text-anchor="middle">15</text><rect x="672" y="134" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="147" text-anchor="middle">25</text><text class="cl" x="102" y="169" text-anchor="end">Healer's</text><rect x="112" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.25"/><text class="cv" x="138.0" y="169" text-anchor="middle">2</text><rect x="168" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.31"/><text class="cv" x="194.0" y="169" text-anchor="middle">3</text><rect x="224" y="156" width="52" height="18" fill="#d9a521" fill-opacity="0.77" stroke="#1d2333" stroke-width="2"/><text class="cv" x="250.0" y="169" text-anchor="middle">10</text><rect x="280" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="306.0" y="169" text-anchor="middle">4</text><rect x="336" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="362.0" y="169" text-anchor="middle">4</text><rect x="392" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="418.0" y="169" text-anchor="middle">5</text><rect x="448" y="156" width="52" height="18" fill="#b3202f" fill-opacity="0.18" stroke="#1d2333" stroke-width="2"/><text class="cv" x="474.0" y="169" text-anchor="middle">1</text><rect x="504" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="530.0" y="169" text-anchor="middle">6</text><rect x="560" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="586.0" y="169" text-anchor="middle">7</text><rect x="616" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="642.0" y="169" text-anchor="middle">7</text><rect x="672" y="156" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="169" text-anchor="middle">12</text><text class="cl" x="102" y="191" text-anchor="end">Drachen</text><rect x="112" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.26"/><text class="cv" x="138.0" y="191" text-anchor="middle">4</text><rect x="168" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.30"/><text class="cv" x="194.0" y="191" text-anchor="middle">5</text><rect x="224" y="178" width="52" height="18" fill="#d9a521" fill-opacity="0.76" stroke="#1d2333" stroke-width="2"/><text class="cv" x="250.0" y="191" text-anchor="middle">18</text><rect x="280" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.37"/><text class="cv" x="306.0" y="191" text-anchor="middle">7</text><rect x="336" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.44"/><text class="cv" x="362.0" y="191" text-anchor="middle">9</text><rect x="392" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.47"/><text class="cv" x="418.0" y="191" text-anchor="middle">10</text><rect x="448" y="178" width="52" height="18" fill="#b3202f" fill-opacity="0.19" stroke="#1d2333" stroke-width="2"/><text class="cv" x="474.0" y="191" text-anchor="middle">2</text><rect x="504" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="530.0" y="191" text-anchor="middle">11</text><rect x="560" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.58"/><text class="cv" x="586.0" y="191" text-anchor="middle">13</text><rect x="616" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.65"/><text class="cv" x="642.0" y="191" text-anchor="middle">15</text><rect x="672" y="178" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="191" text-anchor="middle">22</text><text class="cl" x="102" y="213" text-anchor="end">Choral</text><rect x="112" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.27"/><text class="cv" x="138.0" y="213" text-anchor="middle">4</text><rect x="168" y="200" width="52" height="18" fill="#d9a521" fill-opacity="0.75" stroke="#1d2333" stroke-width="2"/><text class="cv" x="194.0" y="213" text-anchor="middle">17</text><rect x="224" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.31"/><text class="cv" x="250.0" y="213" text-anchor="middle">5</text><rect x="280" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.34"/><text class="cv" x="306.0" y="213" text-anchor="middle">6</text><rect x="336" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="362.0" y="213" text-anchor="middle">7</text><rect x="392" y="200" width="52" height="18" fill="#b3202f" fill-opacity="0.19" stroke="#1d2333" stroke-width="2"/><text class="cv" x="418.0" y="213" text-anchor="middle">2</text><rect x="448" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.42"/><text class="cv" x="474.0" y="213" text-anchor="middle">8</text><rect x="504" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.49"/><text class="cv" x="530.0" y="213" text-anchor="middle">10</text><rect x="560" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.53"/><text class="cv" x="586.0" y="213" text-anchor="middle">11</text><rect x="616" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="642.0" y="213" text-anchor="middle">12</text><rect x="672" y="200" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="213" text-anchor="middle">21</text><text class="cl" x="102" y="235" text-anchor="end">Monk's</text><rect x="112" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="235" text-anchor="middle">8</text><rect x="168" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="235" text-anchor="middle">10</text><rect x="224" y="222" width="52" height="18" fill="#d9a521" fill-opacity="0.74" stroke="#1d2333" stroke-width="2"/><text class="cv" x="250.0" y="235" text-anchor="middle">32</text><rect x="280" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="306.0" y="235" text-anchor="middle">12</text><rect x="336" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.39"/><text class="cv" x="362.0" y="235" text-anchor="middle">14</text><rect x="392" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="235" text-anchor="middle">16</text><rect x="448" y="222" width="52" height="18" fill="#b3202f" fill-opacity="0.20" stroke="#1d2333" stroke-width="2"/><text class="cv" x="474.0" y="235" text-anchor="middle">4</text><rect x="504" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="530.0" y="235" text-anchor="middle">20</text><rect x="560" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.55"/><text class="cv" x="586.0" y="235" text-anchor="middle">22</text><rect x="616" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="235" text-anchor="middle">24</text><rect x="672" y="222" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="235" text-anchor="middle">40</text><text class="cl" x="102" y="257" text-anchor="end">Beast</text><rect x="112" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.29"/><text class="cv" x="138.0" y="257" text-anchor="middle">5</text><rect x="168" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="257" text-anchor="middle">6</text><rect x="224" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.36"/><text class="cv" x="250.0" y="257" text-anchor="middle">7</text><rect x="280" y="244" width="52" height="18" fill="#d9a521" fill-opacity="0.76" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="257" text-anchor="middle">19</text><rect x="336" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.39"/><text class="cv" x="362.0" y="257" text-anchor="middle">8</text><rect x="392" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="257" text-anchor="middle">9</text><rect x="448" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.53"/><text class="cv" x="474.0" y="257" text-anchor="middle">12</text><rect x="504" y="244" width="52" height="18" fill="#b3202f" fill-opacity="0.19" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="257" text-anchor="middle">2</text><rect x="560" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.56"/><text class="cv" x="586.0" y="257" text-anchor="middle">13</text><rect x="616" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="257" text-anchor="middle">14</text><rect x="672" y="244" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="257" text-anchor="middle">23</text><text class="cl" x="102" y="279" text-anchor="end">Samurai</text><rect x="112" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="279" text-anchor="middle">8</text><rect x="168" y="266" width="52" height="18" fill="#d9a521" fill-opacity="0.74" stroke="#1d2333" stroke-width="2"/><text class="cv" x="194.0" y="279" text-anchor="middle">32</text><rect x="224" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="250.0" y="279" text-anchor="middle">10</text><rect x="280" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="306.0" y="279" text-anchor="middle">12</text><rect x="336" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.39"/><text class="cv" x="362.0" y="279" text-anchor="middle">14</text><rect x="392" y="266" width="52" height="18" fill="#b3202f" fill-opacity="0.20" stroke="#1d2333" stroke-width="2"/><text class="cv" x="418.0" y="279" text-anchor="middle">4</text><rect x="448" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="474.0" y="279" text-anchor="middle">16</text><rect x="504" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="530.0" y="279" text-anchor="middle">20</text><rect x="560" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.55"/><text class="cv" x="586.0" y="279" text-anchor="middle">22</text><rect x="616" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="279" text-anchor="middle">24</text><rect x="672" y="266" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="279" text-anchor="middle">40</text><text class="cl" x="102" y="301" text-anchor="end">Evoker's</text><rect x="112" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="138.0" y="301" text-anchor="middle">1</text><rect x="168" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="301" text-anchor="middle">1</text><rect x="224" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="250.0" y="301" text-anchor="middle">1</text><rect x="280" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="306.0" y="301" text-anchor="middle">1</text><rect x="336" y="288" width="52" height="18" fill="#d9a521" fill-opacity="0.70" stroke="#1d2333" stroke-width="2"/><text class="cv" x="362.0" y="301" text-anchor="middle">3</text><rect x="392" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="418.0" y="301" text-anchor="middle">2</text><rect x="448" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="474.0" y="301" text-anchor="middle">2</text><rect x="504" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="530.0" y="301" text-anchor="middle">2</text><rect x="560" y="288" width="52" height="18" fill="#b3202f" fill-opacity="0.32" stroke="#1d2333" stroke-width="2"/><text class="cv" x="586.0" y="301" text-anchor="middle">1</text><rect x="616" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.70"/><text class="cv" x="642.0" y="301" text-anchor="middle">3</text><rect x="672" y="288" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="301" text-anchor="middle">4</text><text class="cl" x="102" y="323" text-anchor="end">Rogue's</text><rect x="112" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.20"/><text class="cv" x="138.0" y="323" text-anchor="middle">2</text><rect x="168" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.20"/><text class="cv" x="194.0" y="323" text-anchor="middle">2</text><rect x="224" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.24"/><text class="cv" x="250.0" y="323" text-anchor="middle">3</text><rect x="280" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="306.0" y="323" text-anchor="middle">4</text><rect x="336" y="310" width="52" height="18" fill="#d9a521" fill-opacity="0.61" stroke="#1d2333" stroke-width="2"/><text class="cv" x="362.0" y="323" text-anchor="middle">12</text><rect x="392" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.33"/><text class="cv" x="418.0" y="323" text-anchor="middle">5</text><rect x="448" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.37"/><text class="cv" x="474.0" y="323" text-anchor="middle">6</text><rect x="504" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.37"/><text class="cv" x="530.0" y="323" text-anchor="middle">6</text><rect x="560" y="310" width="52" height="18" fill="#b3202f" fill-opacity="0.16" stroke="#1d2333" stroke-width="2"/><text class="cv" x="586.0" y="323" text-anchor="middle">1</text><rect x="616" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="642.0" y="323" text-anchor="middle">8</text><rect x="672" y="310" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="323" text-anchor="middle">19</text><text class="cl" x="102" y="345" text-anchor="end">Warlock's</text><rect x="112" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.25"/><text class="cv" x="138.0" y="345" text-anchor="middle">2</text><rect x="168" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.31"/><text class="cv" x="194.0" y="345" text-anchor="middle">3</text><rect x="224" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="250.0" y="345" text-anchor="middle">4</text><rect x="280" y="332" width="52" height="18" fill="#d9a521" fill-opacity="0.77" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="345" text-anchor="middle">10</text><rect x="336" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="362.0" y="345" text-anchor="middle">4</text><rect x="392" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="418.0" y="345" text-anchor="middle">5</text><rect x="448" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="474.0" y="345" text-anchor="middle">6</text><rect x="504" y="332" width="52" height="18" fill="#b3202f" fill-opacity="0.18" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="345" text-anchor="middle">1</text><rect x="560" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="586.0" y="345" text-anchor="middle">7</text><rect x="616" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="642.0" y="345" text-anchor="middle">7</text><rect x="672" y="332" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="345" text-anchor="middle">12</text><text class="cl" x="102" y="367" text-anchor="end">Fighter's</text><rect x="112" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.21"/><text class="cv" x="138.0" y="367" text-anchor="middle">2</text><rect x="168" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.21"/><text class="cv" x="194.0" y="367" text-anchor="middle">2</text><rect x="224" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.25"/><text class="cv" x="250.0" y="367" text-anchor="middle">3</text><rect x="280" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.29"/><text class="cv" x="306.0" y="367" text-anchor="middle">4</text><rect x="336" y="354" width="52" height="18" fill="#d9a521" fill-opacity="0.64" stroke="#1d2333" stroke-width="2"/><text class="cv" x="362.0" y="367" text-anchor="middle">12</text><rect x="392" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.34"/><text class="cv" x="418.0" y="367" text-anchor="middle">5</text><rect x="448" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="474.0" y="367" text-anchor="middle">6</text><rect x="504" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.42"/><text class="cv" x="530.0" y="367" text-anchor="middle">7</text><rect x="560" y="354" width="52" height="18" fill="#b3202f" fill-opacity="0.16" stroke="#1d2333" stroke-width="2"/><text class="cv" x="586.0" y="367" text-anchor="middle">1</text><rect x="616" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="642.0" y="367" text-anchor="middle">9</text><rect x="672" y="354" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="367" text-anchor="middle">18</text><text class="cl" x="102" y="389" text-anchor="end">Puppet</text><rect x="112" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="389" text-anchor="middle">10</text><rect x="168" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="389" text-anchor="middle">13</text><rect x="224" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="250.0" y="389" text-anchor="middle">15</text><rect x="280" y="376" width="52" height="18" fill="#d9a521" fill-opacity="0.74" stroke="#1d2333" stroke-width="2"/><text class="cv" x="306.0" y="389" text-anchor="middle">40</text><rect x="336" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.40"/><text class="cv" x="362.0" y="389" text-anchor="middle">18</text><rect x="392" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="389" text-anchor="middle">20</text><rect x="448" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="474.0" y="389" text-anchor="middle">25</text><rect x="504" y="376" width="52" height="18" fill="#b3202f" fill-opacity="0.20" stroke="#1d2333" stroke-width="2"/><text class="cv" x="530.0" y="389" text-anchor="middle">5</text><rect x="560" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.56"/><text class="cv" x="586.0" y="389" text-anchor="middle">28</text><rect x="616" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="389" text-anchor="middle">30</text><rect x="672" y="376" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="389" text-anchor="middle">50</text><text class="cl" x="102" y="411" text-anchor="end">Gallant's</text><rect x="112" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.28"/><text class="cv" x="138.0" y="411" text-anchor="middle">4</text><rect x="168" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.32"/><text class="cv" x="194.0" y="411" text-anchor="middle">5</text><rect x="224" y="398" width="52" height="18" fill="#d9a521" fill-opacity="0.71" stroke="#1d2333" stroke-width="2"/><text class="cv" x="250.0" y="411" text-anchor="middle">15</text><rect x="280" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.35"/><text class="cv" x="306.0" y="411" text-anchor="middle">6</text><rect x="336" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.39"/><text class="cv" x="362.0" y="411" text-anchor="middle">7</text><rect x="392" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.43"/><text class="cv" x="418.0" y="411" text-anchor="middle">8</text><rect x="448" y="398" width="52" height="18" fill="#b3202f" fill-opacity="0.24" stroke="#1d2333" stroke-width="2"/><text class="cv" x="474.0" y="411" text-anchor="middle">3</text><rect x="504" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.47"/><text class="cv" x="530.0" y="411" text-anchor="middle">9</text><rect x="560" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="586.0" y="411" text-anchor="middle">10</text><rect x="616" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.59"/><text class="cv" x="642.0" y="411" text-anchor="middle">12</text><rect x="672" y="398" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="411" text-anchor="middle">20</text><text class="cl" x="102" y="433" text-anchor="end">Wizard's</text><rect x="112" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.25"/><text class="cv" x="138.0" y="433" text-anchor="middle">2</text><rect x="168" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.31"/><text class="cv" x="194.0" y="433" text-anchor="middle">3</text><rect x="224" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="250.0" y="433" text-anchor="middle">4</text><rect x="280" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.38"/><text class="cv" x="306.0" y="433" text-anchor="middle">4</text><rect x="336" y="420" width="52" height="18" fill="#d9a521" fill-opacity="0.77" stroke="#1d2333" stroke-width="2"/><text class="cv" x="362.0" y="433" text-anchor="middle">10</text><rect x="392" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.45"/><text class="cv" x="418.0" y="433" text-anchor="middle">5</text><rect x="448" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.51"/><text class="cv" x="474.0" y="433" text-anchor="middle">6</text><rect x="504" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="530.0" y="433" text-anchor="middle">7</text><rect x="560" y="420" width="52" height="18" fill="#b3202f" fill-opacity="0.18" stroke="#1d2333" stroke-width="2"/><text class="cv" x="586.0" y="433" text-anchor="middle">1</text><rect x="616" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.57"/><text class="cv" x="642.0" y="433" text-anchor="middle">7</text><rect x="672" y="420" width="52" height="18" fill="#1d5fb8" fill-opacity="0.90"/><text class="cv" x="698.0" y="433" text-anchor="middle">12</text><rect x="110" y="454" width="14" height="12" fill="#d9a521"/><text class="ct" x="130" y="464">lucky number</text><rect x="240" y="454" width="14" height="12" fill="#b3202f"/><text class="ct" x="260" y="464">unlucky number</text><rect x="380" y="454" width="14" height="12" fill="#1d5fb8" fill-opacity=".6"/><text class="ct" x="400" y="464">darker = closer to the roll's best value</text></svg><figcaption>Every roll's value at totals 1 to 11, from <code>scripts/globals/job_utils/corsair.lua</code> with Phoenix's era overrides. The job bonus (Chapter 5 table) is added on top. Lucky is always the best value below 11; unlucky is always the worst.</figcaption></figure>
+
+<aside class="box tip">
+<p><strong>PRO TIP — the rolls you'll actually use.</strong></p>
+<ul>
+<li><strong>Melee party:</strong> Chaos + Fighter's (or Samurai for TP). Add Rogue's if your melee crit a lot.</li>
+<li><strong>Ranged party (RNG, COR):</strong> Hunter's + Chaos. Chaos boosts Ranged Attack too.</li>
+<li><strong>Magic burst party:</strong> Wizard's + Warlock's. Evoker's if your mages are short of MP.</li>
+<li><strong>Leveling:</strong> Corsair's Roll is free EXP. A lucky 5 is +20% EXP for everyone.</li>
+<li><strong>Tank in trouble:</strong> Ninja Roll for evasion tanks, Magus's for magic-heavy mobs.</li>
+</ul>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — Healer's Roll on Phoenix is not a cure roll.</strong> Modern Healer's Roll raises Cure potency received. The era version raises <strong>MP recovered while resting</strong>. Use it on a downtime-heavy party, not to help the healer.</p>
+</aside>
+
+<h3>When to Double-Up</h3>
+<p>Each Double-Up adds 1–6. Your chance to bust depends on your total:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Your total</th>
+<th>Bust chance on Double-Up</th>
+<th>Rule of thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>0%</td>
+<td><strong>Always Double-Up</strong>, unless you're on the lucky number</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1 in 6 (17%)</td>
+<td>Double-Up</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2 in 6 (33%)</td>
+<td>Double-Up if you're on the unlucky number or the value is bad</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3 in 6 (50%)</td>
+<td>Stop, unless 8 is your unlucky number</td>
+</tr>
+<tr>
+<td>9</td>
+<td>4 in 6 (67%)</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5 in 6 (83%)</td>
+<td>Stop. Or <strong>Snake Eye</strong> for a guaranteed 11</td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>Done. The best value the roll has</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — what Snake Eye is for on Phoenix.</strong> It makes your next Double-Up add exactly 1. Use it in two spots: on a <strong>10</strong> for a free 11, and <strong>one below the lucky number</strong> (a 3 on Chaos becomes a lucky 4). It doesn't stop a bust any other way.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — Fold saves a bad roll.</strong> If you bust, Fold removes the bust so you're not stuck with the penalty. If you've got an unlucky roll and don't want to risk Double-Up, Fold it and roll again after the recast.</p>
+</aside>
+
+<h3>Quick Draw</h3>
+<p>At 40 you get eight elemental shots. Each one needs a <strong>card</strong> of its element (48 gil at Jajaroon in Nashmau) or a <strong>Trump Card</strong>.</p>
+<aside class="box code">
+<p><strong>FROM THE CODE — Quick Draw damage.</strong> <code>scripts/globals/job_utils/corsair.lua</code>: damage = <strong>2 × (your gun's DMG + your bullet's DMG) + Quick Draw damage gear</strong>. Then Magic Attack Bonus, day and weather, the mob's elemental resistance, and an elemental staff's bonus if you have one in your main hand. Accuracy is a magic accuracy check of your <strong>AGI against the mob's AGI</strong>, plus Marksmanship skill, plus 75, plus merits and gear. On Phoenix you get <strong>no TP</strong> and <strong>no skill-ups</strong> from it.</p>
+</aside>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Shot</th>
+<th>Damage</th>
+<th>Extra effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fire Shot</td>
+<td>Fire</td>
+<td>Burn +2 DoT (cap 8)</td>
+</tr>
+<tr>
+<td>Ice Shot</td>
+<td>Ice</td>
+<td>Frost +2 DoT, Paralyze stronger</td>
+</tr>
+<tr>
+<td>Wind Shot</td>
+<td>Wind</td>
+<td>Choke +2 DoT</td>
+</tr>
+<tr>
+<td>Earth Shot</td>
+<td>Earth</td>
+<td>Rasp +2 DoT, Slow stronger</td>
+</tr>
+<tr>
+<td>Thunder Shot</td>
+<td>Thunder</td>
+<td>Shock +2 DoT</td>
+</tr>
+<tr>
+<td>Water Shot</td>
+<td>Water</td>
+<td>Drown +2 DoT</td>
+</tr>
+<tr>
+<td><strong>Light Shot</strong></td>
+<td>—</td>
+<td><strong>Sleep</strong> (up to 90 seconds by resist), and boosts Dia by 5% Defense Down</td>
+</tr>
+<tr>
+<td><strong>Dark Shot</strong></td>
+<td>—</td>
+<td><strong>Dispel</strong> one effect, and boosts Bio by 5% Attack Down and Blind</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — Light Shot is your best Quick Draw.</strong> Sleep at range from a job with no MP. When an add links, Light Shot it and keep rolling. <strong>Dark Shot</strong> removes one of the mob's buffs, such as Blaze Spikes or Stoneskin.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — big gun for Quick Draw.</strong> Because Quick Draw doubles your gun's damage, the <strong>Corsair's Gun</strong> (DMG 41) with <strong>Steel Bullets</strong> (DMG 70) gives 222 base before MAB. A Hexagun with Iron Bullets gives 170. Swap guns for Quick Draw only if you won't shoot again soon, since a gun swap costs your TP.</p>
+</aside>
+
+<h3>Random Deal</h3>
+<p>Every 20 minutes, Random Deal picks <strong>one ability for each party member</strong> and resets its timer.</p>
+<aside class="box code">
+<p><strong>FROM THE CODE — what Random Deal can pick.</strong> <code>src/map/utils/battleutils.cpp</code>: it never resets 2-hours or Random Deal itself. <strong>Without</strong> the Loaded Deck merit it can pick an ability that isn't on cooldown, which wastes it. <strong>With</strong> Loaded Deck it only picks abilities that are on cooldown. Commodore Frac (Random Deal +5) gives a chance to reset two abilities instead of one.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — when to Random Deal.</strong> Right after the party's big buttons go down: after the WAR's Berserk, the THF's Sneak Attack and Trick Attack, or your own Snake Eye and Fold. In an emergency, after the PLD's Sentinel or the WHM's Divine Seal.</p>
+</aside>
+
+<h3>Wild Card</h3>
+<p>Your 2-hour rolls a die. Every result resets the party's normal abilities (not 2-hours).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Extra effect on top</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Abilities reset only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TP set to 100%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TP set to 300%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Other party members' 2-hours reset, MP raised to 50%</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Other party members' 2-hours reset, MP fully restored</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Your own 2-hour is never reset.</p>
+<aside class="box chal">
+<p><strong>GAMBLER'S CHALLENGE — the double 2-hour.</strong> In an endgame fight, have the whole party use their 2-hours, then Wild Card. A 5 or 6 gives everyone a second 2-hour. Two Benedictions, two Manafonts, two Mighty Strikes. It works one time in three.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box recap">
+<p><strong>CHAPTER RECAP</strong></p>
+<ul>
+<li>Roll, Double-Up until 6, stop on lucky, stop at 8 or above.</li>
+<li>Light Shot sleeps. Dark Shot dispels. Big gun, big Quick Draw.</li>
+<li>Random Deal after the party's best abilities are used, and take Loaded Deck.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-6"><span class="num">CHAPTER 6</span><h2 class="ch">THE ROAD TO 75 (LEVELING WALKTHROUGH)</h2></header>
+<p><em>The same camps as everyone. You're the one who makes them faster.</em></p>
+<h2>THE GUNNER'S REPORT</h2>
+<p>For every classic camp in the project's leveling-camps guide, this table shows how the main mobs take your gun and sword, which Quick Draw element they're weakest to, whether Light Shot's sleep lands, and which TP moves to watch for. Read from Phoenix's mob data (<code>data/ecosystems.yaml</code>, zone <code>mobs.yaml</code> files and the mob skill lists). "—" means normal damage. <strong>✓</strong> = sleep lands normally, <strong>½</strong> = the mob resists sleep.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Camp</th>
+<th>Mob</th>
+<th>Family</th>
+<th>Gun</th>
+<th>Sword</th>
+<th>Quick Draw weak to</th>
+<th>Sleep</th>
+<th>Watch for (TP moves)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Hill Lizard</td>
+<td>lizard</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Wind</td>
+<td>✓</td>
+<td>Petrify (Baleful Gaze); Silence (Brain Crush); Stun (Tail Blow)</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Damselfly</td>
+<td>fly</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Brutal Sheep</td>
+<td>sheep</td>
+<td>—</td>
+<td>—</td>
+<td>Thunder, Water</td>
+<td>✓</td>
+<td>Sleep (Sheep Song (AoE))</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Snipper</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Beach Pugil</td>
+<td>pugil</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Valkurm Dunes</td>
+<td>Thread Leech</td>
+<td>leech</td>
+<td>—</td>
+<td>—</td>
+<td>Fire, Ice</td>
+<td>✓</td>
+<td>Stun (Suction)</td>
+</tr>
+<tr>
+<td>13-16</td>
+<td>Buburimu Peninsula</td>
+<td>Carnivorous Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14-21</td>
+<td>Korroloka / Qufim worms</td>
+<td>Land Worm</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>Silence (Sound Vacuum)</td>
+</tr>
+<tr>
+<td>18-21</td>
+<td>Sauromugue Champaign</td>
+<td>Diving Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Land Worm</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>Silence (Sound Vacuum)</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Clipper</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19-24</td>
+<td>Qufim Island</td>
+<td>Greater Pugil</td>
+<td>pugil</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20-25</td>
+<td>Yhoator Jungle</td>
+<td>Yhoator Mandragora</td>
+<td>mandragora</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Fire, Ice, Thunder, Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24-27</td>
+<td>Yuhtunga Jungle</td>
+<td>Yuhtunga Mandragora</td>
+<td>mandragora</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Fire, Ice, Thunder, Wind</td>
+<td>✓</td>
+<td>Sleep (Dream Flower (AoE))</td>
+</tr>
+<tr>
+<td>24-27</td>
+<td>Yuhtunga Jungle</td>
+<td>Goblin Smithy</td>
+<td>goblin</td>
+<td>—</td>
+<td>—</td>
+<td>Earth, Fire, Ice, Thunder, Water, Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Catoblepas</td>
+<td>dhalmel</td>
+<td>—</td>
+<td>—</td>
+<td>Thunder, Wind</td>
+<td>✓</td>
+<td>Silence (Cold Stare (AoE))</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Eft</td>
+<td>eft</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>Dispel (Geist Wall (AoE)); Stun (Numbing Noise (AoE))</td>
+</tr>
+<tr>
+<td>27-30</td>
+<td>Bibiki Bay</td>
+<td>Raven</td>
+<td>bird</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>Stun (Damnation Dive (AoE))</td>
+</tr>
+<tr>
+<td>30-35</td>
+<td>Eastern Altepa</td>
+<td>Sand Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Fortalice Bats</td>
+<td>flock bat</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Citadel Bats</td>
+<td>flock bat</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-36</td>
+<td>Garlaige Citadel</td>
+<td>Warden Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>33-37</td>
+<td>Eldieme Necropolis</td>
+<td>Gazer</td>
+<td>hecteyes</td>
+<td>—</td>
+<td>—</td>
+<td>Earth, Fire, Ice, Thunder, Water, Wind</td>
+<td>✓</td>
+<td>Paralyze (Hex Eye (AoE))</td>
+</tr>
+<tr>
+<td>34-44</td>
+<td>Attohwa Chasm</td>
+<td>Ogrefly</td>
+<td>fly</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>34-44</td>
+<td>Attohwa Chasm</td>
+<td>Master Coeurl</td>
+<td>coeurl</td>
+<td>—</td>
+<td>—</td>
+<td>Earth</td>
+<td>✓</td>
+<td>Paralyze (Blaster); Silence (Chaotic Eye)</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Worker Crawler CN</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Nest Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Rumble Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>35-48</td>
+<td>Crawlers' Nest</td>
+<td>Soldier Crawler</td>
+<td>crawler</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>38-41</td>
+<td>Gustav Tunnel</td>
+<td>Hawker</td>
+<td>fly</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Helm Beetle</td>
+<td>beetle</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Antican Hastatus</td>
+<td>antica</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>Petrify (Sand Trap (AoE)); Silence (Jamming Wave (AoE))</td>
+</tr>
+<tr>
+<td>48-51</td>
+<td>Quicksand Caves</td>
+<td>Antican Princeps</td>
+<td>antica</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>Petrify (Sand Trap (AoE)); Silence (Jamming Wave (AoE))</td>
+</tr>
+<tr>
+<td>52-55</td>
+<td>Kuftal Tunnel</td>
+<td>Robber Crab</td>
+<td>crab</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-58</td>
+<td>Wajaom Woodlands</td>
+<td>Lesser Colibri</td>
+<td>colibri</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-60</td>
+<td>Bhaflau Thickets</td>
+<td>Aht Urhgan Attercop</td>
+<td>spider</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>54-60</td>
+<td>Bhaflau Thickets</td>
+<td>Lesser Colibri</td>
+<td>colibri</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>55-60</td>
+<td>Caedarva Mire</td>
+<td>Marsh Murre</td>
+<td>bird</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60-65</td>
+<td>Kuftal Tunnel</td>
+<td>Sand Lizard</td>
+<td>lizard</td>
+<td>—</td>
+<td>—</td>
+<td>Ice, Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60-65</td>
+<td>Kuftal Tunnel</td>
+<td>Kuftal Digger</td>
+<td>worm</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Puk M</td>
+<td>puk</td>
+<td>×1.125</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>Dispel (Ill Wind (AoE))</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Carpophagous Puk</td>
+<td>puk</td>
+<td>×1.125</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Hunting Raptor</td>
+<td>raptor</td>
+<td>—</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>Stun (Scythe Tail)</td>
+</tr>
+<tr>
+<td>63-68</td>
+<td>Mamook</td>
+<td>Ziz</td>
+<td>cockatrice</td>
+<td>—</td>
+<td>—</td>
+<td>Wind</td>
+<td>✓</td>
+<td>Petrify (Baleful Gaze); Silence (Sound Vacuum (AoE))</td>
+</tr>
+<tr>
+<td>67-75</td>
+<td>Caedarva Mire</td>
+<td>Heraldic Imp CM</td>
+<td>imp</td>
+<td>×1.125</td>
+<td>—</td>
+<td>Earth, Fire, Ice, Thunder, Water</td>
+<td>✓</td>
+<td>Amnesia (Abrasive Tantara (AoE)); Silence (Deafening Tantara (AoE))</td>
+</tr>
+<tr>
+<td>67-75</td>
+<td>Caedarva Mire</td>
+<td>Spongilla Fly</td>
+<td>fly</td>
+<td>×1.25</td>
+<td>—</td>
+<td>Ice</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Ebony Pudding</td>
+<td>flan</td>
+<td>×0.75</td>
+<td>×0.75</td>
+<td>Fire, Thunder</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Hilltroll Warrior</td>
+<td>troll</td>
+<td>—</td>
+<td>—</td>
+<td>Water</td>
+<td>✓</td>
+<td>Petrify (Rock Smash)</td>
+</tr>
+<tr>
+<td>70-75</td>
+<td>Mount Zhayolm</td>
+<td>Hilltroll Paladin</td>
+<td>troll</td>
+<td>—</td>
+<td>—</td>
+<td>Water</td>
+<td>✓</td>
+<td>Petrify (Rock Smash)</td>
+</tr>
+<tr>
+<td>72-75</td>
+<td>Lufaise Meadows</td>
+<td>Abraxas</td>
+<td>greater bird</td>
+<td>×1.25</td>
+<td>×0.75</td>
+<td>Ice</td>
+<td>½</td>
+<td>Stun (Dread Dive)</td>
+</tr>
+<tr>
+<td>72-75</td>
+<td>Lufaise Meadows</td>
+<td>Tavnazian Ram</td>
+<td>ram</td>
+<td>—</td>
+<td>—</td>
+<td>Thunder, Water</td>
+<td>✓</td>
+<td>Petrify (Petribreath (AoE))</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — reading the report.</strong> Birds, bats, flies, mandragoras and colibri take <strong>×1.25 from your gun</strong>: those camps are where shooting pays for its bullets. Flans (Ebony Pudding) take ×0.75 from both gun and sword, so roll and save your bullets. The <strong>Quick Draw</strong> column is the element with the best result for that mob. Most mobs are weak to Ice or Thunder.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — stand in range.</strong> Rolls reach 8 yalms. On a camp with AoE TP moves (Sheep Song, Sand Trap, Petribreath), you'll be standing close to the mob to roll the melee. Reroll from behind the tank, then step back.</p>
+</aside>
+
+<h3>Bracket by bracket</h3>
+<p><strong>Levels 1–10 — home nation and the starter zones.</strong> Corsair's Roll at 5 is free EXP. A dagger and Wasp Sting do your damage. You don't have a gun skill worth using until Hot Shot at 10.</p>
+<p><strong>Levels 10–20 — Valkurm Dunes, Buburimu Peninsula, Korroloka.</strong> Ninja Roll at 8, Hunter's at 11, <strong>Chaos at 14</strong>. Chaos is the roll every melee party wants. Keep Corsair's Roll + Chaos up. Rapid Shot from 15 makes your gun usable. Shoot Damselflies (×1.25).</p>
+<p><strong>Levels 20–30 — Qufim, Yhoator, Yuhtunga, Bibiki Bay.</strong> Mars's Hexagun at 30. Bullets are still cheap. Magus's Roll at 17 for the magic-heavy camps. Sniper Shot at 27.</p>
+<p><strong>Levels 30–40 — Garlaige, Eldieme, Attohwa, Crawlers' Nest.</strong> Monk's Roll at 31 and Samurai Roll at 37. The bats at Garlaige take ×1.25 from your gun. Unlock Corsair AF1 at 40 (Chapter 8) for the <strong>Trump Gun</strong>.</p>
+<p><strong>Levels 40–50 — Crawlers' Nest, Gustav, Quicksand Caves.</strong> <strong>Quick Draw</strong> at 40: buy all eight cards. <strong>Evoker's Roll</strong> at 40 if your party has mages. Rogue's at 43, Warlock's at 46, <strong>Fighter's at 49</strong>. From here your two rolls are Chaos + Fighter's for melee, or Chaos + Hunter's for ranged.</p>
+<p><strong>Levels 50–60 — Kuftal, Wajaom, Bhaflau, Caedarva.</strong> <strong>Random Deal</strong> at 50. AF2 at 50. <strong>Slug Shot</strong> at 56 skill-capped. Iron Bullets (DMG 55). Switch to /RNG for Barrage + Slug Shot in shooting groups. The Colibri camps are gun camps (×1.25).</p>
+<p><strong>Levels 60–70 — Kuftal, Mamook, Caedarva.</strong> Steel Bullets (DMG 70) from 66. Hexagun at 65. Do AF3 <em>Against All Odds</em> (Chapter 8) for the Tricorne. Light Shot the adds at Mamook, which often links.</p>
+<p><strong>Levels 70–75 — Mount Zhayolm, Caedarva, Lufaise.</strong> Evisceration at 70 if you melee. <strong>Save bullets</strong> on Ebony Puddings (×0.75). Abraxas resists sleep (½). At 75: Snake Eye, Fold and Savage Blade.</p>
+<aside class="box check">
+<p><strong>CHECKPOINT — level 50</strong></p>
+<ul>
+<li>Chaos, Hunter's, Samurai, Evoker's, Rogue's and Fighter's Rolls learned.</li>
+<li>All eight Quick Draw cards, one stack each.</li>
+<li>Trump Gun from AF1.</li>
+<li>/NIN at 25 for Utsusemi: Ichi and Dual Wield II.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-7"><span class="num">CHAPTER 7</span><h2 class="ch">THE ARMORY (GEAR PROGRESSION)</h2></header>
+<p><em>Pirates dress for the job. The job is shooting things.</em></p>
+<h3>How this chapter is laid out</h3>
+<p>Each set has a <strong>realistic pick</strong> (crafted, quest, or a common NM drop) and a <strong>best pick</strong> (harder content). Every stat and source was read from Phoenix's item and drop data, and anything Phoenix hides (ZNMs, Einherjar, Nyzul Isle) is left out. The item directory at the end lists everything worth wearing from level 30 to 75.</p>
+<h2>THE FOUR SETS</h2><div class="flow" role="list"><a role="listitem" href="#set-tp" class="fstep set-tp"><b>✦</b><span>SET 1</span><em>Ranged TP</em><small>Shooting</small></a><a role="listitem" href="#set-eva" class="fstep set-eva"><b>◈</b><span>SET 2</span><em>Evasion &amp; Melee</em><small>Up close</small></a><a role="listitem" href="#set-nin" class="fstep set-nin"><b>⚂</b><span>SET 3</span><em>Rolls &amp; Quick Draw</em><small>The dice</small></a><a role="listitem" href="#set-ws" class="fstep set-ws"><b>✸</b><span>SET 4</span><em>Ranged WS</em><small>The big shot</small></a></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>When you're wearing it</th>
+<th>Priorities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ranged TP</strong></td>
+<td>Shooting between weapon skills</td>
+<td>Ranged Accuracy, Ranged Attack, AGI, Snapshot</td>
+</tr>
+<tr>
+<td><strong>Evasion &amp; Melee</strong></td>
+<td>Meleeing with /NIN, or standing in range to roll</td>
+<td>Haste, Accuracy, Attack, Dual Wield</td>
+</tr>
+<tr>
+<td><strong>Rolls &amp; Quick Draw</strong></td>
+<td>The instant you roll or Quick Draw (macro swap)</td>
+<td>Rolls: job bonus, roll range. Quick Draw: gun DMG, AGI, Magic Attack Bonus</td>
+</tr>
+<tr>
+<td><strong>Ranged WS</strong></td>
+<td>Slug Shot, Split Shot, Detonator</td>
+<td>AGI, Ranged Attack, Ranged Accuracy</td>
+</tr>
+</tbody>
+</table></div>
+<section class="set set-tp" id="set-tp"><header class="sethead"><span class="setnum">SET 1</span><span class="seticon" aria-hidden="true">✦</span><h2>RANGED TP</h2><span class="settag">Shooting</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td><strong>Trailer's Kukri</strong> (Ranged Accuracy +14)</td>
+<td>Trailer's Kukri</td>
+</tr>
+<tr>
+<td>Sub</td>
+<td>Any dagger (/NIN)</td>
+<td><strong>Corsair's Knife</strong> (Attack +10)</td>
+</tr>
+<tr>
+<td>Range</td>
+<td><strong>Hexagun +1</strong> (DMG 31, delay 466, Ranged Accuracy +7)</td>
+<td>Hexagun +1</td>
+</tr>
+<tr>
+<td>Ammo</td>
+<td><strong>Steel Bullet</strong> (DMG 70)</td>
+<td><strong>Corsair Bullet</strong> (DMG 57, Ranged Accuracy +25) on hard-to-hit mobs</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Corsair's Tricorne</strong> (Ranged Accuracy +8)</td>
+<td><strong>Optical Hat</strong> (Accuracy and Ranged Accuracy +10, Evasion +10)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Diabolos's Torque</strong> (Ranged Accuracy +8)</td>
+<td><strong>Qiqirn Collar</strong> (Ranged Attack +8, Ranged Accuracy +4)</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Drone Earring</strong> ×2 (AGI +3)</td>
+<td>Drone Earring ×2</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Corsair's Frac</strong> (Ranged Accuracy +8, DEX +2, AGI +2)</td>
+<td><strong>Pahluwan Khazagand</strong> (Accuracy and Ranged Accuracy +10)</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Pahluwan Dastanas</strong> (Ranged Attack +5, Ranged Accuracy +5)</td>
+<td><strong>Blood Finger Gauntlets</strong> (Ranged Attack +11, Ranged Accuracy +11)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Behemoth Ring +1</strong> ×2 (Ranged Accuracy +12)</td>
+<td><strong>Bellona's Ring</strong> (Ranged Attack and Ranged Accuracy +8) + Behemoth Ring +1</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Amemet Mantle +1</strong> (Ranged Attack +15)</td>
+<td>Amemet Mantle +1</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Precise Belt</strong> (Accuracy and Ranged Accuracy +5)</td>
+<td><strong>Commodore Belt</strong> (STR +4, Ranged Attack +5, Ranged Accuracy +8)</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Dusk Trousers</strong> (Ranged Accuracy +10)</td>
+<td><strong>Dusk Trousers +1</strong> (Ranged Accuracy +11)</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>War Boots +1</strong> (Attack and Ranged Attack +6)</td>
+<td>War Boots +1</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — Snapshot.</strong> <strong>Commodore Gants</strong> (Snapshot +5) and <strong>Jalzahn's Ring</strong> (Ranged Attack and Accuracy +6, plus AGI +6 and Snapshot under its latent) cut your aim time. Jalzahn's Ring is the reward from Treasures of Aht Urhgan mission 46, <em>Imperial Coronation</em>. It's a good ring until you have Bellona's.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — accuracy before attack.</strong> A missed shot still costs a bullet. Fill accuracy first. The realistic set has about <strong>+70 Ranged Accuracy</strong> from gear. That's enough for most level 75 exp mobs. Add Hunter's Roll on yourself for anything harder.</p>
+</aside>
+
+</section>
+<section class="set set-eva" id="set-eva"><header class="sethead"><span class="setnum">SET 2</span><span class="seticon" aria-hidden="true">◈</span><h2>EVASION &amp; MELEE (/NIN)</h2><span class="settag">Up close</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td><strong>Behemoth Knife +1</strong> (DMG 32, delay 201, Attack +10)</td>
+<td><strong>Amir Jambiya +1</strong> (DMG 34, delay 194)</td>
+</tr>
+<tr>
+<td>Sub</td>
+<td><strong>Corsair's Knife</strong> (Attack +10)</td>
+<td>Behemoth Knife +1</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Optical Hat</strong> (Accuracy +10, Evasion +10)</td>
+<td><strong>Walahra Turban</strong> (Haste +5%)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Chivalrous Chain</strong> (STR +3, Accuracy +5, Store TP +1)</td>
+<td>Chivalrous Chain</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Suppanomimi</strong> (Dual Wield +5) + Hollow Earring</td>
+<td>Suppanomimi + Hollow Earring</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Scorpion Harness +1</strong> (Accuracy +12, Evasion +12)</td>
+<td><strong>Pahluwan Khazagand</strong> (Accuracy +10)</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Dusk Gloves</strong> (Haste +3%)</td>
+<td><strong>Dusk Gloves +1</strong> (Haste +4%)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Toreador's Ring</strong> (Accuracy +7) ×2</td>
+<td><strong>Marss Ring</strong> (Attack and Accuracy +8) + Toreador's Ring</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Amemet Mantle +1</strong> (Attack +15)</td>
+<td><strong>Forager's Mantle</strong> (STR +3, Attack +15)</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Speed Belt</strong> or <strong>Sonic Belt</strong> (Haste +6%)</td>
+<td><strong>Ninurta's Sash</strong> (Haste +6%, Subtle Blow +6)</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Dusk Trousers</strong> (Attack +14)</td>
+<td>Dusk Trousers +1</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>Dusk Ledelsens</strong> (Haste +2%)</td>
+<td><strong>Dusk Ledelsens +1</strong> (Haste +3%)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — this is also your rolling set.</strong> You stand next to the tank to roll the melee. Shadows from /NIN plus Evasion keep you alive there. Swap to this set the moment you finish shooting if you're in AoE range.</p>
+</aside>
+
+</section>
+<section class="set set-nin" id="set-nin"><header class="sethead"><span class="setnum">SET 3</span><span class="seticon" aria-hidden="true">⚂</span><h2>ROLLS &amp; QUICK DRAW</h2><span class="settag">The dice</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Rolling</th>
+<th>Quick Draw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>Any</td>
+<td><strong>Corsair's Gun</strong> (DMG 41) — damage doubles in Quick Draw</td>
+</tr>
+<tr>
+<td>Ammo</td>
+<td>Any</td>
+<td><strong>Steel Bullet</strong> (DMG 70)</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Commodore Tricorne</strong> (33% chance of the job bonus)</td>
+<td><strong>Corsair's Tricorne</strong> (Quick Draw damage +10)</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td>—</td>
+<td><strong>Moldavite Earring</strong> (Magic Attack +5) + Drone Earring (AGI +3)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Luzaf's Ring</strong> (roll range 16 yalms)</td>
+<td>AGI or Ranged Accuracy rings (Ranged Accuracy doesn't help Quick Draw)</td>
+</tr>
+<tr>
+<td>Rest</td>
+<td>Your TP or evasion set</td>
+<td>Your highest-AGI pieces</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box code">
+<p><strong>FROM THE CODE — Luzaf's Ring.</strong> <code>scripts/combat/basic/ability_aoe.lua</code> doubles your Phantom Roll radius from <strong>8 to 16 yalms</strong> while you wear it. You only need it on at the moment you roll. It's a Besieged reward: <strong>4,000 Allied Notes</strong> at <strong>rank 3</strong>. That's the single most important COR item on Phoenix.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box warn">
+<p><strong>WARNING — Quick Draw accuracy isn't Ranged Accuracy.</strong> Quick Draw is a magic accuracy check: <strong>your AGI vs the mob's AGI</strong>, plus Marksmanship skill, plus 75 and the Quick Draw Accuracy merits. Ranged Accuracy gear does nothing for it.</p>
+</aside>
+
+<!-- -->
+
+<aside class="box tip">
+<p><strong>PRO TIP — the elemental staff trick.</strong> The code applies an elemental staff's bonus to Quick Draw. A matching staff in your main hand (all jobs can equip the level 51 staves) boosts that element. But changing your main weapon wipes your TP. Only do it for a Quick Draw burst when you're not going to weapon skill.</p>
+</aside>
+
+</section>
+<section class="set set-ws" id="set-ws"><header class="sethead"><span class="setnum">SET 4</span><span class="seticon" aria-hidden="true">✸</span><h2>RANGED WS</h2><span class="settag">The big shot</span></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Realistic</th>
+<th>Best on Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td><strong>Corsair's Gun</strong> (DMG 41)</td>
+<td>Corsair's Gun</td>
+</tr>
+<tr>
+<td>Ammo</td>
+<td><strong>Steel Bullet</strong> (DMG 70)</td>
+<td>Steel Bullet</td>
+</tr>
+<tr>
+<td>Head</td>
+<td><strong>Corsair's Tricorne</strong> (Ranged Accuracy +8)</td>
+<td><strong>Maat's Cap</strong> (every stat +7)</td>
+</tr>
+<tr>
+<td>Neck</td>
+<td><strong>Diabolos's Torque</strong></td>
+<td><strong>Qiqirn Collar</strong></td>
+</tr>
+<tr>
+<td>Ears</td>
+<td><strong>Drone Earring</strong> ×2 (AGI +3)</td>
+<td>Drone Earring ×2</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Corsair's Frac</strong> (AGI +2, Ranged Accuracy +8)</td>
+<td><strong>Commodore Frac</strong> (STR +3, Ranged Attack +8, Accuracy +8)</td>
+</tr>
+<tr>
+<td>Hands</td>
+<td><strong>Pahluwan Dastanas</strong></td>
+<td><strong>Blood Finger Gauntlets</strong> (Ranged Attack and Accuracy +11)</td>
+</tr>
+<tr>
+<td>Rings</td>
+<td><strong>Behemoth Ring +1</strong> ×2</td>
+<td><strong>Bellona's Ring</strong> + Behemoth Ring +1</td>
+</tr>
+<tr>
+<td>Back</td>
+<td><strong>Amemet Mantle +1</strong> (Ranged Attack +15)</td>
+<td>Amemet Mantle +1</td>
+</tr>
+<tr>
+<td>Waist</td>
+<td><strong>Commodore Belt</strong> or Precise Belt</td>
+<td>Commodore Belt</td>
+</tr>
+<tr>
+<td>Legs</td>
+<td><strong>Dusk Trousers</strong></td>
+<td>Dusk Trousers +1</td>
+</tr>
+<tr>
+<td>Feet</td>
+<td><strong>Corsair's Bottes</strong> (AGI +2)</td>
+<td><strong>Commodore Bottes</strong> (DEX +3, Accuracy +5) or War Boots +1</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — big gun for Slug Shot.</strong> Weapon skill damage uses your gun's DMG, and TP gain uses its delay. Shoot TP with the fast <strong>Hexagun +1</strong>, then swap to the <strong>Corsair's Gun</strong> for Slug Shot. But a gun swap wipes your TP, so do it <strong>before</strong> you're at 100%, not after. In practice: keep the Hexagun on in long fights, and use the Corsair's Gun when you'll only fire one WS.</p>
+</aside>
+
+</section>
+<h2>AF &amp; RELIC AT A GLANCE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Lv</th>
+<th>Key stats</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corsair's Tricorne</strong></td>
+<td>60</td>
+<td>HP +8, STR +2, Ranged Accuracy +8, Quick Draw damage +10</td>
+<td>AF3, <em>Against All Odds</em></td>
+</tr>
+<tr>
+<td><strong>Corsair's Frac</strong></td>
+<td>58</td>
+<td>HP +15, DEX +2, AGI +2, Ranged Accuracy +8</td>
+<td>Crafted AF (red letter)</td>
+</tr>
+<tr>
+<td><strong>Corsair's Gants</strong></td>
+<td>54</td>
+<td>HP +10, DEX +2, MND +2, Parry +5</td>
+<td>Crafted AF (green letter)</td>
+</tr>
+<tr>
+<td><strong>Corsair's Culottes</strong></td>
+<td>52</td>
+<td>HP +20, INT +3, Enmity −3</td>
+<td>AF2, <em>Navigating the Unfriendly Seas</em></td>
+</tr>
+<tr>
+<td><strong>Corsair's Bottes</strong></td>
+<td>56</td>
+<td>HP +10, STR +2, AGI +2, Ranged Accuracy +2</td>
+<td>Crafted AF (blue letter)</td>
+</tr>
+<tr>
+<td><strong>Trump Gun</strong></td>
+<td>40</td>
+<td>DMG 28, delay 480, AGI +2, Ranged Accuracy +2</td>
+<td>AF1, <em>Equipped for All Occasions</em></td>
+</tr>
+<tr>
+<td><strong>Commodore Tricorne</strong></td>
+<td>75</td>
+<td>Ranged Attack +8, <strong>33% job bonus chance</strong></td>
+<td>Dynamis – Xarcabard</td>
+</tr>
+<tr>
+<td><strong>Commodore Frac</strong></td>
+<td>74</td>
+<td>STR +3, Ranged Attack +8, Accuracy +8, Random Deal +5</td>
+<td>Dynamis – Beaucedine</td>
+</tr>
+<tr>
+<td><strong>Commodore Gants</strong></td>
+<td>72</td>
+<td>AGI +2, Ranged Accuracy +5, <strong>Snapshot +5</strong></td>
+<td>Dynamis – Buburimu</td>
+</tr>
+<tr>
+<td><strong>Commodore Trews</strong></td>
+<td>71</td>
+<td>STR +3, AGI +3, Attack +3, Evasion +3</td>
+<td>Dynamis – San d'Oria</td>
+</tr>
+<tr>
+<td><strong>Commodore Bottes</strong></td>
+<td>73</td>
+<td>DEX +3, INT +3, Accuracy +5, Enmity −3</td>
+<td>Dynamis – Qufim and Bastok</td>
+</tr>
+<tr>
+<td><strong>Commodore Belt</strong></td>
+<td>70</td>
+<td>STR +4, Ranged Attack +5, Ranged Accuracy +8</td>
+<td>Dynamis Nightmare mobs (Qufim, Valkurm and others)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — the Commodore Tricorne is a roll piece, not a shooting piece.</strong> Its 33% job-bonus chance means a COR with no DRK in the party still gets Chaos Roll's +10 one roll in three. Wear it at the moment you roll, then swap out.</p>
+</aside>
+
+<h2>THE ITEM DIRECTORY</h2>
+<p>Everything worth wearing from 30 to 75. Sources from Phoenix's drop tables, recipes, quest and BCNM scripts.</p>
+<h3>Guns</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gun</th>
+<th>Lv</th>
+<th>DMG / delay</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pirate's Gun</td>
+<td>27</td>
+<td>20 / 600</td>
+<td>—</td>
+<td>Smithing 49 / Bonecraft 62</td>
+</tr>
+<tr>
+<td>Mars's Hexagun</td>
+<td>30</td>
+<td>22 / 480</td>
+<td>Ranged Accuracy +3</td>
+<td>Woodworking 33 / Smithing 57 / Goldsmithing 16</td>
+</tr>
+<tr>
+<td><strong>Trump Gun</strong></td>
+<td>40</td>
+<td>28 / 480</td>
+<td>AGI +2, Ranged Accuracy +2</td>
+<td>AF1</td>
+</tr>
+<tr>
+<td>Seadog Gun +1</td>
+<td>50</td>
+<td>26 / 582</td>
+<td>Ranged Attack +10</td>
+<td>Smithing 43 / Bonecraft 68 (HQ)</td>
+</tr>
+<tr>
+<td>Shark Gun</td>
+<td>60</td>
+<td>39 / 582</td>
+<td>Ranged Accuracy +5</td>
+<td>Besieged</td>
+</tr>
+<tr>
+<td><strong>Hexagun +1</strong></td>
+<td>65</td>
+<td>31 / 466</td>
+<td>Ranged Accuracy +7</td>
+<td>Woodworking 43 / Smithing 77 / Goldsmithing 45 (HQ)</td>
+</tr>
+<tr>
+<td>Gun of Trials</td>
+<td>71</td>
+<td>39 / 600</td>
+<td>—</td>
+<td>Detonator quest</td>
+</tr>
+<tr>
+<td>Coffinmaker</td>
+<td>72</td>
+<td>27 / 600</td>
+<td>Ranged Accuracy +9, latent</td>
+<td>BCNM (Royale Ramble, Copycat, Prehistoric Pigeons)</td>
+</tr>
+<tr>
+<td>Peacemaker</td>
+<td>72</td>
+<td>13 / 270</td>
+<td>AGI +5, Enmity −2</td>
+<td>Bluestreak Gyugyuroon, Aydeewa Subterrane</td>
+</tr>
+<tr>
+<td><strong>Corsair's Gun</strong></td>
+<td>75</td>
+<td>41 / 600</td>
+<td>—</td>
+<td>Smithing 53 / Bonecraft 75</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Bullets</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bullet</th>
+<th>Lv</th>
+<th>DMG</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bronze Bullet</td>
+<td>1</td>
+<td>3</td>
+<td>Smithing 13 / Alchemy 38</td>
+</tr>
+<tr>
+<td>Bullet</td>
+<td>22</td>
+<td>46</td>
+<td>Goldsmithing 18 / Alchemy 41</td>
+</tr>
+<tr>
+<td>Iron Bullet</td>
+<td>50</td>
+<td>55</td>
+<td>Smithing 22 / Alchemy 45</td>
+</tr>
+<tr>
+<td><strong>Corsair Bullet</strong></td>
+<td>61</td>
+<td>57, Ranged Accuracy +25</td>
+<td>Corsair Bullet Pouch: ENM <em>Pulling the Strings</em> (Mine Shaft #2716) with a COR as the leader</td>
+</tr>
+<tr>
+<td><strong>Steel Bullet</strong></td>
+<td>66</td>
+<td>70</td>
+<td>Smithing 30 / Alchemy 48</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box gil">
+<p><strong>MONEY MAKER — make your own.</strong> Steel Bullets are the bullet you'll use from 66 to 75. If you have the crafts (or a friend with them), you'll save tens of thousands of gil a week. Bullets and Iron Bullets sell to Rangers and other Corsairs on the AH.</p>
+</aside>
+
+<h3>Daggers and swords</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Weapon</th>
+<th>Lv</th>
+<th>DMG / delay</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corsair's Knife</strong></td>
+<td>50</td>
+<td>21 / 206</td>
+<td>Attack +10</td>
+<td>Marquis Allocen, Castle Zvahl Baileys</td>
+</tr>
+<tr>
+<td><strong>Trailer's Kukri</strong></td>
+<td>61</td>
+<td>19 / 195</td>
+<td>Ranged Accuracy +14</td>
+<td>BCNM <em>Celery</em> (Qu'Bia Arena)</td>
+</tr>
+<tr>
+<td>Phantom Fleuret</td>
+<td>65</td>
+<td>36 / 224</td>
+<td>Ranged Attack and Accuracy +5, Parry +5</td>
+<td>Proteus, Silver Sea route to Nashmau</td>
+</tr>
+<tr>
+<td><strong>Behemoth Knife +1</strong></td>
+<td>70</td>
+<td>32 / 201</td>
+<td>HP +30, Attack +10</td>
+<td>Bonecraft 84 (HQ)</td>
+</tr>
+<tr>
+<td>Joyeuse</td>
+<td>70</td>
+<td>35 / 224</td>
+<td>—</td>
+<td>Charybdis, Sea Serpent Grotto</td>
+</tr>
+<tr>
+<td><strong>Amir Jambiya +1</strong></td>
+<td>72</td>
+<td>34 / 194</td>
+<td>HP +20, Evasion +5</td>
+<td>Smithing 39 / Goldsmithing 40 / Bonecraft 99 (HQ)</td>
+</tr>
+<tr>
+<td>Anelace +1</td>
+<td>72</td>
+<td>40 / 227</td>
+<td>DEX +3, VIT +3</td>
+<td>Smithing 94 (HQ)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Head</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corsair's Tricorne</strong></td>
+<td>60</td>
+<td>Ranged Accuracy +8, Quick Draw damage +10</td>
+<td>AF3</td>
+</tr>
+<tr>
+<td><strong>Optical Hat</strong></td>
+<td>70</td>
+<td>Accuracy and Ranged Accuracy +10, Evasion +10</td>
+<td>Hakutaku, Den of Rancor</td>
+</tr>
+<tr>
+<td><strong>Maat's Cap</strong></td>
+<td>70</td>
+<td>Every stat +7</td>
+<td>Limit Break 5, <em>Beyond the Sun</em></td>
+</tr>
+<tr>
+<td>War Beret +1</td>
+<td>70</td>
+<td>Accuracy and Ranged Accuracy +9</td>
+<td>Clothcraft 55 / Leathercraft 83 (HQ)</td>
+</tr>
+<tr>
+<td>Pahluwan Qalansuwa</td>
+<td>72</td>
+<td>HP +25, Attack +5, Accuracy and Ranged Accuracy +7</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td><strong>Walahra Turban</strong></td>
+<td>75</td>
+<td>Haste +5%</td>
+<td>Donate 1,000 Imperial Bronze Pieces to Gajaad, Al Zahbi</td>
+</tr>
+<tr>
+<td>Commodore Tricorne</td>
+<td>75</td>
+<td>Ranged Attack +8, job bonus chance +33</td>
+<td>Dynamis – Xarcabard</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Neck</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spectacles</td>
+<td>59</td>
+<td>Accuracy and Ranged Accuracy +7</td>
+<td>BCNM <em>Dismemberment Brigade</em></td>
+</tr>
+<tr>
+<td>Chivalrous Chain</td>
+<td>60</td>
+<td>STR +3, Accuracy +5, Store TP +1</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td><strong>Diabolos's Torque</strong></td>
+<td>70</td>
+<td>Ranged Accuracy +8</td>
+<td>Quest <em>Waking Dreams</em> (Windurst)</td>
+</tr>
+<tr>
+<td>Wivre Gorget +1</td>
+<td>70</td>
+<td>Accuracy and Ranged Accuracy +6</td>
+<td>Bonecraft 86 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Qiqirn Collar</strong></td>
+<td>74</td>
+<td>Ranged Attack +8, Ranged Accuracy +4</td>
+<td>Bluestreak Gyugyuroon, Aydeewa Subterrane</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Earrings</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Drone Earring</strong></td>
+<td>35</td>
+<td>AGI +3</td>
+<td>Goldsmithing 11 / Clothcraft 44</td>
+</tr>
+<tr>
+<td>Moldavite Earring</td>
+<td>47</td>
+<td>Magic Attack +5</td>
+<td>Mysticmaker Profblix, Labyrinth of Onzozo</td>
+</tr>
+<tr>
+<td>Vision Earring</td>
+<td>50</td>
+<td>Ranged Accuracy +2</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td>Hollow Earring</td>
+<td>72</td>
+<td>DEX +2, Accuracy and Ranged Accuracy +3</td>
+<td>Quest <em>Apocalypse Nigh</em></td>
+</tr>
+<tr>
+<td><strong>Suppanomimi</strong></td>
+<td>72</td>
+<td>AGI +2, Dual Wield +5</td>
+<td>Quest <em>Divine Might</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Body</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scorpion Harness +1</td>
+<td>57</td>
+<td>Accuracy +12, Evasion +12</td>
+<td>Leathercraft 33 / Bonecraft 69 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Corsair's Frac</strong></td>
+<td>58</td>
+<td>DEX +2, AGI +2, Ranged Accuracy +8</td>
+<td>Crafted AF</td>
+</tr>
+<tr>
+<td><strong>Pahluwan Khazagand</strong></td>
+<td>72</td>
+<td>Accuracy and Ranged Accuracy +10</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td>Commodore Frac</td>
+<td>74</td>
+<td>STR +3, Ranged Attack +8, Accuracy +8</td>
+<td>Dynamis – Beaucedine</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hands</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deadeye Gloves</td>
+<td>60</td>
+<td>Ranged Accuracy +6 (+10 latent)</td>
+<td>BCNM <em>Making a Mockery</em> (Jade Sepulcher)</td>
+</tr>
+<tr>
+<td><strong>Pahluwan Dastanas</strong></td>
+<td>72</td>
+<td>Ranged Attack +5, Accuracy and Ranged Accuracy +5</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td><strong>Dusk Gloves +1</strong></td>
+<td>72</td>
+<td>Haste +4%, Attack +6</td>
+<td>Leathercraft 99 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Commodore Gants</strong></td>
+<td>72</td>
+<td>Ranged Accuracy +5, Snapshot +5</td>
+<td>Dynamis – Buburimu</td>
+</tr>
+<tr>
+<td>Crimson / <strong>Blood Finger Gauntlets</strong></td>
+<td>73</td>
+<td>Ranged Attack and Accuracy +10 / +11</td>
+<td>Wyrmal Abjuration: Hands (Seiryu, Ru'Aun Gardens)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rings</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jalzahn's Ring</strong></td>
+<td>50</td>
+<td>Ranged Attack and Accuracy +6, latent AGI +6 and Snapshot</td>
+<td>ToAU mission 46 <em>Imperial Coronation</em></td>
+</tr>
+<tr>
+<td>Toreador's Ring</td>
+<td>57</td>
+<td>Accuracy +7</td>
+<td>Impetuous Vision (ENM <em>Pulling the Plug</em>) to Venessa</td>
+</tr>
+<tr>
+<td><strong>Behemoth Ring +1</strong></td>
+<td>70</td>
+<td>Ranged Accuracy +12, Accuracy −10</td>
+<td>Bonecraft 89 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Luzaf's Ring</strong></td>
+<td>40</td>
+<td>Roll range 16 yalms</td>
+<td>Besieged, 4,000 Allied Notes</td>
+</tr>
+<tr>
+<td><strong>Bellona's Ring</strong></td>
+<td>75</td>
+<td>Ranged Attack and Accuracy +8</td>
+<td>Sin of Infatuation to Meret, Tavnazian Safehold</td>
+</tr>
+<tr>
+<td>Marss Ring</td>
+<td>75</td>
+<td>Attack and Accuracy +8</td>
+<td>Sin of Insolence to Meret</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Back</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amemet Mantle +1</strong></td>
+<td>61</td>
+<td>Attack and Ranged Attack +15</td>
+<td>Leathercraft 60 (HQ)</td>
+</tr>
+<tr>
+<td>Bullseye Cape</td>
+<td>60</td>
+<td>Ranged Attack +12</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td>Psilos Mantle</td>
+<td>69</td>
+<td>Attack and Ranged Attack +12</td>
+<td>BCNM <em>Holy Cow</em> (Bearclaw Pinnacle)</td>
+</tr>
+<tr>
+<td>Forager's Mantle</td>
+<td>71</td>
+<td>STR +3, Attack +15</td>
+<td>BCNM <em>Sheep in Antlion's Clothing</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Waist</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed Belt</td>
+<td>55</td>
+<td>Haste +6%</td>
+<td>BCNM <em>Early Bird Catches the Wyrm</em></td>
+</tr>
+<tr>
+<td><strong>Precise Belt</strong></td>
+<td>60</td>
+<td>Accuracy and Ranged Accuracy +5</td>
+<td>Assault</td>
+</tr>
+<tr>
+<td>Sonic Belt (+1)</td>
+<td>65</td>
+<td>Haste +6%</td>
+<td>Leathercraft 85</td>
+</tr>
+<tr>
+<td><strong>Commodore Belt</strong></td>
+<td>70</td>
+<td>STR +4, Ranged Attack +5, Ranged Accuracy +8</td>
+<td>Dynamis</td>
+</tr>
+<tr>
+<td>Ninurta's Sash</td>
+<td>75</td>
+<td>Haste +6%, Subtle Blow +6</td>
+<td>Sin of Indignation to Meret</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Legs and feet</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Lv</th>
+<th>Stats</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corsair's Culottes</td>
+<td>52</td>
+<td>INT +3, Enmity −3</td>
+<td>AF2</td>
+</tr>
+<tr>
+<td><strong>Corsair's Bottes</strong></td>
+<td>56</td>
+<td>STR +2, AGI +2, Ranged Accuracy +2</td>
+<td>Crafted AF</td>
+</tr>
+<tr>
+<td><strong>War Boots +1</strong></td>
+<td>70</td>
+<td>Attack and Ranged Attack +6</td>
+<td>Leathercraft 85 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Dusk Trousers +1</strong></td>
+<td>72</td>
+<td>Attack +15, Ranged Accuracy +11</td>
+<td>Leathercraft 93 (HQ)</td>
+</tr>
+<tr>
+<td><strong>Dusk Ledelsens +1</strong></td>
+<td>72</td>
+<td>Haste +3%, Attack +5</td>
+<td>Leathercraft 94 (HQ)</td>
+</tr>
+<tr>
+<td>Commodore Trews</td>
+<td>71</td>
+<td>STR +3, AGI +3</td>
+<td>Dynamis – San d'Oria</td>
+</tr>
+<tr>
+<td>Commodore Bottes</td>
+<td>73</td>
+<td>DEX +3, Accuracy +5</td>
+<td>Dynamis – Qufim, Bastok</td>
+</tr>
+</tbody>
+</table></div>
+<h2>NOT ON PHOENIX (DON'T FARM THESE)</h2>
+<aside class="box warn">
+<p><strong>WARNING — these are in the item data but you can't get them on Phoenix.</strong></p>
+<ul>
+<li><strong>Corsair's Belt</strong> — drops from Velionis, a Zeni NM. Phoenix hides every ZNM pop point.</li>
+<li><strong>Enkidu's set</strong>, <strong>Mekki Shakki</strong>, <strong>Almah Torque</strong> — ZNM drops.</li>
+<li><strong>Buccaneer's Belt</strong>, <strong>Kubira Bead Necklace</strong>, <strong>Iota Ring</strong> — Einherjar. Phoenix hides Kilusha.</li>
+<li><strong>Death Penalty</strong> — Nyzul Isle mythic. Hidden.</li>
+<li><strong>Antares Harness</strong>, <strong>White Tathlum</strong> — Serket, in an instanced zone Phoenix doesn't use.</li>
+<li><strong>Oily Trousers</strong> — Lambton Worm, Wings of the Goddess zones.</li>
+<li><strong>Corsair Bullet Pouch from a vendor</strong> — the curio moogle that sells it isn't on Phoenix. The ENM is the only source.</li>
+</ul>
+</aside>
+
+
+<header class="band" id="chapter-8"><span class="num">CHAPTER 8</span><h2 class="ch">LEGENDARY QUESTS (ARTIFACT ARMOR)</h2></header>
+<p><em>Every Corsair's story starts with a shipwreck. The AF quests are the rest of it.</em></p>
+<p>Corsair AF comes in two halves. Three quests from <strong>Ratihb</strong> give the Trump Gun, the Culottes and the Tricorne. The other three pieces are <strong>crafted</strong>, through a hidden quest that opens once you've started the third.</p>
+<h3>AF1 — Equipped for All Occasions (Lv40) → <strong>Trump Gun</strong></h3>
+<ol>
+<li><strong>Talk to Ratihb</strong> in Aht Urhgan Whitegate after you've unlocked Corsair (<code>!pos 75 -6 -137</code>).</li>
+<li><strong>Arrapago Reef — the ??? (<code>!pos 468.8 -12.3 111.8</code>)</strong>, the same one from the unlock.</li>
+<li><strong>Maze of Shakhrami — the Iron Door (<code>!pos 247.7 18.5 -142.3</code>).</strong> Examine it. <strong>Lost Soul</strong> pops. Kill it.</li>
+<li><strong>Check the door again</strong> for the key item <strong>Wheel Lock Trigger</strong>.</li>
+<li><strong>Arrapago Reef — the ???</strong> again.</li>
+<li><strong>Talk to Ratihb</strong> for the <strong>Trump Gun</strong>.</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — the Lost Soul is undead.</strong> It's an easy fight at 40 with a party, but it's a fight. Bring a friend or two, and don't pull from the door with your Shakhrami train still behind you.</p>
+</aside>
+
+<h3>AF2 — Navigating the Unfriendly Seas (Lv50, after AF1) → <strong>Corsair's Culottes</strong></h3>
+<ol>
+<li><strong>Arrapago Reef — the ???</strong> to start.</li>
+<li><strong>Fish up a Hydrogauge.</strong> It's a fishing catch in Nashmau, Al Zahbi, Whitegate and on the Silver Sea routes, and only while you're on this quest.</li>
+<li><strong>Trade the Hydrogauge to Leleroon</strong> in Nashmau (<code>!pos -14.7 0 25.1</code>). He gives it back.</li>
+<li><strong>Trade it to the Leypoint</strong> in Wajaom Woodlands (<code>!pos -200 -8.5 80</code>). This time it's used up.</li>
+<li><strong>Wait one real-time minute</strong>, then <strong>check the Leypoint again</strong> for a cutscene.</li>
+<li><strong>Arrapago Reef — the ???</strong> for the <strong>Corsair's Culottes</strong>.</li>
+</ol>
+<aside class="box tip">
+<p><strong>PRO TIP — any rod works.</strong> You're not fishing for a big catch. If your Fishing skill is low, fish from the Nashmau docks with a cheap rod and sabiki, and expect a while.</p>
+</aside>
+
+<h3>AF3 — Against All Odds (Lv50, after AF2) → <strong>Corsair's Tricorne</strong></h3>
+<ol>
+<li><strong>Walk into Aht Urhgan Whitegate</strong> to the quest's trigger area. You get the key item <strong>Life Float</strong>.</li>
+<li><strong>Arrapago Reef</strong> — walk into the trigger area for a cutscene.</li>
+<li><strong>Talk to Cutter</strong> in Arrapago Reef (<code>!pos -462 -2 -394</code>). He takes you into <strong>The Ashu Talif</strong> instance.</li>
+<li><strong>Kill Gowam and Yazquhl.</strong></li>
+<li><strong>Zone back into Arrapago Reef</strong> for the <strong>Corsair's Tricorne</strong> and the title <em>Paragon of Corsair Excellence</em>.</li>
+</ol>
+<aside class="box warn">
+<p><strong>WARNING — Ashu Talif is a real fight.</strong> Two NMs at once. Bring a full party at 60+. If you fail, Ratihb gives you a new Life Float <strong>after Japanese midnight</strong>.</p>
+</aside>
+
+<h3>The crafted AF — Leleroon's letters</h3>
+<p>Once you've accepted <em>Against All Odds</em>, talk to <strong>Leleroon</strong> in Nashmau. He offers three letters, one piece each. You get the materials yourself, trade them, then pay for the work.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Go to</th>
+<th>Trade these four</th>
+<th>Then trade</th>
+<th>Piece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Green</strong></td>
+<td>The door in Windurst Waters</td>
+<td>Gold Thread, Karakul Leather, Red Grass Cloth, Wamoura Silk</td>
+<td>4 Imperial Mythril Pieces</td>
+<td><strong>Corsair's Gants</strong></td>
+</tr>
+<tr>
+<td><strong>Blue</strong></td>
+<td>The door in Bastok Mines</td>
+<td>Mythril Sheet, Karakul Leather, Lm. Buffalo Leather, Wolf Felt</td>
+<td>4 Imperial Mythril Pieces</td>
+<td><strong>Corsair's Bottes</strong></td>
+</tr>
+<tr>
+<td><strong>Red</strong></td>
+<td>Raqtibahl, Port San d'Oria</td>
+<td>Gold Chain, Velvet Cloth, Red Grass Cloth, Sailcloth</td>
+<td>1 Imperial Gold Piece</td>
+<td><strong>Corsair's Frac</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>After the payment, <strong>wait one Vana'diel day and zone</strong>, then talk to the crafter again for your piece.</p>
+<aside class="box gil">
+<p><strong>MONEY MAKER — buy, don't farm.</strong> Every material here is a craft or AH item. Karakul Leather and Wamoura Silk are the ToAU ones, and both sell steadily. The Imperial Mythril and Gold Pieces are the real cost. Check the AH before you start.</p>
+</aside>
+
+<h3>Weapon skills — the quests</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>WS</th>
+<th>Quest</th>
+<th>Starts at</th>
+<th>Need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Evisceration</strong></td>
+<td><em>Cloak and Dagger</em></td>
+<td>Dagger 230 (Lv 70)</td>
+<td>Dagger of Trials and weapon skill points</td>
+</tr>
+<tr>
+<td><strong>Savage Blade</strong></td>
+<td><em>Old Wounds</em></td>
+<td>Sword 240 (Lv 75 capped)</td>
+<td>Sword of Trials and weapon skill points</td>
+</tr>
+<tr>
+<td><strong>Detonator</strong></td>
+<td><em>Shoot First, Ask Questions Later</em> (Cid, Bastok Metalworks)</td>
+<td>Marksmanship 250 (Lv 75 capped)</td>
+<td>Gun of Trials, 300 weapon skill points, then the Annals of Truth</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box warn">
+<p><strong>WARNING — Sword of Trials and COR.</strong> The Sword of Trials' job list doesn't include Corsair in Phoenix's item data. If <em>Old Wounds</em> won't let you equip it, you'll have to unlock Savage Blade on another job (it unlocks for the character, not the job). The Gun of Trials and Dagger of Trials are both equippable by COR.</p>
+</aside>
+
+
+<header class="band" id="chapter-9"><span class="num">CHAPTER 9</span><h2 class="ch">MERITS AT 75 (ToAU RULES)</h2></header>
+<h3>Group 1 (up to 10 upgrades total)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Merit</th>
+<th>Per rank</th>
+<th>Take it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phantom Roll recast</strong></td>
+<td>−2 seconds</td>
+<td><strong>Yes, 5/5.</strong> 60 → 50 seconds. Two rolls up faster after a bust</td>
+</tr>
+<tr>
+<td><strong>Quick Draw recast</strong></td>
+<td>−2 seconds per charge</td>
+<td>Some. Light Shot more often</td>
+</tr>
+<tr>
+<td><strong>Quick Draw accuracy</strong></td>
+<td>+2</td>
+<td><strong>Yes.</strong> Sleep that sticks</td>
+</tr>
+<tr>
+<td><strong>Random Deal recast</strong></td>
+<td>−40 seconds</td>
+<td>Worth a couple</td>
+</tr>
+<tr>
+<td><strong>Bust duration</strong></td>
+<td>−10 seconds</td>
+<td>Skip unless you bust a lot</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — the usual build.</strong> <strong>Phantom Roll recast 5 + Quick Draw accuracy 5.</strong> That's your 10. Swap Quick Draw accuracy for Random Deal recast if you never sleep anything.</p>
+</aside>
+
+<h3>Group 2 (up to 6 upgrades total, 3 per ability, costs 3/4/5 merit points)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Merit</th>
+<th>First rank</th>
+<th>Extra ranks</th>
+<th>Take it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snake Eye</strong></td>
+<td>Unlocks it (15:00 recast)</td>
+<td>−2:30 recast each</td>
+<td>Yes. Lucky numbers on demand</td>
+</tr>
+<tr>
+<td><strong>Fold</strong></td>
+<td>Unlocks it (15:00 recast)</td>
+<td>−2:30 recast each</td>
+<td>Yes. Saves you from a bust</td>
+</tr>
+<tr>
+<td><strong>Winning Streak</strong></td>
+<td>+20 seconds roll duration</td>
+<td>+20 seconds each</td>
+<td>Nice to have</td>
+</tr>
+<tr>
+<td><strong>Loaded Deck</strong></td>
+<td>Random Deal only picks abilities on cooldown</td>
+<td>—</td>
+<td><strong>Yes</strong> if you Random Deal at all</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip">
+<p><strong>PRO TIP — two and two, then two more.</strong> Take <strong>Snake Eye 1 + Fold 1</strong> first, then <strong>Loaded Deck 1</strong>, then fill out what you use most.</p>
+</aside>
+
+<h3>Other merits worth taking</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Merit</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AGI</strong></td>
+<td>Gun damage, Quick Draw accuracy</td>
+</tr>
+<tr>
+<td><strong>Marksmanship skill</strong></td>
+<td>+2 a rank above the cap</td>
+</tr>
+<tr>
+<td><strong>HP</strong></td>
+<td>You stand in AoE range to roll</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="chapter-10"><span class="num">CHAPTER 10</span><h2 class="ch">THE ENDGAME CORSAIR</h2></header>
+<h3>Where Corsair shines on Phoenix</h3>
+<ul>
+<li><strong>Dynamis.</strong> Chaos + Fighter's on the melee alliance is a big damage boost. Commodore drops are yours.</li>
+<li><strong>Sky and Sea.</strong> Long fights with every job in the alliance: you'll almost always have a job bonus.</li>
+<li><strong>Limbus and Assault.</strong> Light Shot for adds, Hunter's Roll on the ranged party.</li>
+<li><strong>HNMs.</strong> Wizard's + Warlock's for the mage alliance. Wild Card on the last push.</li>
+<li><strong>Besieged.</strong> The fastest way to Allied Notes and <strong>Luzaf's Ring</strong>.</li>
+</ul>
+<h3>The rules of endgame rolling</h3>
+<ol>
+<li><strong>Two rolls before the pull.</strong> Then reroll each one before it wears off.</li>
+<li><strong>Wear Luzaf's Ring</strong> so 16 yalms covers the melee and the mages behind them.</li>
+<li><strong>Know the party's jobs.</strong> Roll the one with a job bonus when you can. Wear the Commodore Tricorne when you can't.</li>
+<li><strong>Snake Eye on a 10, Fold on a bust.</strong> That's what they're for.</li>
+<li><strong>Save Wild Card</strong> for the moment the 2-hours have just been used.</li>
+</ol>
+<aside class="box chal">
+<p><strong>GAMBLER'S CHALLENGE — the perfect Chaos.</strong> Roll Chaos with a DRK in the party, and hit the lucky 4 (+25%) or an 11 (+31%) with the job bonus (+10). That's <strong>+35% or +41% Attack</strong> for everyone in range. Do it every time for a whole Dynamis run.</p>
+</aside>
+
+
+<header class="band" id="appendix-a"><span class="num">APPENDIX A</span><h2 class="ch">MACRO CHEAT SHEET</h2></header>
+<p><strong>Roll (one macro per roll)</strong></p>
+<pre><code>/equip ring1 &quot;Luzaf's Ring&quot;
+/equip head &quot;Commodore Tricorne&quot;
+/ja &quot;Chaos Roll&quot; &lt;me&gt;
+/wait 2
+/equip head &quot;Corsair's Tricorne&quot;
+</code></pre>
+<p><strong>Double-Up</strong></p>
+<pre><code>/ja &quot;Double-Up&quot; &lt;me&gt;
+</code></pre>
+<p><strong>Light Shot (sleep)</strong></p>
+<pre><code>/equip head &quot;Corsair's Tricorne&quot;
+/equip ear1 &quot;Moldavite Earring&quot;
+/ja &quot;Light Shot&quot; &lt;t&gt;
+</code></pre>
+<p><strong>Shoot</strong></p>
+<pre><code>/ra &lt;t&gt;
+</code></pre>
+<p><strong>Slug Shot</strong></p>
+<pre><code>/equip neck &quot;Qiqirn Collar&quot;
+/equip body &quot;Corsair's Frac&quot;
+/ws &quot;Slug Shot&quot; &lt;t&gt;
+/wait 3
+/equip body &quot;Pahluwan Khazagand&quot;
+</code></pre>
+<p><strong>Random Deal after the party's abilities</strong></p>
+<pre><code>/p Random Deal in 3 — use your timers now!
+/wait 3
+/ja &quot;Random Deal&quot; &lt;me&gt;
+</code></pre>
+
+<header class="band" id="appendix-b"><span class="num">APPENDIX B</span><h2 class="ch">LEVEL-BY-LEVEL CHECKLIST</h2></header>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lv</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>Unlock Corsair (<em>Luck of the Draw</em>). Corsair, Ninja, Hunter's and Chaos dice. Mars's Hexagun</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Monk's die if your party has a MNK</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Samurai die</td>
+</tr>
+<tr>
+<td>40</td>
+<td>AF1 (Trump Gun). Quick Draw: all eight cards. Evoker's die</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Rogue's die</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Fighter's die</td>
+</tr>
+<tr>
+<td>50</td>
+<td>AF2 (Culottes). Iron Bullets. Random Deal</td>
+</tr>
+<tr>
+<td>50+</td>
+<td>AF3 (Tricorne), with a party. Crafted AF letters from Leleroon</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Slug Shot (Marksmanship 175). Switch to /RNG for shooting groups</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Wizard's die if you'll do magic bursts</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Amemet Mantle +1, Trailer's Kukri</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Hexagun +1</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Steel Bullets</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Evisceration. Dusk gear, Behemoth Ring +1</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Snake Eye and Fold merits. Luzaf's Ring. Savage Blade and Detonator quests</td>
+</tr>
+</tbody>
+</table></div>
+
+<header class="band" id="appendix-c"><span class="num">APPENDIX C</span><h2 class="ch">SOURCES</h2></header>
+<ul>
+<li>Phoenix server code, github.com/phoenixffxi/Phoenix (commit 72d0ff1e): <code>scripts/globals/job_utils/corsair.lua</code> and <code>modules/era/lua/globals/job_utils/corsair.lua</code> (rolls, lucky and unlucky numbers, job bonus, bust, Double-Up, Snake Eye, Quick Draw), <code>src/map/utils/battleutils.cpp</code> (Random Deal, Wild Card, skillchain table), <code>scripts/combat/basic/ability_aoe.lua</code> (roll radius and Luzaf's Ring), <code>modules/era/sql/abyssea/job_adjustments.sql</code> and <code>revert_two_hours.sql</code> (recasts), <code>sql/abilities_charges.sql</code> (Quick Draw charges), <code>modules/era/lua/actions/weaponskills/marksmanship.lua</code> and <code>data/weapon_skills.yaml</code> (weapon skills), <code>data/skills.yaml</code>, <code>data/traits.yaml</code>, <code>data/merits.yaml</code>, <code>data/grades.yaml</code> and <code>data/stats.yaml</code> (skills, traits, merits, base stats), <code>scripts/items/*_die.lua</code> and <code>src/map/ability.cpp</code> (dice), <code>modules/era/lua/zones/{nashmau,al_zahbi}/npcs/</code> (dice vendors), <code>scripts/quests/ahtUrhgan/</code> (Luck of the Draw, COR AF1–AF3), <code>scripts/quests/hiddenQuests/Crafted_Corsair_Artifact.lua</code>, <code>scripts/quests/bastok/Shoot_First_Ask_Questions_Later.lua</code>, <code>scripts/globals/besieged.lua</code>, <code>scripts/battlefields/Mine_Shaft_2716/pulling_the_strings.lua</code>, <code>data/ecosystems.yaml</code>, zone <code>mobs.yaml</code> files with the Phoenix overlay, <code>sql/item_mods.sql</code>, <code>sql/synth_recipes.sql</code>, <code>modules/phoenix/lua/zones/npc_visibility.lua</code> (hidden ZNM, Einherjar and Nyzul NPCs).</li>
+<li>BG Wiki — quest walkthroughs, cross-checked against the scripts above.</li>
+<li>The project's leveling-camps guide for the camp list.</li>
+<li><a href="/guides/jobs/rse">Race Specific Equipment guide</a> · <a href="https://phoenix-xi.com/world-info?tab=calendar">Phoenix RSE calendar</a></li>
+</ul>
+</main></body></html>
