@@ -33,7 +33,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var F=null,GH=null,GP=null,GPERR=null;
 
 // ── Vana'diel time ───────────────────────────────────────────────────────────────────────────
-var VE=1009810800,VH=144,N=200; // epoch, real seconds per game hour, game hours shown (8 real hours)
+var VE=1009810800,VH=144,N=600; // epoch, real seconds per game hour, game hours shown (25 a real hour: the next 24 real hours)
 var DAYS=['Firesday','Earthsday','Watersday','Windsday','Iceday','Lightningday','Lightsday','Darksday'];
 var DAYN=['Firesday','Earthsday','Watersday','Windsday','Iceday','Lightningsday','Lightsday','Darksday'];
 var ELEM=['Fire','Earth','Water','Wind','Ice','Lightning','Light','Dark'];
@@ -159,6 +159,7 @@ function cells(){var st=hourStart(nowS()),c=[];for(var i=0;i<N;i++){var t=st+i*V
 var W=1000,PL=44,PR=12;
 function X(i){return PL+i*(W-PL-PR)/(N-1);}
 var CW=(W-PL-PR)/(N-1);
+function span(){return '24 hours';}
 function frame(c,H,top,bottom,opt){
   opt=opt||{};var t='';
   for(var i=0;i<N;i++){var n=c[i].v.hour>=20||c[i].v.hour<4;if(!n||(i>0&&(c[i-1].v.hour>=20||c[i-1].v.hour<4)))continue;
@@ -166,9 +167,10 @@ function frame(c,H,top,bottom,opt){
     t+='<rect x="'+(X(i)-CW/2)+'" y="'+top+'" width="'+((j-i+1)*CW)+'" height="'+(H-top-bottom)+'" fill="#6b7a99" opacity=".13"/>';i=j;}
   c.forEach(function(x,i){if(i>0&&x.v.hour===0){var xx=X(i)-CW/2;
     t+='<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="'+ECOL[x.v.dow]+'" stroke-opacity=".7" stroke-dasharray="3 3"/>';
-    if(opt.days)t+='<text x="'+(xx+4)+'" y="'+(top+11)+'" font-size="11" font-weight="700" fill="'+ECOL[x.v.dow]+'">'+DAYN[x.v.dow].replace('sday','').replace('day','')+(opt.moon?' · moon '+x.v.pct+'%':'')+'</text>';}});
-  var t0=c[0].t,t1=c[N-1].t,tk=Math.ceil(t0/3600)*3600;
-  for(;tk<=t1;tk+=3600){var x=PL+(tk-t0)/(t1-t0)*(W-PL-PR);
+    var room=CW*24,nm=DAYN[x.v.dow].replace('sday','').replace('day','');
+    if(opt.days&&room>=34)t+='<text x="'+(xx+3)+'" y="'+(top+11)+'" font-size="'+(room<60?9.5:11)+'" font-weight="700" fill="'+ECOL[x.v.dow]+'">'+(room<60?nm.slice(0,4):nm)+(opt.moon&&room>=110?' · moon '+x.v.pct+'%':opt.moon&&room>=60?' '+x.v.pct+'%':'')+'</text>';}});
+  var t0=c[0].t,t1=c[N-1].t,step=7200,tk=Math.ceil(t0/step)*step;
+  for(;tk<=t1;tk+=step){var x=PL+(tk-t0)/(t1-t0)*(W-PL-PR);
     t+='<line x1="'+x+'" x2="'+x+'" y1="'+(H-bottom)+'" y2="'+(H-bottom+4)+'" stroke="currentColor" opacity=".4"/>';
     if(opt.axis)t+='<text x="'+x+'" y="'+(H-bottom+16)+'" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">'+clock(tk)+'</text>';}
   var nx=PL+(nowS()-t0)/(t1-t0)*(W-PL-PR);
@@ -201,7 +203,7 @@ function renderFishCtl(){
     var f=F.f[fid];
     var opt=function(v,label,on){return '<option value="'+h(v)+'"'+(on?' selected':'')+'>'+label+'</option>';};
     var byZone={};Object.keys(spots).forEach(function(k){var z=k.split('|')[0];(byZone[z]=byZone[z]||[]).push(k);});
-    var spotSel='<select id="tmSpotSel" class="tm-in tm-sel">'+opt('','Best spot for the next 8 hours',!S.spot)+Object.keys(byZone).sort().map(function(z){
+    var spotSel='<select id="tmSpotSel" class="tm-in tm-sel">'+opt('','Best spot for the next '+span(),!S.spot)+Object.keys(byZone).sort().map(function(z){
       var ks=byZone[z].sort();if(ks.length===1)return opt(ks[0],h(spotName(ks[0])),S.spot===ks[0]);
       return '<optgroup label="'+h(z)+'">'+ks.map(function(k){return opt(k,h(k.split('|')[1]),S.spot===k);}).join('')+'</optgroup>';}).join('')+'</select>';
     var baitSel='<select id="tmBaitSel" class="tm-in tm-sel">'+opt('','Best bait',!S.bait)+Object.keys(baits).sort(function(a,b){return baits[b]-baits[a]||F.b[a][0].localeCompare(F.b[b][0]);}).map(function(b){
@@ -234,7 +236,7 @@ var OUT_COL={mob:'#e5534b',item:'#a371f7',nothing:'#6e7681'};
 function renderFishOut(){
   var el=$('tmFishOut'),sum=$('tmFishSum'),rt=$('tmFishRt');if(!el)return;
   var fid=S.fish&&F.f[S.fish]?S.fish:null;
-  if(!fid){el.innerHTML='<p class="tm-dim">Pick a fish to see what a cast brings up over the next 8 hours.</p>';sum.innerHTML='<span class="tm-dim">pick a fish</span>';rt.textContent='';return;}
+  if(!fid){el.innerHTML='<p class="tm-dim">Pick a fish to see what a cast brings up over the next '+span()+'.</p>';sum.innerHTML='<span class="tm-dim">pick a fish</span>';rt.textContent='';return;}
   var f=F.f[fid],c=cells(),sk=(S.skill!=null?S.skill:f[1])+gearBonus(),opt={weather:S.weather||1,apron:!!S.apron};
   var rodPick=S.rod?F.r.filter(function(r){return r[0]==S.rod;})[0]:null,rod=rodPick||defaultRod(fid);
   var list=combos(fid).filter(function(x){return (!S.spot||x.key===S.spot)&&(!S.bait||x.bid==S.bait);});
@@ -263,7 +265,7 @@ function renderFishOut(){
   if(!flat&&bi>=0)g+='<rect x="'+(X(bi)-CW/2)+'" y="'+top+'" width="'+((bj-bi+1)*CW)+'" height="'+(H-top-bottom)+'" fill="none" stroke="'+FISH_COL+'" stroke-width="2" stroke-dasharray="4 3"><title>Best stretch</title></rect>';
   g+=hover(c,H,top,bottom,function(x,i){var o=sr[i];return vlabel(x)+' · moon '+x.v.pct+'%\n'+layers.slice().reverse().map(function(L){return L.n+': '+(L.g(o)*100).toFixed(1)+'%';}).join('\n')+(o.nm>0.0005?'\n(NM within monsters: '+(o.nm*100).toFixed(2)+'%)':'');});
   var bname=F.b[R.cb.bid][0],where=spotName(R.cb.key),z=(F.z&&F.z[R.cb.key])||null;
-  var t='<div class="tm-dim" style="font-size:.85rem;margin:8px 0 4px">Showing <b style="color:var(--ink)">'+h(bname)+'</b> at <b style="color:var(--ink)">'+h(where)+'</b> with <b style="color:var(--ink)">'+h(rod?rod[1]:'no rod')+'</b>, skill '+sk+(S.spot&&S.bait?'':' (best '+(!S.spot&&!S.bait?'spot and bait':!S.spot?'spot':'bait')+' for the next 8 hours)')+'. Each band is a share of all casts.</div>';
+  var t='<div class="tm-dim" style="font-size:.85rem;margin:8px 0 4px">Showing <b style="color:var(--ink)">'+h(bname)+'</b> at <b style="color:var(--ink)">'+h(where)+'</b> with <b style="color:var(--ink)">'+h(rod?rod[1]:'no rod')+'</b>, skill '+sk+(S.spot&&S.bait?'':' (best '+(!S.spot&&!S.bait?'spot and bait':!S.spot?'spot':'bait')+' for the next '+span()+')')+'. Each band is a share of all casts; junk, monsters and "nothing" step when the moon changes phase.</div>';
   t+=svg(H,g);
   var mean=function(fn){return sr.reduce(function(a,o){return a+fn(o);},0)/N;};
   t+='<div class="tm-legend">'+layers.slice().reverse().map(function(L){return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+L.col+';opacity:'+(L.t?1:.75)+';vertical-align:-1px"></i> '+(L.t?'<b>':'')+h(L.n)+(L.t?'</b>':'')+' '+(mean(L.g)*100).toFixed(1)+'%</span>';}).join('')+'</div>';
@@ -271,7 +273,7 @@ function renderFishOut(){
   var o=sr[pk],share=o.fishTotal>0?o.fish[fid]/o.fishTotal:0,cpk=c[pk];
   var tide=f[4]===3?' It bites best at low tide (game hours 05 and 17).':f[4]===2?' It bites best at high tide (any game hour but 05 and 17).':f[4]===4?' It bites best at night (20:00–04:00 game time).':'';
   t+='<p class="tm-note" style="color:var(--ink-soft)">Chance a cast brings up <b>'+h(f[0])+'</b>: <b>'+(lo*100).toFixed(1)+'%</b> to <b>'+(hi*100).toFixed(1)+'%</b>. '+
-    (flat?'It barely changes over the next 8 hours. Per cast':'Best at <b>'+clock(cpk.t)+'</b> ('+DAYN[cpk.v.dow]+' '+pad(cpk.v.hour)+':00 game time'+(cpk.t>now?', in '+dur(cpk.t-now):', now')+')')+': '+
+    (flat?'It barely changes over the next '+span()+'. Per cast':'Best at <b>'+clock(cpk.t)+'</b> ('+DAYN[cpk.v.dow]+' '+pad(cpk.v.hour)+':00 game time'+(cpk.t>now?', in '+dur(cpk.t-now):', now')+')')+': '+
     (o.mob*100).toFixed(0)+'% monsters, '+(o.item*100).toFixed(0)+'% junk, '+(o.nothing*100).toFixed(0)+'% nothing; of the fish that bite, '+(share*100).toFixed(0)+'% are '+h(f[0])+'.'+tide+'</p>';
   var pinned=c.every(function(x,i){return hookChance(sk,fid,R.cb.bid,rod,x.v,ph[i])===20;});
   if(pinned)t+='<p class="tm-note" style="color:var(--ink-soft)"><b>Bait-proof fish.</b> Its hook chance sits at the server\'s minimum (20) whatever the bait, hour or moon, so its odds only move when the other fish at the spot change. '+(R.cb.rivals.length?'':'Here nothing else takes this bait, so the line stays flat: pick a spot with other fish to see it rise and fall.')+'</p>';
@@ -336,13 +338,17 @@ function renderDig(){
 }
 
 // ── Guild shops ────────────────────────────────────────────────────────────────────────────────
+var MAIN_CITY=["Lower Jeuno","Upper Jeuno","Port Jeuno","Ru'Lude Gardens","Northern San d'Oria","Southern San d'Oria","Port San d'Oria",
+  "Chateau d'Oraguille","Bastok Markets","Bastok Mines","Port Bastok","Metalworks","Windurst Waters","Windurst Walls","Windurst Woods","Port Windurst","Heavens Tower"];
 var LCOL={Fishing:'#6fb8ff',Cooking:'#e3a75e',Alchemy:'#5eb8a0',Woodworking:'#b08a5a',Smithing:'#8d94a3',Goldsmithing:'#e0b64c',Clothcraft:'#c98fb5',Leathercraft:'#b5763f',Bonecraft:'#d8ccb0',Tenshodo:'#e5534b'};
 function shopOpen(s,v){return v.hour>=s.open&&v.hour<s.close;}
 function renderShops(){
   var el=$('tmShopsBd'),sum=$('tmShopsSum'),rt=$('tmShopsRt');if(!el||!GH)return;
   var labels=[];GH.shops.forEach(function(s){if(labels.indexOf(s.label)<0)labels.push(s.label);});labels.sort();
-  var t=chips('Show',labels.map(function(l){return chip(S.shops.indexOf(l)>=0,h(l),'data-shop="'+h(l)+'"','',LCOL[l]);}));
-  var shops=GH.shops.filter(function(s){return S.shops.indexOf(s.label)>=0;});
+  var all=S.shopScope==='all';
+  var t=chips('Where',[chip(!all,'Main cities','data-scope="main"',"Jeuno, San d'Oria, Bastok and Windurst"),chip(all,'All locations','data-scope="all"','Every guild shop, ships and outposts included')]);
+  t+=chips('Show',labels.map(function(l){return chip(S.shops.indexOf(l)>=0,h(l),'data-shop="'+h(l)+'"','',LCOL[l]);}));
+  var shops=GH.shops.filter(function(s){return S.shops.indexOf(s.label)>=0&&(all||s.zones.some(function(z){return MAIN_CITY.indexOf(z)>=0;}));});
   var c=cells(),now=nowS(),v=vt(now);
   if(shops.length){
     var row=34,top=16,bottom=24,H=top+16+shops.length*row+bottom,g=frame(c,H,top,bottom,{days:true,axis:true});
@@ -358,10 +364,11 @@ function renderShops(){
     t+=svg(H,g);
     var s0=shops[0],open=shopOpen(s0,v),nx=open?((s0.close*60-v.mod)*60/25):(((v.hour<s0.open?s0.open:24+s0.open)*60-v.mod)*60/25);
     rt.textContent=s0.label+' ('+s0.zones[0]+') '+(open?'open · closes in '+dur(nx):'closed · opens in '+dur(nx));
-  }else{t+='<p class="tm-dim">Click a guild above to show it.</p>';rt.textContent='';}
+  }else{t+='<p class="tm-dim">'+(S.shops.length&&!all?'None of those guilds has a shop in the main cities. Switch to All locations to see the rest.':'Click a guild above to show it.')+'</p>';rt.textContent='';}
   t+='<p class="tm-note">Colored = open, in game time. A shop sells from its opening hour until its closing hour. The gold tick marks its guild holiday, which only closes it if the server has holidays turned on: that\'s off by default and Phoenix\'s setting isn\'t public.</p>';
   el.innerHTML=t;
   sum.innerHTML='<span class="tm-dim">click a guild to show or hide it</span>';
+  Array.prototype.forEach.call(el.querySelectorAll('.tm-c[data-scope]'),function(b){b.onclick=function(){S.shopScope=this.dataset.scope;save();renderShops();};});
   Array.prototype.forEach.call(el.querySelectorAll('.tm-c[data-shop]'),function(b){b.onclick=function(){var l=this.dataset.shop,i=S.shops.indexOf(l);if(i<0)S.shops.push(l);else S.shops.splice(i,1);save();renderShops();};});
 }
 
