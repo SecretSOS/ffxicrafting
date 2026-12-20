@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0c1728">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.0ccbad75.css">
+<link rel="stylesheet" href="/style.e50a91c0.css">
 <style>
 
 /* ===== BASE (stand-in for style.css) ===== */
@@ -99,7 +99,7 @@
 .fish-card p{margin:0;font-size:.86rem;color:var(--ink-soft)}
 
 </style>
-<script src="/site.189d73c0.js"></script>
+<script src="/site.a013e687.js"></script>
 <script>(function(){
 var u=new URL(location.href);
 if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
@@ -311,7 +311,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    </tbody>
   </table>
   <div class="guide-protip"><b>Worm cheap, not good.</b> Five worms take a shop egg from under 1% to about 9% for any rare color. On a Somewhat Warm egg the same five worms cut 22% to about 10%.</div>
-  <div class="guide-tip"><b>Feeding a worm run.</b> Each worm fills 64 of 255 hunger, so a hungry chick takes about three a day. Feeding a completely full chick risks a stomachache the next day (cure: Garidav Wildgrass). Ten worms cost about 20 stat points spread over four stats, early enough for care plans to make up.</div>
+  <div class="guide-tip"><b>Feeding a worm run.</b> Each worm fills 64 of 255 hunger, so a hungry chick takes about three a day. Feeding a completely full chick risks a stomachache the next day, but on Phoenix that's only a scene. Ten worms cost about 20 stat points spread over four stats, early enough for care plans to make up.</div>
   <div class="guide-note"><b>From the code:</b> the developers list the gene change as a guess, not a retail capture, so Phoenix may change it later.</div>
  </div>
 </section>
@@ -339,9 +339,9 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <ul class="mech-list">
    <li><b>No plan changes color.</b> For each gene slot the chick takes the father's or mother's gene, 50/50, then a 5% chance to mutate to a random color.</li>
    <li><b>Abilities:</b> a chick inherits at most one. With any parent ability, the chance is 60% plus 3% per Receptivity rank averaged over both parents: two First-class parents give 81%.</li>
-   <li><b>A chick born with an ability</b> can still learn one more from a story.</li>
+   <li><b>A chick born with an ability</b> can still learn one more from a story. Born with one you don't want? Erase it with Lethe soup before learning anything: once two are learned, the soup picks one at random.</li>
   </ul>
-  <div class="guide-protip"><b>A Bore chick.</b> If a parent carries Treasure Finder, which does nothing on Phoenix, skip the Sports ticket. Better: earn the Bore story and hold it. A story you never tell stays on your character, so you can tell it to the chick once it's an adolescent with Impressive DSC.</div>
+  <div class="guide-protip"><b>A Bore chick.</b> If a parent carries Treasure Finder, which does nothing on Phoenix, skip the Sports ticket. Want Bore in the bloodline? Teach it to the parent before it retires. A learned ability can pass to the chick; a story you're holding can't, because retiring a bird deletes every story key item you have.</div>
   <div class="guide-note"><b>From the code:</b> the mutation rate, ability chances, plan leans and male chances are developer guesses.</div>
  </div>
 </section>
@@ -352,32 +352,33 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
  <div class="prose">
   <p>No food changes color except the Parasite Worm. Food moves stats by 2 points at a time and a rank is 32 points, so care plans do the real work. Hunger and affection both run 0 to 255.</p>
   <table class="route-tbl">
-   <thead><tr><th>Food</th><th>Hunger</th><th>Affection</th><th>Effect</th></tr></thead>
+   <thead><tr><th>Food</th><th>Hunger</th><th>Affection</th><th>Effect</th><th>Digging bird</th></tr></thead>
    <tbody>
-    <tr><td class="sk">Gysahl Greens</td><td>+104</td><td>+8</td><td>Plain filler</td></tr>
-    <tr><td class="sk">Sharug Greens</td><td>+64</td><td>+8</td><td>15%: +2 STR or END</td></tr>
-    <tr><td class="sk">Azouph Greens</td><td>+128</td><td>+24</td><td>15%: +2 DSC or RCP</td></tr>
-    <tr><td class="sk">Vomp Carrot</td><td>+96</td><td>+8</td><td>+2 STR, +2 END, −2 DSC, −2 RCP</td></tr>
-    <tr><td class="sk">Zegham Carrot</td><td>+96</td><td>+8</td><td>−2 STR, −2 END, +2 DSC, +2 RCP</td></tr>
-    <tr><td class="sk">San d'Orian Carrot</td><td>+96</td><td>+8</td><td>15%: +2 to a random stat</td></tr>
-    <tr><td class="sk">Cupid Worm</td><td>+80</td><td>+120</td><td>−2 STR, −2 END</td></tr>
-    <tr><td class="sk">Parasite Worm</td><td>+64</td><td>0</td><td>−2 random stat; rewrites one color gene</td></tr>
-    <tr><td class="sk">Gregarious Worm</td><td>+224</td><td>0</td><td>+20 energy; −2 DSC, −2 RCP</td></tr>
-    <tr><td class="sk">Chocolixir / Hi-Chocolixir</td><td>+128 / +96</td><td>0</td><td>Energy to full</td></tr>
-    <tr><td class="sk">Celerity / Tornado Salad</td><td>+96 / +64</td><td>0</td><td>Cures every bad condition, next day</td></tr>
-    <tr><td class="sk">Gausebit Wildgrass</td><td>+16</td><td>+8</td><td>Cures injury</td></tr>
-    <tr><td class="sk">Tokopekko Wildgrass</td><td>+16</td><td>+8</td><td>Cures sickness</td></tr>
-    <tr><td class="sk">Garidav Wildgrass</td><td>+16</td><td>+8</td><td>Cures stomachache</td></tr>
-    <tr><td class="sk">Chocotonic</td><td>+32</td><td>−48</td><td>Wakes a sleeping bird</td></tr>
-    <tr><td class="sk">Lethe Consomme / Potage</td><td>+64</td><td>+8</td><td>25%: erases one learned ability</td></tr>
-    <tr><td class="sk">Vegetable Paste</td><td>chick +64</td><td>chick +16</td><td>Chick filler</td></tr>
-    <tr><td class="sk">Herb Paste</td><td>chick +64</td><td>chick +16</td><td>Chick: cures stomachache, sickness, injury</td></tr>
-    <tr><td class="sk">Carrot Paste</td><td>chick +160</td><td>chick +8</td><td>±2 to a random stat</td></tr>
-    <tr><td class="sk">Worm Paste</td><td>chick +128</td><td>chick +24</td><td>Chick: −2 to a random stat</td></tr>
+    <tr><td class="sk">Gysahl Greens</td><td>+104</td><td>+8</td><td>Plain filler</td><td>Every day. Cheapest affection (68 at vendors); keeps paid plans from draining it.</td></tr>
+    <tr><td class="sk">Sharug Greens</td><td>+64</td><td>+8</td><td>15%: +2 STR or END</td><td>Fine swap for Gysahl in the Vomp phase. Grow: Wildgrass + Lightning.</td></tr>
+    <tr><td class="sk">Azouph Greens</td><td>+128</td><td>+24</td><td>15%: +2 DSC or RCP</td><td>Best greens before Bore: 3× the affection, a shot at DSC. Grow: Wildgrass + Ice.</td></tr>
+    <tr><td class="sk">Vomp Carrot</td><td>+96</td><td>+8</td><td>+2 STR, +2 END, −2 DSC, −2 RCP</td><td>Only after Bore and Burrow are learned. Grow: Wildgrass + Earth.</td></tr>
+    <tr><td class="sk">Zegham Carrot</td><td>+96</td><td>+8</td><td>−2 STR, −2 END, +2 DSC, +2 RCP</td><td>Days 4–28: the DSC engine. Grow: Wildgrass + Ice.</td></tr>
+    <tr><td class="sk">San d'Orian Carrot</td><td>+96</td><td>+8</td><td>15%: +2 to a random stat</td><td>Harmless small upside; Kopopo sells it. Not needed.</td></tr>
+    <tr><td class="sk">Cupid Worm</td><td>+80</td><td>+120</td><td>−2 STR, −2 END</td><td>Emergency affection only; costs speed and ride time.</td></tr>
+    <tr><td class="sk">Parasite Worm</td><td>+64</td><td>0</td><td>−2 random stat; rewrites one color gene</td><td>Color gamble only. Skip on a stat build.</td></tr>
+    <tr><td class="sk">Gregarious Worm</td><td>+224</td><td>0</td><td>+20 energy; −2 DSC, −2 RCP</td><td>Avoid before Bore. After: energy for one more walk. Feed it first: a Completely Full bird gets no energy from food.</td></tr>
+    <tr><td class="sk">Chocolixir / Hi-Chocolixir</td><td>+128 / +96</td><td>0</td><td>Energy to full</td><td>Two extra long walks while hunting Pulonono for Bore. Feed it before the carrots and greens: a Completely Full bird gets no energy from it.</td></tr>
+    <tr><td class="sk">Celerity / Tornado Salad</td><td>+96 / +64</td><td>0</td><td>Cures every bad condition, next day</td><td>Skip: conditions do nothing on Phoenix.</td></tr>
+    <tr><td class="sk">Gausebit Wildgrass</td><td>+16</td><td>+8</td><td>Cures injury</td><td>Skip (cosmetic).</td></tr>
+    <tr><td class="sk">Tokopekko Wildgrass</td><td>+16</td><td>+8</td><td>Cures sickness</td><td>Skip (cosmetic).</td></tr>
+    <tr><td class="sk">Garidav Wildgrass</td><td>+16</td><td>+8</td><td>Cures stomachache</td><td>Skip (cosmetic).</td></tr>
+    <tr><td class="sk">Chocotonic</td><td>+32</td><td>−48</td><td>Wakes a sleeping bird</td><td>Only if Resting put it to sleep.</td></tr>
+    <tr><td class="sk">Lethe Consomme / Potage</td><td>+64</td><td>+8</td><td>25%: erases one learned ability</td><td>Only to erase an unwanted ability.</td></tr>
+    <tr><td class="sk">Vegetable Paste</td><td>chick +64</td><td>chick +16</td><td>Chick filler</td><td>Skip: affection maxes by Day 9 on carrot plans anyway.</td></tr>
+    <tr><td class="sk">Herb Paste</td><td>chick +64</td><td>chick +16</td><td>Chick: cures stomachache, sickness, injury</td><td>Skip: its cures do nothing here, and an adult loses 48 affection.</td></tr>
+    <tr><td class="sk">Carrot Paste</td><td>chick +160</td><td>chick +8</td><td>±2 to a random stat</td><td>Skip: a coin flip, ±2 to a random stat.</td></tr>
+    <tr><td class="sk">Worm Paste</td><td>chick +128</td><td>chick +24</td><td>Chick: −2 to a random stat</td><td>Skip: always −2 to a stat.</td></tr>
    </tbody>
   </table>
   <ul class="mech-list">
-   <li><b>A completely full bird</b> gets no energy from food and risks a stomachache the next day.</li>
+   <li><b>A completely full bird</b> gets no energy from food and risks a stomachache the next day. On Phoenix the stomachache is only a scene: it changes no stats.</li>
+   <li><b>Grow your own:</b> Wildgrass Seeds fed an Ice Crystal give Zegham Carrots or Azouph Greens, fed Earth give Vomp Carrots, fed Lightning give Sharug Greens (gardening_results.sql). PowerTool's Garden tab has the exact odds.</li>
    <li><b>Cures</b> clear the condition at the next daily report, not straight away.</li>
    <li><b>Traded together,</b> foods are eaten in order: cures, elixirs, stat foods, then plain food.</li>
   </ul>
@@ -423,7 +424,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <li><b>From Day 64, plans only add.</b> A stable adult on Delivering Messages gains Strength and loses no Receptivity.</li>
    <li><b>The four stats share a 639-point cap,</b> and each stops at 255. At the cap only losses or food trade points between stats.</li>
    <li><b>Ranks:</b> Poor 0 · Substandard 32 · A bit deficient 64 · Average 96 · Better than average 128 · Impressive 160 · Outstanding 192 · First-class 224.</li>
-   <li><b>Resting</b> cures each bad condition half the time.</li>
+   <li><b>Resting</b> cures each bad condition half the time, but it puts the bird to sleep, and on Phoenix the bad conditions do nothing anyway.</li>
   </ul>
   <div class="guide-tip"><b>Money maker.</b> Delivering Messages, Digging for Treasure and Acting in a Play pay 400 gil on a good day. After Day 64 they can't lower stats, so a finished bird can run them daily for gil.</div>
   <div class="guide-note"><b>From the code:</b> the 2 to 3 points per arrow, poor-day halving, Basic Care's 1 day in 6 and the Day 64 rule are developer guesses.</div>
@@ -450,14 +451,18 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
     <li>Meeting chance: 21% short, 15% regular, 18% long, +1% per 16 RCP above 63.</li>
     <li>Item chance: 18%, 26%, 15%.</li>
     <li>Your first regular walk always meets the rival chocobos.</li>
-    <li>Energy: 24 / 32 / 38 in clear weather.</li></ul></div>
+    <li>Finished Save My Son (the quest before the Beastmaster unlock)? Dietmund turns up once per character on a long walk and takes that meeting. He has no story.</li>
+    <li>Energy: 24 / 32 / 38 when the walk zone is clear or sunny, 30 / 40 / 48 otherwise, and a walk needs the higher number to start. Jugner Forest is clear or sunny only about 1 time in 8.</li>
+    <li>A day starts at 100 energy minus the care plan's cost: 2 regular walks a day at most, and 2 long walks in any weather only on a plan costing 4 or less (Basic Care, Music, Exercising). A paid adult plan leaves room for one.</li></ul></div>
    <div class="col-card"><h4>How Stories Work</h4><ul class="mech-list">
-    <li>Tell a Story costs 11 energy and adds 1 DSC every time.</li>
+    <li>Tell a Story costs 11 energy (14 unless San d'Oria is clear or sunny) and adds 1 DSC every time.</li>
     <li>25% chance per telling to learn, if DSC meets the need.</li>
     <li>Learning uses the story up; a failed telling keeps it.</li>
-    <li>Two abilities at most. Extra tellings give +2 to a stat.</li></ul></div>
+    <li>Two abilities at most. Extra tellings give +2 to a stat.</li>
+    <li>You pick which story to tell. Brutus shares the long walk and hands over the Curious story (Canter) on his third meeting, so tell only the stories you want in a slot.</li></ul></div>
   </div>
-  <div class="guide-protip"><b>Stories are per bird, keys are per character.</b> Every new bird starts its walk meetings at zero, so each chick can earn its own copy. A story you never tell stays on your character for a later bird. Re-register after learning an ability.</div>
+  <div class="guide-protip"><b>Stories are per bird.</b> Every new bird starts its walk meetings at zero, so each chick earns its own copy. Re-register after learning an ability.</div>
+  <div class="guide-warning"><b>Retiring wipes your stories.</b> Retiring or giving up a bird deletes every story key item you hold, told or not (retirement.lua). You can't save a story for the next chick, so teach it before you retire. Learned the hard way: we held a Bore story for the next bird, and it was gone.</div>
   <div class="guide-note"><b>From the code:</b> the 25% learning chance, DSC needs, Receptivity bonus and walk rates are developer guesses.</div>
  </div>
 </section>
@@ -552,10 +557,10 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <section class="chapter" id="ch13">
  <div class="chapter-hdr"><span class="chapter-num">Chapter 13</span><h2>Game Plan: A Finished Bird</h2></div>
  <div class="prose">
-  <p>Worked example: GoldGust, a yellow male past Day 64 with First-class DSC and RCP, Poor STR and END, and Treasure Finder.</p>
+  <p>Worked example: GoldGust, a yellow male past Day 64 with First-class DSC and RCP, Poor STR and END, Treasure Finder and Burrow.</p>
   <ol class="qs-steps">
-   <li><span>Long walks to Jugner Forest until Pulonono gives the Youthful Chocobo story. His second slot is free, so no Lethe soup is needed.</span></li>
-   <li><span>Decide: teach Bore to the finished bird, or hold the story for a chick.</span></li>
+   <li><span>Both his slots are full, so a Youthful story told to him only adds 2 RCP. Lethe soup would erase Treasure Finder or Burrow at random.</span></li>
+   <li><span>Don't hold a story for a chick: retiring him deletes it. To pass Bore down, use Lethe soup and teach it to him before he retires.</span></li>
    <li><span>Run Delivering Messages for Strength, and re-register after every change.</span></li>
    <li><span>Choose a borrowed card's goal before trading it in: about 37% black unwormed, or a 10% rare-color gamble with worms.</span></li>
    <li><span>For a rare color without level 75 access: Dabih Jajalioh's shop eggs plus 5 to 10 Parasite Worms between Days 4 and 18.</span></li>
@@ -620,18 +625,21 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <li><b>Days 64–91:</b> Carrying Packages</li>
    <li><b>Days 92–128:</b> Exercising in Group</li>
   </ul>
-  <p>Every plan feeds Gysahl Greens daily to keep affection high, starts from a Dabih Jajalioh shop egg (1,040 gil), and stops lowering stats at Day 64.</p>
+  <p>Every plan feeds Gysahl Greens daily to keep affection high, starts from a Dabih Jajalioh shop egg (1,040 gil), and stops lowering stats at Day 64. These are the plans without the two upgrades below (the Basic Care hunt for Bore and the Vomp switch). PowerTool's raising tracker runs the upgraded High Roller.</p>
 
   <h3 class="sec-h3">Getting Bore and Burrow</h3>
   <ul class="mech-list">
    <li><b>Burrow:</b> regular walks to La Theine Plateau until Zopago tells the Worrisome Chocobo story on your third meeting. Teach it once DSC reaches 64; all three plans get there early.</li>
    <li><b>Bore:</b> long walks to Jugner Forest from Day 29. Each trip meets Pulonono or Brutus at 50/50, so plan on extra trips. A failed telling keeps the story, so the cheap plan collects it early and teaches it once DSC hits 160 at Day 59.</li>
+   <li><b>Hunt on Basic Care.</b> From Day 29 until Bore sticks, put the bird on Basic Care instead of a paid plan. It leaves 98 energy, enough for two long walks a day in any weather, and it holds DSC and RCP (RCP adds to the meeting chance). Simulated 10,000 times on the server's rules: Bore around Day 40 (10–90%: Days 34–51), against about Day 55 on paid plans. A Chocolixir a day, fed before the carrots, brings it to about Day 35. Keep feeding 2 Zegham Carrots a day through the hunt too: STR and END are near 0 anyway, and the extra RCP raises the meeting chance, so in the same simulation Bore comes about a day sooner (59% of birds by Day 40, against 54%) and every bird stays at DSC 160 or more. The cost is about two days at the end: with two Vomps a day, First-class STR and END land around Day 60 instead of 58.</li>
    <li><b>Re-register</b> at the stables after each new ability or stat change.</li>
   </ul>
 
   <div class="guide-protip"><b>Where the money stops helping.</b> Three carrots a day gets DSC to 160 by Day 18, but long walks don't start until Day 29, so the third carrot buys nothing. Vomp Carrots push STR and END but pull DSC back down, and pastes are random or only feed chicks. The High Roller plan is really "Zegham Carrots early" and nothing more.</div>
   <div class="guide-tip"><b>Optional for High Rollers:</b> a bred egg from the Hiking plan adds +8 DSC at the start, if you have a partner bird.</div>
-  <div class="guide-note"><b>How these plans were made.</b> PowerTool's chocobo planner runs the server's care plan math day by day on expected values: average success rolls, no illness or injury, daily greens. Real birds will drift a few points either way. In every plan END lands 1–5 points short of First-class (224) because STR overshoots to 255 inside the 639 cap. Carrot prices are Phoenix AH stack sales from December 18, 2026: Zegham about 22,000–24,000 a stack, Vomp about 29,000.</div>
+  <div class="guide-protip"><b>The Vomp switch: finish SS Strength and SS Endurance.</b> Once Bore and Burrow are both learned they stay learned, so DSC can drop. Switch the daily carrots to Vomp: each one moves 2 points from DSC and RCP into STR and END, which is the only way past the 639 cap's squeeze on END. With the Basic Care hunt on the High Roller plan and Bore learned on Day 40, switch to one Vomp a day plus Carrying Packages: STR and END both reach First-class (224) around Day 63–65 and finish near 246, for about 25 Vomp Carrots. Two a day gets there around Day 59–60 for about 40. Past 224 nothing improves: speed and ride time both stop at First-class. <b>Never start before Bore is learned</b>: the story checks for 160 DSC every telling. DSC and RCP end near zero, which only matters if you plan to breed the bird.</div>
+  <div class="guide-warning"><b>Feeding on Phoenix is only about stats and affection.</b> Hunger itself changes nothing, and of all the bad conditions only Sleeping (after Resting) and Running Away (affection at zero) do anything: sickness, injury and stomachache are just scenes. So feed a full chick anyway, hatch day included, and skip the cures and pastes. What does matter: daily greens during paid plans, or affection drains toward zero, plan success drops up to 35%, and a bird at zero affection can run away (4% a day, losing that day).</div>
+  <div class="guide-note"><b>How these plans were made.</b> PowerTool's chocobo planner runs the server's care plan math day by day on expected values: average success rolls, daily greens (illness and injury don't change stats on Phoenix). Real birds will drift a few points either way. Without the Vomp switch, END lands 1–5 points short of First-class (224) because STR overshoots to 255 inside the 639 cap. Carrot prices are Phoenix AH stack sales from December 18, 2026: Zegham about 22,000–24,000 a stack, Vomp about 29,000.</div>
  </div>
 </section>
 
@@ -648,7 +656,6 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <p><a href="https://github.com/phoenixffxi/Phoenix/tree/beta/scripts/globals/hobbies/chocobo_raising">Phoenix chocobo raising code</a> · <a href="https://github.com/phoenixffxi/Phoenix/tree/beta/modules/phoenix/lua/globals/hobbies/chocobo_digging">Phoenix digging module</a> · <a href="https://github.com/LandSandBoat/server/tree/base/scripts/globals/hobbies/chocobo_raising">LandSandBoat chocobo raising code</a></p>
  </div>
 </section>
-
 </div>
 <footer id="siteFooter"></footer>
 </main>

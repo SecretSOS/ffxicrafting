@@ -1,128 +1,204 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "New top-bar clock and calendar",
+    "desc": "The top bar is now a Vana'diel clock and 8-day calendar: game time and date, day or night, and how long until the next game day in real time, then each coming day's element and moon. On the right are countdowns to the next tide change, the next full or new moon, the guild turn-in reset and the weekly conquest tally. Moon phases and tides follow the server's own math: low tide is the 05:00 and 17:00 game hours, which 59 fish bite better at, including Bluetail, Moat Carp, Silver Shark and Emperor Fish. Guild shop hours have left the top bar for now and will return on a Personal Timers page. Recent Updates now sits at the top of the sidebar.",
+    "tags": [
+      "site"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Chocobo Raising guide: faster Bore, and stories don't carry over",
+    "desc": "Retiring or giving up a chocobo deletes every story key item you hold, so a story can't be saved for the next bird: teach it first. New Bore strategy: from Day 29, Basic Care instead of a paid plan leaves energy for two long walks a day, so Bore usually comes around Day 40 instead of Day 55. Feeding 2 Zegham Carrots a day through the hunt brings it about a day sooner. Also added: the Vomp Carrot switch to finish First-class Strength and Endurance, a Digging bird column for every food, Chocolixir timing (a completely full bird gets no energy from it), walk energy and weather, choosing which story to tell, inherited abilities and Lethe soup, Dietmund, and why sickness and injury don't matter on Phoenix.",
+    "tags": [
+      "guides",
+      "chocobo"
+    ]
+  },
+  {
     "date": "2026-12-19",
     "title": "HD zone maps with vendor locations, tidier zone pages",
     "desc": "104 zone pages now show Remapster's hand-drawn HD maps (CC BY-SA 4.0), with every floor for multi-floor zones and a red dot on each vendor. Each vendor shows its map square, and hovering a vendor's name highlights it on the map. Zone page sections are now tiles that open in place instead of one long scroll. The Vendor Directory categories are now tiles with icons, and regional merchants show their city and map square. Also fixed: chocobo digging weights showed 0, some vendors appeared twice, and 15 vendors had no location (now filled from Phoenix's server data).",
-    "tags": ["zones", "maps", "vendors", "site"]
+    "tags": [
+      "zones",
+      "maps",
+      "vendors",
+      "site"
+    ]
   },
   {
     "date": "2026-12-18",
     "title": "New: Chocobo Raising guide, and a tidier menu",
     "desc": "A full chocobo raising guide built from the Phoenix server code: what each stat does, how chocobo colors work and the odds for every color, Parasite Worms, breeding, feeding, care plans, walks and ability stories, Bore and Burrow digging tables, and three digging chocobo plans (cheap, middle of the road, high roller). It sits in a new Guides section of the sidebar. Conquest moved to the top of the sidebar, and the Seasonal menu and event guides were retired.",
-    "tags": ["guides", "chocobo", "site"]
+    "tags": [
+      "guides",
+      "chocobo",
+      "site"
+    ]
   },
   {
     "date": "2026-12-12",
     "title": "New: Crafting Recipes and Crafting Planner",
     "desc": "Crafting Recipes lists every Phoenix synthesis with your own odds (success, HQ and skill-up chance from the levels you enter), every subcraft requirement, and where to buy each ingredient with its map square. Crafting Planner builds a route from your skill to your goal: which recipe to make at each step, about how many synths, the guild rank tests on the way, and a shopping list per step. Recipes were also audited against the craftbook addon and now include Phoenix's era reversions (Fuma Shuriken makes 3, Lu Shang's repair needs Woodworking 80).",
-    "tags": ["crafting", "tools", "site"]
+    "tags": [
+      "crafting",
+      "tools",
+      "site"
+    ]
   },
   {
     "date": "2026-12-11",
     "title": "Vendor data rebuilt from the Phoenix server",
     "desc": "Map grid squares are now worked out per zone from each NPC's server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them, conquest overseer items are grouped by nation, and NPC dots on zone maps now line up with the map. Map positions use data from the craftbook addon by Frankie-hz. Next up: reworking the item and crafting pages.",
-    "tags": ["vendors", "conquest", "site"]
+    "tags": [
+      "vendors",
+      "conquest",
+      "site"
+    ]
   },
   {
     "date": "2026-12-08",
     "title": "Fishing Codex: isolation shown on every bait",
     "desc": "Each bait on a fish's Codex card now shows Isolated when it catches only that fish somewhere, or how many other fish share its best pool. The Baits header flags Isolation available, and clicking Isolated opens the Isolation table for that fish. Suggested by Fail.",
-    "tags": ["fishing", "site"]
+    "tags": [
+      "fishing",
+      "site"
+    ]
   },
   {
     "date": "2026-12-02",
     "title": "Item search fixed",
     "desc": "A bug left item pages out of the site's search listings. It has been corrected, and item searching should be functional again.",
-    "tags": ["fix", "site"]
+    "tags": [
+      "fix",
+      "site"
+    ]
   },
   {
     "date": "2026-11-30",
     "title": "Starlight Celebration guide, Conquest page & seasonal nav",
     "desc": "Added a Starlight Celebration event guide with quest walkthroughs, Dream Hat +1 upgrade path, and reward tables. New hidden Conquest standings page (live data from Phoenix). Harvest Festival page fix. Seasonal events now have their own nav dropdown.",
-    "tags": ["guides", "site"]
+    "tags": [
+      "guides",
+      "site"
+    ]
   },
   {
     "date": "2026-11-25",
     "title": "Data audit: recipe yield & NPC sell price fixes",
     "desc": "Fixed Tonosama Rice Ball NQ yield (was x4, now correct x2 matching live server). Added recipe override system for live-server hotfixes not yet in repo SQL. Fixed 208 item NPC sell prices via Phoenix baseSell overlays.",
-    "tags": ["data"]
+    "tags": [
+      "data"
+    ]
   },
   {
     "date": "2026-11-23",
     "title": "All base job guides added",
     "desc": "Added job guides for Warrior, Monk, White Mage, Black Mage, Red Mage, and Thief. Jobs dropdown now separates base jobs from advanced jobs. Race Gear (RSE) guide also added.",
-    "tags": ["guides"]
+    "tags": [
+      "guides"
+    ]
   },
   {
     "date": "2026-11-23",
     "title": "Site trim: removed Shopping List & BCNM Profit Ranker",
     "desc": "Removed the Shopping List and BCNM Profit Ranker pages to focus the site on its core tools. The main BCNM loot table remains. Sidebar reorganized into Market Tools and Gathering Tools sections.",
-    "tags": ["site"]
+    "tags": [
+      "site"
+    ]
   },
   {
     "date": "2026-11-18",
     "title": "Job Guides & Christmas theme",
     "desc": "Added Job Guides section (Beastmaster, White Mage, Ninja) to navigation. New Christmas theme in the theme toggle. Removed Harvest Festival until next year.",
-    "tags": ["site", "guides"]
+    "tags": [
+      "site",
+      "guides"
+    ]
   },
   {
     "date": "2026-11-17",
     "title": "CDN optimization: versioned assets & caching",
     "desc": "Versioned JS/CSS with content hashes for immutable caching. Bundled 7 scripts into 1 bundle + 3 inlined, cutting per-page requests roughly in half. Added cache headers for static assets, sprites, and data files.",
-    "tags": ["site", "performance"]
+    "tags": [
+      "site",
+      "performance"
+    ]
   },
   {
     "date": "2026-11-10",
     "title": "Guides marked under revision",
     "desc": "All fishing guides (Fishing 101, Fishing Leveling, Fishing + Cooking) now show an 'Under Revision' banner while we review them for accuracy.",
-    "tags": ["guides"]
+    "tags": [
+      "guides"
+    ]
   },
   {
     "date": "2026-11-08",
     "title": "Fishing Codex: skill-up advisor overhaul",
     "desc": "Skill-up advisor now uses current server formulas (break/snap/lose/land), shows lose% column, in-city toggle, condition badges, and correct skill-up percentages. Fixed moon phase labels for 78 fish.",
-    "tags": ["fishing", "tools"]
+    "tags": [
+      "fishing",
+      "tools"
+    ]
   },
   {
     "date": "2026-11-01",
     "title": "Bug report form & changelog",
     "desc": "Added a site feedback form for reporting data errors and a changelog to track updates.",
-    "tags": ["site"]
+    "tags": [
+      "site"
+    ]
   },
   {
     "date": "2026-11-01",
     "title": "Fishing Codex: TBA fish & zones",
     "desc": "10 WOTG fish marked as TBA (not yet catchable on Phoenix). Skill-Up Advisor now shows fishing zones. TBA fish filtered from advisor and profit calculator.",
-    "tags": ["fishing"]
+    "tags": [
+      "fishing"
+    ]
   },
   {
     "date": "2026-10-29",
     "title": "Fishing data audit",
     "desc": "Fixed 5 rod rank values, re-added desynth recipes to profit finder, corrected bait affinities for several fish.",
-    "tags": ["fishing", "data"]
+    "tags": [
+      "fishing",
+      "data"
+    ]
   },
   {
     "date": "2026-10-28",
     "title": "Vendor Directory launched",
     "desc": "New tool: browse all NPC shops, guild merchants, regional vendors, conquest vendors, and curio vendors with prices and positions.",
-    "tags": ["tools"]
+    "tags": [
+      "tools"
+    ]
   },
   {
     "date": "2026-10-15",
     "title": "Fishing Codex launched",
     "desc": "New Fishing Codex SPA replacing 198 static pages. 138 fish, 39 baits, 20 rods with zones, conditions, rod compatibility, recipes, and AH prices.",
-    "tags": ["tools", "fishing"]
+    "tags": [
+      "tools",
+      "fishing"
+    ]
   },
   {
     "date": "2026-10-01",
     "title": "Gardening Lookup launched",
     "desc": "Every seed + pot + crystal combo and what it produces. Find rare material gathering sources.",
-    "tags": ["tools"]
+    "tags": [
+      "tools"
+    ]
   },
   {
     "date": "2026-09-15",
     "title": "Guild Points calculator",
     "desc": "Cheapest turn-in for today's GP pattern. Cost per point for every item the guild accepts.",
-    "tags": ["tools"]
+    "tags": [
+      "tools"
+    ]
   }
 ]

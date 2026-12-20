@@ -45,24 +45,23 @@ _MN=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","
 
 function _pad(n){return n<10?"0"+n:""+n}
 
-function _moonInfo(vd){
- var md=(vd+38)%84,pct,wax;
- if(md>=42){pct=Math.round(100*(md-42)/42);wax=true;}
- else{pct=Math.round(100*(1-md/42));wax=false;}
- var pi;
- if(pct<=10)pi=0;
- else if(pct<=33)pi=wax?1:7;
- else if(pct<=55)pi=wax?2:6;
- else if(pct<=90)pi=wax?3:5;
- else pi=4;
- var dF,dN;
- if(md<42){dN=42-md;dF=84-md;}else{dF=84-md;dN=84-md+42;}
- var rF=Math.round(dF*57.6),rN=Math.round(dN*57.6);
- var nt,nl,nv;
- if(dF<=dN){nt='Full';nv=rF;}else{nt='New';nv=rN;}
- if(nv<60)nl=nv+'m';else nl=Math.floor(nv/60)+'h '+_pad(nv%60)+'m';
- return{pct:pct,wax:wax,phase:_MN[pi],pos:md,nt:nt,nl:nl};
+function _moonMD(vd){return (vd+38)%84}
+// Moon % and phase name exactly as the server works them out
+// (vana_time.h moon::get_phase/get_direction, fishingutils GetMoonPhase).
+function _moonAt(vd){
+ var md=_moonMD(vd),dir=(md===42||md===0)?0:(md<42?1:2),
+ pct=md>=42?Math.round(100*(md-42)/42):Math.round(100*(1-md/42)),pi;
+ if(pct<=5||(pct<=10&&dir===1))pi=0;
+ else if(pct>=7&&pct<=38&&dir===2)pi=1;
+ else if(pct>=40&&pct<=55&&dir===2)pi=2;
+ else if(pct>=57&&pct<=88&&dir===2)pi=3;
+ else if(pct>=95||(pct>=90&&dir===2))pi=4;
+ else if(pct>=62&&pct<=93&&dir===1)pi=5;
+ else if(pct>=45&&pct<=60&&dir===1)pi=6;
+ else pi=dir===1&&pct>=11?7:0; // the server has a one-day gap at 43% waning; the sky shows a crescent
+ return{pct:pct,wax:md>=42,phase:_MN[pi],pi:pi};
 }
+function _moonInfo(vd){var m=_moonAt(vd);return{pct:m.pct,wax:m.wax,phase:m.phase,pos:_moonMD(vd)};}
 
 function _moonSvg(pct,wax){
  var r=11,cx=12,cy=12;
@@ -79,64 +78,61 @@ function _moonSvg(pct,wax){
   +'</svg>';
 }
 
-var _lastWD=-1;
+// Real-time durations, shortest readable form
+function _dur(sec){
+ sec=Math.max(0,Math.floor(sec));
+ var d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ if(d)return d+'d '+h+'h';
+ if(h)return h+'h '+_pad(m)+'m';
+ return m+'m '+_pad(s)+'s';
+}
+function _ord(n){var v=n%100;return n+((v>10&&v<14)?'th':(['th','st','nd','rd'][n%10]||'th'));}
+var _VDS=["Fire","Earth","Water","Wind","Ice","Ltng","Light","Dark"],_lastVD=-1;
 
 function _vanaTick(){
- var s=Math.floor(Date.now()/1000),vs=(s-_VE)*25,
- vm=Math.floor(vs/60),vh=Math.floor(vm/60),vd=Math.floor(vh/24),
- hr=vh%24,mn=vm%60,wd=vd%8;
+ var now=Date.now()/1000,vs=(now-_VE)*25,              // Vana'diel seconds since the epoch (25x real)
+ vm=Math.floor(vs/60),vd=Math.floor(vm/1440),mod=vm%1440,
+ hr=Math.floor(mod/60),mn=mod%60,wd=vd%8;
  var ck=document.getElementById('cgClock');
  if(ck){
-  var tod;
-  if(hr>=18&&hr<19)tod='Dusk';else if(hr>=4&&hr<7)tod='Dawn';else if(hr>=19||hr<4)tod='Night';else tod='Day';
+  var night=hr>=18||hr<6;                               // server day/night: 06:00-18:00 is day
+  var yr=886+Math.floor(vd/360),mo=Math.floor(vd%360/30)+1,dy=vd%30+1;
+  var toDay=((1440-mod)*60-(vs%60))/25;                 // real seconds to Vana'diel midnight
   ck.innerHTML='<div class="cg-time">'+_pad(hr)+':'+_pad(mn)+'</div>'
    +'<div class="cg-day-row"><span class="cg-day" style="color:'+_VC[wd]+'">'+_VDN[wd]+'</span>'
-   +'<span class="cg-tod-badge">'+tod+'</span></div>';
+   +'<span class="cg-tod-badge'+(night?' night':' day')+'" title="Day 06:00&ndash;18:00, Night 18:00&ndash;06:00 (Vana&#39;diel time)">'+(night?'Night':'Day')+'</span></div>'
+   +'<div class="cg-sub">'+_ord(dy)+' of Month '+mo+', '+yr+'</div>'
+   +'<div class="cg-sub">Next day in '+_dur(toDay)+' (real)</div>';
  }
- var mo=document.getElementById('cgMoon');
- if(mo){
-  var mi=_moonInfo(vd);
-  mo.innerHTML='<div class="cg-moon-top">'+_moonSvg(mi.pct,mi.wax)+' <span class="cg-moon-pct">'+mi.pct+'%</span></div>'
-   +'<div class="cg-moon-phase">'+mi.phase+'</div>'
-   +'<div class="cg-moon-next">'+mi.nt+' in '+mi.nl+'</div>';
+ var cal=document.getElementById('cgCal');
+ if(cal&&vd!==_lastVD){
+  _lastVD=vd;var h='';
+  for(var i=0;i<8;i++){var d=vd+i,e=d%8,m=_moonAt(d);
+   h+='<div class="cg-cell'+(i===0?' now':'')+'" title="'+_VDN[e]+': '+m.phase+' '+m.pct+'%">'
+    +'<div class="w"><span class="wl">'+_VDN[e]+'</span><span class="ws">'+_VDS[e]+'</span></div>'
+    +'<div class="e" style="background:'+_VC[e]+'"></div>'
+    +'<div class="m">'+_moonSvg(m.pct,m.wax)+m.pct+'%</div>'
+    +'<div class="t">'+(i===0?'today':'+'+i+'d')+'</div></div>';}
+  cal.innerHTML=h;
  }
- var td=document.getElementById('cgTide');
- if(td){
-  var isLow=(hr===5||hr===17);
-  var tLbl=isLow?'Low Tide':'High Tide',tCls=isLow?'low':'high';
-  var loNxt,hiNxt;
-  if(isLow){loNxt=0;hiNxt=(hr===5?6:18);}
-  else{hiNxt=0;loNxt=hr<5?5:(hr<17?17:(24+5));}
-  var tgt=isLow?hiNxt:loNxt;
-  var tVM=(tgt-hr)*60-mn;if(tVM<=0)tVM+=1440;
-  var tVS=tVM*60-Math.floor(vs%60);
-  var tRS=Math.floor(tVS/25);
-  var rm=Math.floor(tRS/60),rs=tRS%60;
-  var tcd;
-  if(rm>=60)tcd=Math.floor(rm/60)+'h '+_pad(rm%60)+'m';
-  else tcd=_pad(rm)+'m '+_pad(rs)+'s';
-  var tNxt=isLow?'High':'Low';
-  td.innerHTML='<div class="cg-tide-now"><span class="tide-dot '+tCls+'"></span> <span class="cg-tide-label">'+tLbl+'</span></div>'
-   +'<div class="cg-tide-cd">'+tNxt+' in '+tcd+'</div>';
- }
- var fc=document.getElementById('cgForecast');
- if(fc){
-  var _DAB=["Fire","Erth","Watr","Wind","Ice","Ltng","Lght","Dark"];
-  var fh='';
-  for(var i=0;i<8;i++){var di=(wd+i)%8,cur=i===0;
-   fh+='<span class="day-badge'+(cur?' now':'')+'">'
-    +'<span class="bdot" style="background:'+_VC[di]+'"></span>'+_DAB[di]+'</span>';}
-  fc.innerHTML=fh;
- }
- var gc=["wood","smith","gold","cloth","leather","bone","alchemy","cook","fish"];
- var wdChanged=wd!==_lastWD;if(wdChanged)_lastWD=wd;
- for(var g=0;g<gc.length;g++){
-  var k=gc[g],gv=_GD[k],op=wd!==gv[2]&&hr>=gv[0]&&hr<gv[1];
-  var d=document.getElementById("guild-"+k);
-  if(d)d.className="gc-dot "+(op?"open":"closed");
-  if(wdChanged){var cl=document.getElementById("gcl-"+k);
-   if(cl){if(wd===gv[2])cl.innerHTML='Closed today';
-    else cl.innerHTML='Closed on <span class="gc-closed-dot" style="background:'+_VC[gv[2]]+'"></span>';}}
+ var sd=document.getElementById('cgSide');
+ if(sd){
+  // Tide: the server's fishing code treats game hours 05 and 17 as low tide, every other hour as high
+  var low=hr===5||hr===17,nxt=low?hr+1:(hr<5?5:(hr<17?17:29));
+  var tide=((nxt*60-mod)*60-(vs%60))/25;
+  // Next full or new moon: the first game day the server calls it that
+  var cur=_moonAt(vd),want=cur.wax||cur.pi===4?4:0,k=1;
+  if(cur.pi===want)want=want===4?0:4;
+  while(k<90&&_moonAt(vd+k).pi!==want)k++;
+  var moonS=((k*1440-mod)*60-(vs%60))/25;
+  // Japan midnight = guild turn-in reset; Monday Japan midnight = weekly conquest tally (time_server.cpp)
+  var jst=new Date((now+9*3600)*1000),secJ=jst.getUTCHours()*3600+jst.getUTCMinutes()*60+jst.getUTCSeconds();
+  var toReset=86400-secJ,dow=jst.getUTCDay(),toTally=((8-dow)%7||7)*86400-secJ;
+  if(dow===1)toTally=7*86400-secJ;
+  sd.innerHTML='<div><b><span class="tide-dot '+(low?'low':'high')+'"></span>'+(low?'Low tide':'High tide')+'</b> <span>&middot; '+(low?'high':'low')+' in '+_dur(tide)+'</span></div>'
+   +'<div><b>'+(want===4?'Full moon':'New moon')+'</b> <span>in '+_dur(moonS)+'</span></div>'
+   +'<div><b>Guild reset</b> <span>in '+_dur(toReset)+'</span></div>'
+   +'<div><b>Conquest tally</b> <span>in '+_dur(toTally)+'</span></div>';
  }
 }
 
@@ -240,42 +236,13 @@ function initChrome(){
    '</div>';
  }
 
- // === COMBINED CLOCK + GUILD BAR ===
+ // === CLOCK + CALENDAR BAR ===
  var gb=document.getElementById('guildBar');
  if(gb){
   gb.className='cg-bar';
-  var _guilds=[
-   ['wood','Wood','--wood','/crafts/woodworking','06–21',0],
-   ['smith','Smith','--smith','/crafts/smithing','08–23',2],
-   ['gold','Gold','--gold','/crafts/goldsmithing','08–23',4],
-   ['cloth','Cloth','--cloth','/crafts/clothcraft','06–21',0],
-   ['leather','Leather','--leather','/crafts/leathercraft','03–18',4],
-   ['bone','Bone','--bone','/crafts/bonecraft','08–23',3],
-   ['alchemy','Alchemy','--alchemy','/crafts/alchemy','08–23',4],
-   ['cook','Cooking','--cook','/crafts/cooking','05–20',7],
-   ['fish','Fishing','--fish','/gathering/fishing','03–18',5]
-  ];
-  var cbh='<div class="cg-left">'
-   +'<div class="cg-data">'
-   +'<div class="cg-clock" id="cgClock"></div>'
-   +'<div class="cg-moon" id="cgMoon"></div>'
-   +'<div class="cg-tide" id="cgTide"></div>'
-   +'</div>'
-   +'<div class="cg-forecast" id="cgForecast"></div>'
-   +'</div>'
-   +'<div class="cg-guilds">';
-  for(var i=0;i<_guilds.length;i++){
-   var c=_guilds[i],code=c[0],name=c[1],cssvar=c[2],href=c[3],hrs=c[4],hd=c[5];
-   var isActive=p===href.replace(/\/$/,'');
-   cbh+='<a class="gc'+(isActive?' active':'')+'" href="'+href+'" style="color:var('+cssvar+')">'
-    +'<div class="gc-icon-box"><svg class="gc-icon" aria-hidden="true"><use href="#i-'+code+'"/></svg></div>'
-    +'<div class="gc-info">'
-    +'<div class="gc-row1"><span class="gc-name">'+name+'</span><span id="guild-'+code+'" class="gc-dot"></span></div>'
-    +'<div class="gc-row2"><span class="gc-hrs">'+hrs+'</span><span id="gcl-'+code+'" class="gc-closed">Closed on <span class="gc-closed-dot" style="background:'+_VC[hd]+'"></span></span></div>'
-    +'</div></a>';
-  }
-  cbh+='</div>';
-  gb.innerHTML=cbh;
+  gb.innerHTML='<div class="cg-clockbox" id="cgClock"></div>'
+   +'<div class="cg-cal" id="cgCal"></div>'
+   +'<div class="cg-side" id="cgSide"></div>';
  }
 
  // === DEFERRED: sidebar, footer, toggles, clock ===
@@ -293,10 +260,13 @@ function initChrome(){
    var gatherTools=[
     ['/fishing','Fishing Codex','fish'],
     ['/gathering/gardening','Gardening Lookup','garden']
+    // ['/timers','Personal Timers','clock',1]  (turn on when the Timers page ships)
    ];
+   var inlineIcons={clock:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg>'};
    var sh='<div class="sb-search"><input type="search" id="search" placeholder="Search items…" autocomplete="off" aria-label="Search items"><span class="kbd">/</span><div id="searchResults" class="search-results" hidden></div></div>';
-   // Conquest: top of the sidebar, its own section with no heading
+   // Recent Updates, then Conquest: top of the sidebar, their own section with no heading
    sh+='<div class="sb-section" style="border-bottom:1px solid var(--border);padding-bottom:6px">';
+   sh+='<a href="/changelog"'+(p==='/changelog'?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-updates"/></svg>Recent Updates</span></a>';
    sh+='<a href="/conquest"'+(p==='/conquest'?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-conquest"/></svg>Conquest</span></a>';
    sh+='</div>';
    sh+='<div class="sb-section"><div class="sb-heading">Market Tools</div>';
@@ -310,18 +280,23 @@ function initChrome(){
    for(var i=0;i<gatherTools.length;i++){
     var t=gatherTools[i],href=t[0],label=t[1],icon=t[2];
     var isAct=p===href.replace(/\/$/,'');
-    sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+label+'</span></a>';
+    sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool">'+(inlineIcons[icon]||'<svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>')+label+(t[3]?' <span style="font:700 9px var(--font-mono);letter-spacing:.08em;color:#1a1206;background:var(--accent);border-radius:6px;padding:1px 5px;margin-left:4px">NEW</span>':'')+'</span></a>';
    }
    sh+='</div>';
-   // Guides: hand-written strategy guides
+   // Chocobo: the raising guide (book icon) and the raising tracker (chick icon = a tool)
+   var chickSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    +'<ellipse cx="10.5" cy="14.5" rx="6" ry="4.8"/><circle cx="15" cy="8.2" r="3.2"/><path d="M18.1 7.8l2.6.9-2.5 1"/>'
+    +'<circle cx="15.7" cy="7.6" r=".55" fill="currentColor" stroke="none"/><path d="M7.5 14c1.4 1.4 3.4 1.4 4.8 0"/><path d="M9.5 19.2v2M12.5 19.2v2"/></svg>';
    var guides=[
     ['/guides/chocobo-raising','Chocobo Raising','guide']
+    // ['/chocobo-tracker','Chocobo Tracker','chick',1]  (turn on when the tracker page ships)
    ];
-   sh+='<div class="sb-section"><div class="sb-heading">Guides</div>';
+   sh+='<div class="sb-section"><div class="sb-heading">Chocobo</div>';
    for(var i=0;i<guides.length;i++){
     var t=guides[i],href=t[0],label=t[1],icon=t[2];
     var isAct=p===href.replace(/\/$/,'');
-    sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool"><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+label+'</span></a>';
+    var ico=icon==='chick'?chickSvg:'<svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>';
+    sh+='<a href="'+href+'"'+(isAct?' class="active"':'')+'><span class="sb-tool">'+ico+label+(t[3]?' <span style="font:700 9px var(--font-mono);letter-spacing:.08em;color:#1a1206;background:var(--accent);border-radius:6px;padding:1px 5px;margin-left:4px">NEW</span>':'')+'</span></a>';
    }
    sh+='</div>';
    sh+='<div class="sb-footer"><div class="sb-footer-card">';
