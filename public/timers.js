@@ -92,6 +92,45 @@ function hookChance(skill,fid,bid,rod,v,ph){
   if(f[7]&&f[7]<1000)hc=Math.floor(hc*f[7]/1000);
   return Math.max(20,Math.min(120,hc));
 }
+// FishingCheck (fishingutils.cpp): each cast first picks monster / junk / nothing / fish by weight (each with its own moon
+// curve), then which fish by hook chance. Spot data: z[key] = [city, zone difficulty, junk items, monsters, NMs].
+function M2(x){return Math.max(0,Math.min(1,0.5*Math.cos(1.75*x+3.30)+0.5));}
+function M3(x){return Math.max(0,Math.min(1,1.0-x/7));}
+function M4(x){return Math.max(0,Math.min(1,0.5*Math.cos(0.90*x+3.14)+0.5));}
+function M5(x){return Math.max(0,Math.min(1,0.5*Math.cos(0.90*x+0.00)+0.5));}
+function outcome(skill,pool,bid,rod,key,v,mp,opt){
+  var z=(F.z&&F.z[key])||[0,0,1,0,[]],city=z[0],b=F.b[bid],F0,I,M,N;
+  if(city){F0=Math.floor(15*M4(mp));I=25+Math.floor(20*M2(mp));M=0;N=30+Math.floor(15*M5(mp));}
+  else{F0=Math.floor(25*M4(mp));I=10+Math.floor(15*M2(mp));M=15+Math.floor(15*M3(mp));N=15+Math.floor(20*M5(mp));}
+  var hc=pool.map(function(id){return hookChance(skill,id,bid,rod,v,mp);}),H=0,mx=0;
+  hc.forEach(function(x){H+=x;if(x>mx)mx=x;});
+  if(pool.length)F0=Math.max(10,Math.min(120,mx+F0));
+  F0=Math.floor(F0*(opt.weather||1));
+  if(z[1])N+=z[1]*24.5;                                   // zone difficulty: 20-29 x difficulty, averaged
+  if(opt.apron&&I>0){var sub=Math.floor(I*0.25);I-=sub;N+=sub;}
+  if(b&&(b[2]&0x08)&&F0>0){F0-=Math.floor(F0*0.25);I=F0+Math.floor(F0*0.10);N+=Math.floor(N*0.25);}
+  if(!z[2]){N+=Math.floor(I/2);I=0;}
+  var regular=z[3],nms=(z[4]||[]).filter(function(m){return m[3]===0||m[3]==bid||(m[4]>0&&m[4]==bid);}).slice(0,4);
+  var states=[{p:1,nmN:0,w50:0}];
+  nms.forEach(function(m){var pin,w=50;
+    if(m[1]<1000)pin=Math.min(1,(m[1]+Math.floor((1-M2(mp))*100))/1000);else if(m[2]>0)pin=1;else{pin=1;w=0;}
+    var nx=[];states.forEach(function(st){nx.push({p:st.p*pin,nmN:st.nmN+1,w50:st.w50+w});nx.push({p:st.p*(1-pin),nmN:st.nmN,w50:st.w50});});states=nx;});
+  var out={fish:{},fishTotal:0,item:0,mob:0,nm:0,nothing:0};pool.forEach(function(id){out.fish[id]=0;});
+  states.forEach(function(st){if(!st.p)return;
+    var m=M+st.w50,poolN=regular+st.nmN,n0=N;if(poolN===0){n0+=Math.floor(m/2);m=0;}
+    var picks=pool.length?pool.map(function(id,i){return {id:id,p:H?hc[i]/H:0};}):[{id:null,p:1}];
+    picks.forEach(function(fp){var f=F0,n=n0;
+      if(!fp.id){n+=Math.floor(f/2);f=0;}
+      else if(rod&&(rod[0]===17386||rod[0]===17011)&&skill>F.f[fp.id][1]+7){   // Lu Shang's / Ebisu bonus
+        var d=skill-F.f[fp.id][1],lu=rod[0]===17386,mult=1+Math.floor(d/(lu?15:13));
+        f+=(lu?10:15)+((Math.floor(d*mult/((F.f[fp.id][2]==='large'?1:0)+1)))&255);}
+      var tot=f+I+m+n;if(f===0&&I===0&&m===0){n=1000;tot=1000;}
+      var w=st.p*fp.p;
+      if(fp.id){out.fish[fp.id]+=w*f/tot;out.fishTotal+=w*f/tot;}
+      out.item+=w*I/tot;out.mob+=w*m/tot;out.nothing+=w*n/tot;if(poolN)out.nm+=w*(m/tot)*(st.nmN/poolN);});
+  });
+  return out;
+}
 var GEAR=[{k:'torque',n:"Fisher's Torque",b:2},{k:'body',n:"Angler's Tunica / Fsh. Smock",b:1},{k:'hands',n:"Angler's Gloves",b:1},
   {k:'legs',n:"Angler's Hose",b:1},{k:'boots',n:"Angler's Boots",b:1,slot:'feet'},{k:'waders',n:'Waders',b:2,slot:'feet'},
   {k:'mog',n:'Moghancement: Fishing',b:1},{k:'img1',n:'Imagery +1',b:1,slot:'img'},{k:'img2',n:'Imagery +2',b:2,slot:'img'}];
@@ -160,71 +199,87 @@ function renderFishCtl(){
     all.forEach(function(c){if(!S.spot||c.key===S.spot)baits[c.bid]=Math.max(baits[c.bid]||0,c.pw);});
     if(S.bait&&!baits[S.bait])S.bait='';
     var f=F.f[fid];
-    t+=chips('Spot',[chip(!S.spot,'Best','data-spot=""','The spot that gives the best average share over the next 8 hours')].concat(Object.keys(spots).sort().map(function(k){return chip(S.spot===k,h(spotName(k)),'data-spot="'+h(k)+'"');})));
-    t+=chips('Bait',[chip(!S.bait,'Best','data-bait=""')].concat(Object.keys(baits).sort(function(a,b){return baits[b]-baits[a]||F.b[a][0].localeCompare(F.b[b][0]);}).map(function(b){
-      return chip(S.bait==b,h(F.b[b][0])+' <span class="st">'+stars(baits[b])+'</span>','data-bait="'+b+'"');})));
+    var opt=function(v,label,on){return '<option value="'+h(v)+'"'+(on?' selected':'')+'>'+label+'</option>';};
+    var byZone={};Object.keys(spots).forEach(function(k){var z=k.split('|')[0];(byZone[z]=byZone[z]||[]).push(k);});
+    var spotSel='<select id="tmSpotSel" class="tm-in tm-sel">'+opt('','Best spot for the next 8 hours',!S.spot)+Object.keys(byZone).sort().map(function(z){
+      var ks=byZone[z].sort();if(ks.length===1)return opt(ks[0],h(spotName(ks[0])),S.spot===ks[0]);
+      return '<optgroup label="'+h(z)+'">'+ks.map(function(k){return opt(k,h(k.split('|')[1]),S.spot===k);}).join('')+'</optgroup>';}).join('')+'</select>';
+    var baitSel='<select id="tmBaitSel" class="tm-in tm-sel">'+opt('','Best bait',!S.bait)+Object.keys(baits).sort(function(a,b){return baits[b]-baits[a]||F.b[a][0].localeCompare(F.b[b][0]);}).map(function(b){
+      return opt(b,h(F.b[b][0])+' '+stars(baits[b]),S.bait==b);}).join('')+'</select>';
     var rods=F.r.filter(function(r){return r[3]>=f[3];});
-    t+=chips('Rod',[chip(!S.rod,'Smallest that lands it','data-rod="0"','Smallest '+f[2]+' rod rated for this fish')].concat(rods.map(function(r){
-      return chip(S.rod==r[0],h(r[1].replace(' Fishing Rod','')),'data-rod="'+r[0]+'"',r[2]+' rod'+(r[4]?' (legendary: no size penalty)':''));})));
-    t+=chips('Gear',GEAR.map(function(g){return chip(!!S.gear[g.k],h(g.n)+' <span class="st">+'+g.b+'</span>','data-gear="'+g.k+'"','+'+g.b+' fishing skill');}));
-    t+='<div class="tm-dim tm-wx">Weather: rain (×1.1) and squalls (×1.2) make fish bite more often than junk or nothing, but don\'t change which fish bites, so they aren\'t on this graph. Indoors, weather doesn\'t matter at all.</div>';
+    var rodSel='<select id="tmRodSel" class="tm-in tm-sel">'+opt('0','Smallest rod that lands it',!S.rod)+rods.map(function(r){
+      return opt(r[0],h(r[1].replace(' Fishing Rod',''))+' ('+r[2]+(r[4]?', legendary':'')+')',S.rod==r[0]);}).join('')+'</select>';
+    var wx=S.weather||1,wxSel='<select id="tmWxSel" class="tm-in tm-sel" style="min-width:150px" title="Rain x1.1 and squalls x1.2 to the fish weight (GetWeatherModifier). Weather isn\'t forecast, so pick what you see. Indoors there is no weather.">'+
+      opt('1','Weather: normal',wx===1)+opt('1.1','Weather: rain',wx===1.1)+opt('1.2','Weather: squall',wx===1.2)+'</select>';
+    t+='<div class="tm-chiprow"><span class="lb">Where</span>'+spotSel+baitSel+rodSel+wxSel+'</div>';
+    t+=chips('Gear',GEAR.map(function(g){return chip(!!S.gear[g.k],h(g.n)+' <span class="st">+'+g.b+'</span>','data-gear="'+g.k+'"','+'+g.b+' fishing skill');})
+      .concat([chip(!!S.apron,"Fisherman's Apron / Smock <span class=\"st\">junk → nothing</span>",'data-apron="1"','A quarter of the junk weight becomes "nothing bites"')]));
   }
   el.innerHTML=t;
   var inp=$('tmFishIn');inp.onchange=function(){var v=this.value.trim().toLowerCase(),hit=null;ids.forEach(function(id){if(F.f[id][0].toLowerCase()===v)hit=id;});
     if(hit){S.fish=hit;S.spot='';S.bait='';save();renderFish();}};
+  var ss=$('tmSpotSel');if(ss)ss.onchange=function(){S.spot=this.value;save();renderFish();};
+  var bs=$('tmBaitSel');if(bs)bs.onchange=function(){S.bait=this.value;save();renderFish();};
+  var ws=$('tmWxSel');if(ws)ws.onchange=function(){S.weather=+this.value||1;save();renderFish();};
+  var rs=$('tmRodSel');if(rs)rs.onchange=function(){S.rod=+this.value||0;save();renderFish();};
   $('tmSkill').onchange=function(){var v=this.value===''?null:Math.max(0,Math.min(110,+this.value||0));S.skill=v;save();renderFishOut();};
   Array.prototype.forEach.call(el.querySelectorAll('.tm-c'),function(b){b.onclick=function(){var d=this.dataset;
-    if(d.clear){S.fish=null;}else if(d.spot!=null){S.spot=d.spot;}else if(d.bait!=null){S.bait=d.bait;}else if(d.rod!=null){S.rod=+d.rod;}
+    if(d.clear){S.fish=null;}
+    else if(d.apron){S.apron=!S.apron;}
     else if(d.gear){var g=GEAR.filter(function(x){return x.k===d.gear;})[0],on=!S.gear[d.gear];if(on&&g.slot)GEAR.forEach(function(x){if(x.slot===g.slot)S.gear[x.k]=false;});S.gear[d.gear]=on;}
     save();renderFish();};});
 }
 function renderFish(){renderFishCtl();renderFishOut();}
+var OUT_COL={mob:'#e5534b',item:'#a371f7',nothing:'#6e7681'};
 function renderFishOut(){
   var el=$('tmFishOut'),sum=$('tmFishSum'),rt=$('tmFishRt');if(!el)return;
   var fid=S.fish&&F.f[S.fish]?S.fish:null;
-  if(!fid){el.innerHTML='<p class="tm-dim">Pick a fish to see when it bites best over the next 8 hours.</p>';sum.innerHTML='<span class="tm-dim">pick a fish</span>';rt.textContent='';return;}
-  var f=F.f[fid],c=cells(),sk=(S.skill!=null?S.skill:f[1])+gearBonus();
+  if(!fid){el.innerHTML='<p class="tm-dim">Pick a fish to see what a cast brings up over the next 8 hours.</p>';sum.innerHTML='<span class="tm-dim">pick a fish</span>';rt.textContent='';return;}
+  var f=F.f[fid],c=cells(),sk=(S.skill!=null?S.skill:f[1])+gearBonus(),opt={weather:S.weather||1,apron:!!S.apron};
   var rodPick=S.rod?F.r.filter(function(r){return r[0]==S.rod;})[0]:null,rod=rodPick||defaultRod(fid);
   var list=combos(fid).filter(function(x){return (!S.spot||x.key===S.spot)&&(!S.bait||x.bid==S.bait);});
   if(!list.length){el.innerHTML='<p class="tm-dim">No spot takes that bait for this fish.</p>';return;}
   var ph=c.map(function(x){return fishMoon(x.v);});
-  var runs=list.map(function(cb){
-    var tg=[],tw=[],sc=[],rv={};cb.rivals.forEach(function(o){rv[o]=[];});
-    c.forEach(function(x,i){var w=hookChance(sk,fid,cb.bid,rod,x.v,ph[i]),tot=w,ws={};
-      cb.rivals.forEach(function(o){ws[o]=hookChance(sk,o,cb.bid,rod,x.v,ph[i]);tot+=ws[o];});
-      tg.push(w/tot);tw.push(w);sc.push(w*w/tot);cb.rivals.forEach(function(o){rv[o].push(ws[o]/tot);});});
-    // rank spots by bite strength x share: a strong bite that's mostly yours (fish weight follows the best hook chance)
-    var avg=sc.reduce(function(a,b){return a+b;},0)/N;return {cb:cb,tg:tg,tw:tw,sc:sc,rv:rv,avg:avg};});
+  // every spot + bait over the window; keep the one with the best average chance per cast of the target
+  var runs=list.map(function(cb){var pool=[+fid].concat(cb.rivals),sr=c.map(function(x,i){return outcome(sk,pool,cb.bid,rod,cb.key,x.v,ph[i],opt);});
+    return {cb:cb,sr:sr,avg:sr.reduce(function(a,o){return a+o.fish[fid];},0)/N};});
   runs.sort(function(a,b){return b.avg-a.avg;});
-  var R=runs[0],tg=R.tg,hi=Math.max.apply(null,tg),lo=Math.min.apply(null,tg),sc=R.sc,shi=Math.max.apply(null,sc),slo=Math.min.apply(null,sc),
-      twmax=Math.max.apply(null,R.tw),st=R.tw.map(function(w){return w/twmax;});
-  var rivals=Object.keys(R.rv).map(function(o){return {id:o,s:R.rv[o],a:R.rv[o].reduce(function(p,q){return p+q;},0)/N};}).sort(function(a,b){return b.a-a.a;}).slice(0,3);
-  // when: first stretch within 90% of the peak that hasn't ended yet
-  var thr=slo+(shi-slo)*0.9,now=nowS(),bi=-1,bj=-1;
-  for(var i=0;i<N;i++){if(sc[i]>=thr-1e-9&&c[i].t+VH>now){bi=i;bj=i;while(bj+1<N&&sc[bj+1]>=thr-1e-9)bj++;break;}}
-  var flat=shi<=0||(shi-slo)/shi<0.03;
-  var H=230,top=22,bottom=24,y=function(v){return H-bottom-(H-top-bottom)*v;};
+  var R=runs[0],sr=R.sr,ts=sr.map(function(o){return o.fish[fid];}),hi=Math.max.apply(null,ts),lo=Math.min.apply(null,ts);
+  var others=R.cb.rivals.slice().sort(function(a,b){var sa=0,sb=0;sr.forEach(function(o){sa+=o.fish[a];sb+=o.fish[b];});return sb-sa;});
+  var layers=[{n:'Monsters',col:OUT_COL.mob,g:function(o){return o.mob;},solid:1},{n:'Junk items',col:OUT_COL.item,g:function(o){return o.item;},solid:1},
+    {n:'Nothing bites',col:OUT_COL.nothing,g:function(o){return o.nothing;},solid:1},{n:f[0],col:FISH_COL,g:function(o){return o.fish[fid];},t:1}];
+  others.forEach(function(id,k){layers.push({n:F.f[id][0],col:RIVAL_COL[k%RIVAL_COL.length],g:function(o){return o.fish[id];}});});
+  // best stretch: within 90% of the window's best, not over yet
+  var thr=lo+(hi-lo)*0.9,now=nowS(),bi=-1,bj=-1,flat=hi<=0||(hi-lo)/hi<0.03;
+  for(var i=0;i<N;i++){if(ts[i]>=thr-1e-12&&c[i].t+VH>now){bi=i;bj=i;while(bj+1<N&&ts[bj+1]>=thr-1e-12)bj++;break;}}
+  var H=250,top=22,bottom=24,y=function(v){return H-bottom-(H-top-bottom)*Math.min(1,v);};
   var g=frame(c,H,top,bottom,{days:true,moon:true,axis:true});
   [0,.25,.5,.75,1].forEach(function(v){g+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".1"/><text x="'+(PL-6)+'" y="'+(y(v)+4)+'" font-size="11" fill="currentColor" opacity=".55" text-anchor="end">'+Math.round(v*100)+'%</text>';});
-  rivals.forEach(function(r,k){g+='<polyline points="'+r.s.map(function(v,i){return X(i)+','+y(v);}).join(' ')+'" fill="none" stroke="'+RIVAL_COL[k]+'" stroke-width="1.4" opacity=".9"/>';});
-  g+='<polyline points="'+st.map(function(v,i){return X(i)+','+y(v);}).join(' ')+'" fill="none" stroke="'+FISH_COL+'" stroke-width="1.6" stroke-dasharray="5 4" opacity=".85"/>';
-  if(!flat&&bi>=0)g+='<rect x="'+(X(bi)-CW/2)+'" y="'+top+'" width="'+((bj-bi+1)*CW)+'" height="'+(H-top-bottom)+'" fill="'+FISH_COL+'" opacity=".18"><title>Best stretch</title></rect>';
-  var pts=tg.map(function(v,i){return X(i)+','+y(v);});
-  g+='<polygon points="'+X(0)+','+y(0)+' '+pts.join(' ')+' '+X(N-1)+','+y(0)+'" fill="'+FISH_COL+'" opacity=".12"/>';
-  g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+FISH_COL+'" stroke-width="3"/>';
-  if(!flat&&bi>=0){var pk=bi;for(var q=bi;q<=bj;q++)if(sc[q]>sc[pk])pk=q;
-    g+='<circle cx="'+X(pk)+'" cy="'+y(tg[pk])+'" r="5" fill="'+FISH_COL+'"/><text x="'+Math.min(W-60,Math.max(PL+30,X(pk)))+'" y="'+Math.max(top+24,y(tg[pk])-10)+'" font-size="12" font-weight="700" fill="'+FISH_COL+'" text-anchor="middle">best '+clock(c[pk].t)+'</text>';}
-  g+=hover(c,H,top,bottom,function(x,i){return vlabel(x)+' · moon '+x.v.pct+'%\n'+f[0]+': '+(tg[i]*100).toFixed(1)+'% of fish bites · bite strength '+Math.round(st[i]*100)+'% (hook chance '+R.tw[i]+')'+rivals.map(function(r){return '\n'+F.f[r.id][0]+': '+(r.s[i]*100).toFixed(1)+'%';}).join('');});
-  var bname=F.b[R.cb.bid][0],where=spotName(R.cb.key);
-  var t='<div class="tm-dim" style="font-size:.85rem;margin:8px 0 4px">Showing <b style="color:var(--ink)">'+h(bname)+'</b> at <b style="color:var(--ink)">'+h(where)+'</b> with <b style="color:var(--ink)">'+h(rod?rod[1]:'no rod')+'</b>, skill '+sk+(S.spot&&S.bait?'':' (best '+(!S.spot&&!S.bait?'spot and bait':!S.spot?'spot':'bait')+' for the next 8 hours)')+'.</div>';
+  var base=c.map(function(){return 0;});
+  layers.forEach(function(L){var tp=base.map(function(b0,i){return b0+L.g(sr[i]);});
+    var up=tp.map(function(v,i){return X(i)+','+y(v);}),dn=base.map(function(v,i){return X(i)+','+y(v);}).reverse();
+    g+='<polygon points="'+up.concat(dn).join(' ')+'" fill="'+L.col+'" opacity="'+(L.t?0.65:L.solid?0.42:0.25)+'"/>';
+    g+='<polyline points="'+up.join(' ')+'" fill="none" stroke="'+L.col+'" stroke-width="'+(L.t?2.2:1)+'"/>';base=tp;});
+  if(!flat&&bi>=0)g+='<rect x="'+(X(bi)-CW/2)+'" y="'+top+'" width="'+((bj-bi+1)*CW)+'" height="'+(H-top-bottom)+'" fill="none" stroke="'+FISH_COL+'" stroke-width="2" stroke-dasharray="4 3"><title>Best stretch</title></rect>';
+  g+=hover(c,H,top,bottom,function(x,i){var o=sr[i];return vlabel(x)+' · moon '+x.v.pct+'%\n'+layers.slice().reverse().map(function(L){return L.n+': '+(L.g(o)*100).toFixed(1)+'%';}).join('\n')+(o.nm>0.0005?'\n(NM within monsters: '+(o.nm*100).toFixed(2)+'%)':'');});
+  var bname=F.b[R.cb.bid][0],where=spotName(R.cb.key),z=(F.z&&F.z[R.cb.key])||null;
+  var t='<div class="tm-dim" style="font-size:.85rem;margin:8px 0 4px">Showing <b style="color:var(--ink)">'+h(bname)+'</b> at <b style="color:var(--ink)">'+h(where)+'</b> with <b style="color:var(--ink)">'+h(rod?rod[1]:'no rod')+'</b>, skill '+sk+(S.spot&&S.bait?'':' (best '+(!S.spot&&!S.bait?'spot and bait':!S.spot?'spot':'bait')+' for the next 8 hours)')+'. Each band is a share of all casts.</div>';
   t+=svg(H,g);
-  t+='<div class="tm-legend"><span style="color:'+FISH_COL+'">━ '+h(f[0])+': share of fish bites</span><span style="color:'+FISH_COL+'">┅ bite strength (its hook chance; 100% = its best in this window)</span>'+rivals.map(function(r,k){return '<span style="color:'+RIVAL_COL[k]+'">─ '+h(F.f[r.id][0])+'</span>';}).join('')+
-    (R.cb.rivals.length>3?'<span class="tm-dim">+ '+(R.cb.rivals.length-3)+' more fish here take this bait</span>':'')+(R.cb.rivals.length?'':'<span class="tm-dim">No other fish here takes this bait: every fish bite is yours.</span>')+'</div>';
+  var mean=function(fn){return sr.reduce(function(a,o){return a+fn(o);},0)/N;};
+  t+='<div class="tm-legend">'+layers.slice().reverse().map(function(L){return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+L.col+';opacity:'+(L.t?1:.75)+';vertical-align:-1px"></i> '+(L.t?'<b>':'')+h(L.n)+(L.t?'</b>':'')+' '+(mean(L.g)*100).toFixed(1)+'%</span>';}).join('')+'</div>';
+  var pk=bi>=0?bi:ts.indexOf(hi);for(var q=bi;q>=0&&q<=bj;q++)if(ts[q]>ts[pk])pk=q;
+  var o=sr[pk],share=o.fishTotal>0?o.fish[fid]/o.fishTotal:0,cpk=c[pk];
   var tide=f[4]===3?' It bites best at low tide (game hours 05 and 17).':f[4]===2?' It bites best at high tide (any game hour but 05 and 17).':f[4]===4?' It bites best at night (20:00–04:00 game time).':'';
-  t+='<p class="tm-note">Of the fish that bite here with this bait, <b>'+h(f[0])+'</b> is '+(flat?'a steady <b>'+Math.round(hi*100)+'%</b>':'<b>'+Math.round(lo*100)+'%</b> to <b>'+Math.round(hi*100)+'%</b>')+' over the next 8 hours, and its bite strength runs from '+Math.round(Math.min.apply(null,st)*100)+'% to 100% of its best.'+tide+(flat?' Its timing barely changes in this window.':' The shaded stretch is when it bites hardest and makes up the most of the catch.')+
-    ' Junk, monsters and "nothing bites" are rolled before the fish, so the share of all casts is lower. The line moves with each fish\'s own hour, moon and month pattern from the server\'s fishing code.</p>';
+  t+='<p class="tm-note" style="color:var(--ink-soft)">Chance a cast brings up <b>'+h(f[0])+'</b>: <b>'+(lo*100).toFixed(1)+'%</b> to <b>'+(hi*100).toFixed(1)+'%</b>. '+
+    (flat?'It barely changes over the next 8 hours. Per cast':'Best at <b>'+clock(cpk.t)+'</b> ('+DAYN[cpk.v.dow]+' '+pad(cpk.v.hour)+':00 game time'+(cpk.t>now?', in '+dur(cpk.t-now):', now')+')')+': '+
+    (o.mob*100).toFixed(0)+'% monsters, '+(o.item*100).toFixed(0)+'% junk, '+(o.nothing*100).toFixed(0)+'% nothing; of the fish that bite, '+(share*100).toFixed(0)+'% are '+h(f[0])+'.'+tide+'</p>';
+  var pinned=c.every(function(x,i){return hookChance(sk,fid,R.cb.bid,rod,x.v,ph[i])===20;});
+  if(pinned)t+='<p class="tm-note" style="color:var(--ink-soft)"><b>Bait-proof fish.</b> Its hook chance sits at the server\'s minimum (20) whatever the bait, hour or moon, so its odds only move when the other fish at the spot change. '+(R.cb.rivals.length?'':'Here nothing else takes this bait, so the line stays flat: pick a spot with other fish to see it rise and fall.')+'</p>';
+  var info=z?((z[0]?'City zone: no monsters, more junk and nothing. ':'')+(z[3]?z[3]+' regular monster'+(z[3]>1?'s':'')+' here. ':(z[0]?'':'No monsters here, so their weight goes half to "nothing". '))+
+    (z[4].length?'NMs: '+z[4].map(function(m){return m[0];}).join(', ')+'. ':'')+(z[2]?'':'No junk here. ')+(z[1]?'Zone difficulty '+z[1]+' adds to "nothing". ':'')):'';
+  t+='<p class="tm-note">'+h(info)+'From the server\'s fishing code: each cast first picks monster, junk, nothing or fish by weight (each with its own moon curve), then which fish by hook chance. Not modelled: monsters someone else already pulled, NM respawn timers, and the zone difficulty roll (averaged).</p>';
   el.innerHTML=t;
-  sum.innerHTML='<span class="tm-it">'+h(f[0])+'</span> <span class="tm-dim">'+(flat?'about the same all window · '+Math.round(hi*100)+'% of fish bites':bi<0?'past its best for now':(c[bi].t<=now?'best now':'best in '+dur(c[bi].t-now))+', for '+dur((bj-bi+1)*VH-(c[bi].t<=now?now-c[bi].t:0))+' · up to '+Math.round(hi*100)+'% of fish bites')+'</span>';
+  sum.innerHTML='<span class="tm-it">'+h(f[0])+'</span> <span class="tm-dim">'+(flat?'about '+(hi*100).toFixed(0)+'% of casts all window':bi<0?'past its best for now':(c[bi].t<=now?'best now':'best in '+dur(c[bi].t-now))+', for '+dur((bj-bi+1)*VH-(c[bi].t<=now?now-c[bi].t:0))+' · up to '+(hi*100).toFixed(1)+'% of casts')+'</span>';
   rt.textContent='your pick · saved';
 }
 
@@ -237,18 +292,19 @@ function renderGuild(){
   rt.textContent='new list in '+dur(toReset());
   var by={};if(GP&&GP.guilds)GP.guilds.forEach(function(g){by[g.guildId]=g.ranks||[];});
   var picks=[];
-  var t='<div class="tm-wrap"><table class="tm-t"><thead><tr><th>Guild</th><th>Your rank</th><th>Today\'s turn-in</th><th>Points each</th><th>Daily cap</th></tr></thead><tbody>';
+  var t='<div class="tm-wrap"><table class="tm-t"><thead><tr><th>Guild</th><th>Your rank</th><th>Today\'s turn-in</th><th>Points each</th><th>Daily cap</th><th>To hit the cap</th></tr></thead><tbody>';
   GUILDS.forEach(function(gn,gi){
     var r=S.ranks[gi],mine=(r!=null&&r!=='')?(by[gi]||[]).filter(function(x){return x.rank==r;}):[];
     if(mine.length)picks.push(gn+': '+mine.map(function(x){return x.itemName;}).join(' or '));
     t+='<tr><td><b>'+gn+'</b></td><td><select class="tm-in" data-rank="'+gi+'"><option value="">—</option>'+RANKS.map(function(n,k){return '<option value="'+k+'"'+(r!=null&&r!==''&&+r===k?' selected':'')+'>'+n+'</option>';}).join('')+'</select></td>';
-    if(r==null||r===''){t+='<td colspan="3" class="tm-dim">Set your rank</td></tr>';return;}
-    if(!GP){t+='<td colspan="3" class="tm-dim">'+(GPERR?'Today\'s list isn\'t available right now':'Loading…')+'</td></tr>';return;}
-    if(!mine.length){t+='<td colspan="3" class="tm-dim">Nothing listed for this rank</td></tr>';return;}
+    if(r==null||r===''){t+='<td colspan="4" class="tm-dim">Set your rank</td></tr>';return;}
+    if(!GP){t+='<td colspan="4" class="tm-dim">'+(GPERR?'Today\'s list isn\'t available right now':'Loading…')+'</td></tr>';return;}
+    if(!mine.length){t+='<td colspan="4" class="tm-dim">Nothing listed for this rank</td></tr>';return;}
     t+='<td>'+mine.map(function(x){return '<a class="tm-it" href="/item/'+x.itemId+'" data-item="'+x.itemId+'">'+h(x.itemName)+'</a>';}).join(' or ')+'</td>'+
-      '<td>'+mine.map(function(x){return x.points.toLocaleString('en-US');}).join(' / ')+'</td><td>'+mine[0].maxPoints.toLocaleString('en-US')+'</td></tr>';
+      '<td>'+mine.map(function(x){return x.points.toLocaleString('en-US');}).join(' / ')+'</td><td>'+mine[0].maxPoints.toLocaleString('en-US')+'</td>'+
+      '<td><b>'+mine.map(function(x){return x.points>0?Math.ceil(x.maxPoints/x.points).toLocaleString('en-US'):'—';}).join(' / ')+'</b></td></tr>';
   });
-  t+='</tbody></table></div><p class="tm-note">Each guild takes one item a day from your own rank, and points stop at the daily cap. The list changes at Japan midnight ('+clock(nowS()+toReset())+' your time) and comes live from Phoenix.</p>';
+  t+='</tbody></table></div><p class="tm-note">Each guild takes your own rank\'s item, and points stop at the daily cap. "To hit the cap" is the cap divided by the points for one item, rounded up. The list changes at Japan midnight ('+clock(nowS()+toReset())+' your time) and comes live from Phoenix.</p>';
   el.innerHTML=t;
   sum.innerHTML=picks.length?picks.map(function(p){var i=p.indexOf(': ');return '<span class="tm-dim">'+h(p.slice(0,i))+'</span> <span class="tm-it">'+h(p.slice(i+2))+'</span>';}).join(' <span class="tm-dim">·</span> '):
     '<span class="tm-dim">'+(GPERR&&!GP?'today\'s list isn\'t available right now':'set your guild ranks to see today\'s items')+'</span>';

@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Fish of the Day shows every cast, plus Christmas colors and a smaller welcome note",
+    "desc": "Fish of the Day now charts what each cast brings up over the next 8 hours, the same way the server rolls it: monsters, junk, nothing, your fish and the other fish at the spot, with weather and a Fisherman's Apron option. Spot, bait and rod are now dropdowns, and rods and baits you can't get on Phoenix (Judge's Rod, Lu Shang's +1, Ebisu, Maze Monger and others) are gone. Guild turn-ins now show how many items reach the daily cap. In the Christmas theme, prices and highlighted numbers are gold instead of red; red stays as trim. The top-bar clock uses the site's own fonts, and the home page welcome note is one short line with a gold minimize button.",
+    "tags": [
+      "tools",
+      "fishing",
+      "site"
+    ]
+  },
+  {
+    "date": "2026-12-20",
     "title": "Clocks and Chocobos: Chocobo Tracker, Personal Timers and a new home page",
     "desc": "New Chocobo Tracker: pick a Cheap, Middle of the Road or High Roller plan for a digging chocobo, enter when you traded your egg, and it tells you each day's care plan, what to feed and which walks to take, with a shopping list at the latest AH prices. New Personal Timers page under Gathering Tools: set your Fish of the Day and see when it bites best over the next 8 hours, today's guild turn-ins for your rank (live from Phoenix), digging windows, guild shop hours and your garden pots. The home page is now yours: a welcome note you can minimize, your craft levels, your timers and your chocobo. The sidebar's Guides section is now Chocobo.",
     "tags": [

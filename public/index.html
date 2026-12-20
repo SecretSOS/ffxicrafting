@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0c1728">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.e50a91c0.css">
+<link rel="stylesheet" href="/style.d30f3927.css">
 <style>
 .tag{color:var(--ink-soft);max-width:62ch;margin:0 0 1.2em;font-size:1.05rem}
 h1{font-size:clamp(2.1rem,5vw,3.2rem)}
@@ -45,11 +45,12 @@ h2{border-left:none;padding-left:0}
 .update-body p{margin:4px 0 0;font-size:.84rem;color:var(--ink-soft);line-height:1.45}
 .update-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
 .update-tag{font-size:.68rem;padding:1px 7px;border-radius:4px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:600;letter-spacing:.03em}
-.hm-welcome{position:relative;border-left:4px solid var(--accent)}
-.hm-toggle{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:7px;border:1px solid var(--frame);background:var(--bg);color:var(--ink);cursor:pointer;font-size:.9rem}
+.hm-welcome{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 46px 8px 14px;margin:0 0 14px;border:1px solid color-mix(in srgb,var(--gil) 45%,var(--border));border-left:4px solid var(--gil);border-radius:10px;background:color-mix(in srgb,var(--gil) 8%,var(--surface))}
+.hm-wtitle{font-weight:700;font-size:.82rem;color:var(--gil)}
+.hm-wbody{font-size:.8rem;color:var(--gil);line-height:1.45}
+.hm-toggle{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;border:none;background:var(--gil);color:#1a1206;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 0 0 3px color-mix(in srgb,var(--gil) 30%,transparent)}
+.hm-toggle:hover{filter:brightness(1.1)}
 .hm-welcome.min .hm-wbody{display:none}
-.hm-welcome.min .hm-h{margin:0}
-.hm-wbody p{max-width:78ch;line-height:1.55;margin:.5em 0}
 .hm-h{font-family:var(--font-display);font-weight:400;font-size:1.5rem;margin:0 0 .5em;padding-right:40px}
 .hm-h3{font-family:var(--font-display);font-weight:400;font-size:1.15rem;margin:0 0 .4em}
 .hm-sub{font-family:var(--font-body);font-size:.85rem;color:var(--ink-faint);margin-left:8px}
@@ -95,15 +96,10 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <aside class="sidebar" id="sidebar"></aside>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <main class="main">
- <section class="panel pad hm-welcome" id="hmWelcome">
+ <section class="hm-welcome" id="hmWelcome">
   <button type="button" class="hm-toggle" id="hmWelcomeToggle" aria-expanded="true" aria-controls="hmWelcomeBody" title="Minimize">&#9662;</button>
-  <h2 class="hm-h">Welcome to FFXI Crafting <span class="hm-sub">for the Phoenix era-75 server</span></h2>
-  <div class="hm-wbody" id="hmWelcomeBody">
-   <p>The idea of this site is to give people an ad-free modern site for this amazing MMO: free tools and guides built from Phoenix's own server data, to help new and old players understand what they are doing and make the most gil they can. This site only costs me hosting, and I will not be putting ads on it, ever.</p>
-   <p>This page is yours. Put in your craft levels below and the Crafting Recipes and Crafting Planner pages use them. Your timers and your chocobo show up here too, saved in your browser.</p>
-   <p class="hm-dim">In-game: <strong style="color:#e63946">Secrets</strong> (main) <strong style="color:#e63946">Secret</strong> (alt) &mdash; Phoenix XI. Send errors &amp; ideas to <strong style="color:#e63946">SECRETSOS</strong> on Discord. Any donations are welcome and appreciated: <a href="https://buymeacoffee.com/ffxicrafting" target="_blank" rel="noopener">Buy Me a Coffee</a>.</p>
-   <p class="hm-dim" style="font-size:.85rem">Seen it? Click &#9662; at the top of this box to minimize it.</p>
-  </div>
+  <span class="hm-wtitle">Welcome to FFXI Crafting</span>
+  <span class="hm-wbody" id="hmWelcomeBody">The idea of this site is to give people an ad-free, modern site for this amazing MMO. This page is yours: put your crafting levels in below.</span>
  </section>
 
  <section class="panel pad">
@@ -116,8 +112,8 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <div class="hm-col">
    <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
    <section class="panel pad hm-latest">
-    <h3 class="hm-h3">Recent update <span class="hm-sub">Clocks and Chocobos: Chocobo Tracker, Personal Timers and a new home page</span></h3>
-    <p>New Chocobo Tracker: pick a Cheap, Middle of the Road or High Roller plan for a digging chocobo, enter when you traded your egg, and it tells you each day&#x27;s care plan, what to feed and which walks to take, with a… <a href="/changelog">All updates &rarr;</a></p>
+    <h3 class="hm-h3">Recent update <span class="hm-sub">Fish of the Day shows every cast, plus Christmas colors and a smaller welcome note</span></h3>
+    <p>Fish of the Day now charts what each cast brings up over the next 8 hours, the same way the server rolls it: monsters, junk, nothing, your fish and the other fish at the spot, with weather and a Fisherman&#x27;s Apron… <a href="/changelog">All updates &rarr;</a></p>
    </section>
   </div>
  </div>
@@ -125,6 +121,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
  <section class="panel pad">
   <h2>Recent Updates</h2>
   <div class="updates-list">
+   <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Fish of the Day shows every cast, plus Christmas colors and a smaller welcome note</strong><p>Fish of the Day now charts what each cast brings up over the next 8 hours, the same way the server rolls it: monsters, junk, nothing, your fish and the other fish at the spot, with weather and a Fisherman&#x27;s Apron option. Spot, bait and rod are now dropdowns, and rods and baits you can&#x27;t get on Phoenix (Judge&#x27;s Rod, Lu Shang&#x27;s +1, Ebisu, Maze Monger and others) are gone. Guild turn-ins now show how many items reach the daily cap. In the Christmas theme, prices and highlighted numbers are gold instead of red; red stays as trim. The top-bar clock uses the site&#x27;s own fonts, and the home page welcome note is one short line with a gold minimize button.</p><div class="update-tags"><span class="update-tag">tools</span><span class="update-tag">fishing</span><span class="update-tag">site</span></div></div></div>
    <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Clocks and Chocobos: Chocobo Tracker, Personal Timers and a new home page</strong><p>New Chocobo Tracker: pick a Cheap, Middle of the Road or High Roller plan for a digging chocobo, enter when you traded your egg, and it tells you each day&#x27;s care plan, what to feed and which walks to take, with a shopping list at the latest AH prices. New Personal Timers page under Gathering Tools: set your Fish of the Day and see when it bites best over the next 8 hours, today&#x27;s guild turn-ins for your rank (live from Phoenix), digging windows, guild shop hours and your garden pots. The home page is now yours: a welcome note you can minimize, your craft levels, your timers and your chocobo. The sidebar&#x27;s Guides section is now Chocobo.</p><div class="update-tags"><span class="update-tag">tools</span><span class="update-tag">chocobo</span><span class="update-tag">fishing</span><span class="update-tag">site</span></div></div></div>
    <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>New top-bar clock and calendar</strong><p>The top bar is now a Vana&#x27;diel clock and 8-day calendar: game time and date, day or night, and how long until the next game day in real time, then each coming day&#x27;s element and moon. On the right are countdowns to the next tide change, the next full or new moon, the guild turn-in reset and the weekly conquest tally. Moon phases and tides follow the server&#x27;s own math: low tide is the 05:00 and 17:00 game hours, which 59 fish bite better at, including Bluetail, Moat Carp, Silver Shark and Emperor Fish. Guild shop hours have left the top bar for now and will return on a Personal Timers page. Recent Updates now sits at the top of the sidebar.</p><div class="update-tags"><span class="update-tag">site</span></div></div></div>
    <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Chocobo Raising guide: faster Bore, and stories don&#x27;t carry over</strong><p>Retiring or giving up a chocobo deletes every story key item you hold, so a story can&#x27;t be saved for the next bird: teach it first. New Bore strategy: from Day 29, Basic Care instead of a paid plan leaves energy for two long walks a day, so Bore usually comes around Day 40 instead of Day 55. Feeding 2 Zegham Carrots a day through the hunt brings it about a day sooner. Also added: the Vomp Carrot switch to finish First-class Strength and Endurance, a Digging bird column for every food, Chocolixir timing (a completely full bird gets no energy from it), walk energy and weather, choosing which story to tell, inherited abilities and Lethe soup, Dietmund, and why sickness and injury don&#x27;t matter on Phoenix.</p><div class="update-tags"><span class="update-tag">guides</span><span class="update-tag">chocobo</span></div></div></div>
@@ -132,7 +129,6 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <div class="update-entry"><span class="update-date">2026-12-18</span><div class="update-body"><strong>New: Chocobo Raising guide, and a tidier menu</strong><p>A full chocobo raising guide built from the Phoenix server code: what each stat does, how chocobo colors work and the odds for every color, Parasite Worms, breeding, feeding, care plans, walks and ability stories, Bore and Burrow digging tables, and three digging chocobo plans (cheap, middle of the road, high roller). It sits in a new Guides section of the sidebar. Conquest moved to the top of the sidebar, and the Seasonal menu and event guides were retired.</p><div class="update-tags"><span class="update-tag">guides</span><span class="update-tag">chocobo</span><span class="update-tag">site</span></div></div></div>
    <div class="update-entry"><span class="update-date">2026-12-12</span><div class="update-body"><strong>New: Crafting Recipes and Crafting Planner</strong><p>Crafting Recipes lists every Phoenix synthesis with your own odds (success, HQ and skill-up chance from the levels you enter), every subcraft requirement, and where to buy each ingredient with its map square. Crafting Planner builds a route from your skill to your goal: which recipe to make at each step, about how many synths, the guild rank tests on the way, and a shopping list per step. Recipes were also audited against the craftbook addon and now include Phoenix&#x27;s era reversions (Fuma Shuriken makes 3, Lu Shang&#x27;s repair needs Woodworking 80).</p><div class="update-tags"><span class="update-tag">crafting</span><span class="update-tag">tools</span><span class="update-tag">site</span></div></div></div>
    <div class="update-entry"><span class="update-date">2026-12-11</span><div class="update-body"><strong>Vendor data rebuilt from the Phoenix server</strong><p>Map grid squares are now worked out per zone from each NPC&#x27;s server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them, conquest overseer items are grouped by nation, and NPC dots on zone maps now line up with the map. Map positions use data from the craftbook addon by Frankie-hz. Next up: reworking the item and crafting pages.</p><div class="update-tags"><span class="update-tag">vendors</span><span class="update-tag">conquest</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-08</span><div class="update-body"><strong>Fishing Codex: isolation shown on every bait</strong><p>Each bait on a fish&#x27;s Codex card now shows Isolated when it catches only that fish somewhere, or how many other fish share its best pool. The Baits header flags Isolation available, and clicking Isolated opens the Isolation table for that fish. Suggested by Fail.</p><div class="update-tags"><span class="update-tag">fishing</span><span class="update-tag">site</span></div></div></div>
   </div>
   <p style="margin-top:1em;font-size:.85rem"><a href="/changelog">View full changelog &rarr;</a></p>
  </section>

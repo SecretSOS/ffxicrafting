@@ -41,11 +41,12 @@ h2{border-left:none;padding-left:0}
 .update-body p{margin:4px 0 0;font-size:.84rem;color:var(--ink-soft);line-height:1.45}
 .update-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
 .update-tag{font-size:.68rem;padding:1px 7px;border-radius:4px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:600;letter-spacing:.03em}
-.hm-welcome{position:relative;border-left:4px solid var(--accent)}
-.hm-toggle{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:7px;border:1px solid var(--frame);background:var(--bg);color:var(--ink);cursor:pointer;font-size:.9rem}
+.hm-welcome{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 46px 8px 14px;margin:0 0 14px;border:1px solid color-mix(in srgb,var(--gil) 45%,var(--border));border-left:4px solid var(--gil);border-radius:10px;background:color-mix(in srgb,var(--gil) 8%,var(--surface))}
+.hm-wtitle{font-weight:700;font-size:.82rem;color:var(--gil)}
+.hm-wbody{font-size:.8rem;color:var(--gil);line-height:1.45}
+.hm-toggle{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;border:none;background:var(--gil);color:#1a1206;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 0 0 3px color-mix(in srgb,var(--gil) 30%,transparent)}
+.hm-toggle:hover{filter:brightness(1.1)}
 .hm-welcome.min .hm-wbody{display:none}
-.hm-welcome.min .hm-h{margin:0}
-.hm-wbody p{max-width:78ch;line-height:1.55;margin:.5em 0}
 .hm-h{font-family:var(--font-display);font-weight:400;font-size:1.5rem;margin:0 0 .5em;padding-right:40px}
 .hm-h3{font-family:var(--font-display);font-weight:400;font-size:1.15rem;margin:0 0 .4em}
 .hm-sub{font-family:var(--font-body);font-size:.85rem;color:var(--ink-faint);margin-left:8px}
@@ -76,15 +77,10 @@ h2{border-left:none;padding-left:0}
 @media(max-width:640px){.wip-banner{flex-direction:column;text-align:center}.wip-banner img{max-width:200px}.update-entry{flex-direction:column;gap:2px}.update-date{min-width:0}}'''
 
 BODY = '''\
- <section class="panel pad hm-welcome" id="hmWelcome">
+ <section class="hm-welcome" id="hmWelcome">
   <button type="button" class="hm-toggle" id="hmWelcomeToggle" aria-expanded="true" aria-controls="hmWelcomeBody" title="Minimize">&#9662;</button>
-  <h2 class="hm-h">Welcome to FFXI Crafting <span class="hm-sub">for the Phoenix era-75 server</span></h2>
-  <div class="hm-wbody" id="hmWelcomeBody">
-   <p>The idea of this site is to give people an ad-free modern site for this amazing MMO: free tools and guides built from Phoenix's own server data, to help new and old players understand what they are doing and make the most gil they can. This site only costs me hosting, and I will not be putting ads on it, ever.</p>
-   <p>This page is yours. Put in your craft levels below and the Crafting Recipes and Crafting Planner pages use them. Your timers and your chocobo show up here too, saved in your browser.</p>
-   <p class="hm-dim">In-game: <strong style="color:#e63946">Secrets</strong> (main) <strong style="color:#e63946">Secret</strong> (alt) &mdash; Phoenix XI. Send errors &amp; ideas to <strong style="color:#e63946">SECRETSOS</strong> on Discord. Any donations are welcome and appreciated: <a href="https://buymeacoffee.com/ffxicrafting" target="_blank" rel="noopener">Buy Me a Coffee</a>.</p>
-   <p class="hm-dim" style="font-size:.85rem">Seen it? Click &#9662; at the top of this box to minimize it.</p>
-  </div>
+  <span class="hm-wtitle">Welcome to FFXI Crafting</span>
+  <span class="hm-wbody" id="hmWelcomeBody">The idea of this site is to give people an ad-free, modern site for this amazing MMO. This page is yours: put your crafting levels in below.</span>
  </section>
 
  <section class="panel pad">
