@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Clocks and Chocobos: Chocobo Tracker, Personal Timers and a new home page",
+    "desc": "New Chocobo Tracker: pick a Cheap, Middle of the Road or High Roller plan for a digging chocobo, enter when you traded your egg, and it tells you each day's care plan, what to feed and which walks to take, with a shopping list at the latest AH prices. New Personal Timers page under Gathering Tools: set your Fish of the Day and see when it bites best over the next 8 hours, today's guild turn-ins for your rank (live from Phoenix), digging windows, guild shop hours and your garden pots. The home page is now yours: a welcome note you can minimize, your craft levels, your timers and your chocobo. The sidebar's Guides section is now Chocobo.",
+    "tags": [
+      "tools",
+      "chocobo",
+      "fishing",
+      "site"
+    ]
+  },
+  {
+    "date": "2026-12-20",
     "title": "New top-bar clock and calendar",
     "desc": "The top bar is now a Vana'diel clock and 8-day calendar: game time and date, day or night, and how long until the next game day in real time, then each coming day's element and moon. On the right are countdowns to the next tide change, the next full or new moon, the guild turn-in reset and the weekly conquest tally. Moon phases and tides follow the server's own math: low tide is the 05:00 and 17:00 game hours, which 59 fish bite better at, including Bluetail, Moat Carp, Silver Shark and Emperor Fish. Guild shop hours have left the top bar for now and will return on a Personal Timers page. Recent Updates now sits at the top of the sidebar.",
     "tags": [

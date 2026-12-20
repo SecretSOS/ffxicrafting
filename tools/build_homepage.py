@@ -41,20 +41,65 @@ h2{border-left:none;padding-left:0}
 .update-body p{margin:4px 0 0;font-size:.84rem;color:var(--ink-soft);line-height:1.45}
 .update-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
 .update-tag{font-size:.68rem;padding:1px 7px;border-radius:4px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:600;letter-spacing:.03em}
+.hm-welcome{position:relative;border-left:4px solid var(--accent)}
+.hm-toggle{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:7px;border:1px solid var(--frame);background:var(--bg);color:var(--ink);cursor:pointer;font-size:.9rem}
+.hm-welcome.min .hm-wbody{display:none}
+.hm-welcome.min .hm-h{margin:0}
+.hm-wbody p{max-width:78ch;line-height:1.55;margin:.5em 0}
+.hm-h{font-family:var(--font-display);font-weight:400;font-size:1.5rem;margin:0 0 .5em;padding-right:40px}
+.hm-h3{font-family:var(--font-display);font-weight:400;font-size:1.15rem;margin:0 0 .4em}
+.hm-sub{font-family:var(--font-body);font-size:.85rem;color:var(--ink-faint);margin-left:8px}
+.hm-dim{color:var(--ink-faint)}
+.hm-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.hm-head a{font-size:.88rem}
+.hm-crafts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.hm-craft{display:flex;flex-direction:column;gap:5px;padding:9px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--border)}
+.hm-craft:focus-within{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.hm-craft .nm{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-soft)}
+.hm-craft .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hm-craft input{width:100%;box-sizing:border-box;background:transparent;border:none;color:var(--ink);font:600 1.4rem var(--font-mono);padding:0}
+.hm-craft .bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}.hm-craft .bar i{display:block;height:100%;background:var(--c)}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 1.4em;align-items:start}
+.hm-col{display:flex;flex-direction:column;gap:16px}
+.hm-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.hm-card .k{font:700 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.hm-card .big{font:800 1.55rem var(--font-mono);margin:4px 0 8px;line-height:1.2}
+.hm-card .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
+.hm-card .row:last-of-type{border-bottom:none}
+.hm-card .gdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.hm-it{color:var(--gold);font-weight:700}
+.hm-foot{margin:8px 0 0;font-size:.85rem}
+.hm-btn{display:inline-block;background:var(--accent);color:#1a1206!important;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+.hm-latest p{margin:0;color:var(--ink-soft);line-height:1.5;font-size:.92rem}
+@media(max-width:1000px){.hm-crafts{grid-template-columns:repeat(4,minmax(0,1fr))}.hm-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.hm-crafts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wip-banner{flex-direction:column;text-align:center}.wip-banner img{max-width:200px}.update-entry{flex-direction:column;gap:2px}.update-date{min-width:0}}'''
 
 BODY = '''\
- <div class="panel pad">
-  <div class="wip-banner">
-   <img src="/img/wip.png" alt="Work in Progress">
-   <div class="wip-text">
-    <p style="margin:0 0 .5em;max-width:52ch">The idea of this site is to give people an ad-free modern site for this amazing MMO. To help new and old players understand what they are doing and make the most gil they can. This site only costs me hosting, and I will not be putting ads on it, ever.</p>
-    <p style="margin:0 0 .3em">In-game: <strong style="color:#e63946">Secrets</strong> (main) <strong style="color:#e63946">Secret</strong> (alt) &mdash; Phoenix XI</p>
-    <p style="margin:0 0 .3em">Send Errors &amp; Ideas to <strong style="color:#e63946">SECRETSOS</strong> on Discord</p>
-    <p style="margin:.6em 0 0;font-size:.9em;color:var(--ink-faint)">More servers are on the roadmap, but Phoenix XI is home &mdash; so it gets built first.</p>
-    <p style="margin:.8em 0 0;font-size:.85em;color:var(--ink-soft)">Any donations are welcome and appreciated.</p>
-    <p style="margin:.5em 0 0"><a href="https://buymeacoffee.com/ffxicrafting" class="sb-donate-btn" target="_blank" rel="noopener">Buy Me a Coffee</a></p>
-   </div>
+ <section class="panel pad hm-welcome" id="hmWelcome">
+  <button type="button" class="hm-toggle" id="hmWelcomeToggle" aria-expanded="true" aria-controls="hmWelcomeBody" title="Minimize">&#9662;</button>
+  <h2 class="hm-h">Welcome to FFXI Crafting <span class="hm-sub">for the Phoenix era-75 server</span></h2>
+  <div class="hm-wbody" id="hmWelcomeBody">
+   <p>The idea of this site is to give people an ad-free modern site for this amazing MMO: free tools and guides built from Phoenix's own server data, to help new and old players understand what they are doing and make the most gil they can. This site only costs me hosting, and I will not be putting ads on it, ever.</p>
+   <p>This page is yours. Put in your craft levels below and the Crafting Recipes and Crafting Planner pages use them. Your timers and your chocobo show up here too, saved in your browser.</p>
+   <p class="hm-dim">In-game: <strong style="color:#e63946">Secrets</strong> (main) <strong style="color:#e63946">Secret</strong> (alt) &mdash; Phoenix XI. Send errors &amp; ideas to <strong style="color:#e63946">SECRETSOS</strong> on Discord. Any donations are welcome and appreciated: <a href="https://buymeacoffee.com/ffxicrafting" target="_blank" rel="noopener">Buy Me a Coffee</a>.</p>
+   <p class="hm-dim" style="font-size:.85rem">Seen it? Click &#9662; at the top of this box to minimize it.</p>
+  </div>
+ </section>
+
+ <section class="panel pad">
+  <div class="hm-head"><h2 class="hm-h">Your crafts <span class="hm-sub">type your levels once; the recipe and planner pages use them</span></h2><a href="/planner">Open the Planner &rarr;</a></div>
+  <div class="hm-crafts" id="hmCrafts"></div>
+ </section>
+
+ <div class="hm-grid">
+  <section class="hm-card" id="hmTimers" style="--c:#7fd2ff"></section>
+  <div class="hm-col">
+   <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
+   <section class="panel pad hm-latest">
+    <h3 class="hm-h3">Recent update <span class="hm-sub">{latest_title}</span></h3>
+    <p>{latest_desc} <a href="/changelog">All updates &rarr;</a></p>
+   </section>
   </div>
  </div>
 
@@ -65,6 +110,7 @@ BODY = '''\
   </div>
   <p style="margin-top:1em;font-size:.85rem"><a href="/changelog">View full changelog &rarr;</a></p>
  </section>
+ <script src="/home.js" defer></script>
 '''
 
 
@@ -85,11 +131,22 @@ def _build_updates(limit=8):
     return '\n'.join(rows)
 
 
+
+def _latest():
+    cl_path = os.path.join(ROOT, 'public', 'data', 'changelog.json')
+    with open(cl_path, encoding='utf-8') as f:
+        e = json.load(f)[0]
+    desc = e['desc']
+    if len(desc) > 220:   # first sentences that fit, else a clean word break
+        part = desc[:220]
+        desc = part[:part.rfind('. ') + 1] if part.rfind('. ') > 60 else part[:part.rfind(' ')] + '…'
+    return {'latest_title': escape(e['title']), 'latest_desc': escape(desc)}
+
 page = full_page(
     title='FFXI Crafting Tools — calculator, profit finder, guides for era-75',
     description='FFXI era-75 crafting calculator, profit finder, and reference tools. Data pulled from the LandSandBoat server source.',
     og_url='https://ffxicrafting.com/',
-    body_html=BODY.format(updates=_build_updates()),
+    body_html=BODY.format(updates=_build_updates(), **_latest()),
     active='',
     crumbs=None,
     lsb_commit=LSB_COMMIT,

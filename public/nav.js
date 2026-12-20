@@ -129,7 +129,7 @@ function _vanaTick(){
   var jst=new Date((now+9*3600)*1000),secJ=jst.getUTCHours()*3600+jst.getUTCMinutes()*60+jst.getUTCSeconds();
   var toReset=86400-secJ,dow=jst.getUTCDay(),toTally=((8-dow)%7||7)*86400-secJ;
   if(dow===1)toTally=7*86400-secJ;
-  sd.innerHTML='<div><b><span class="tide-dot '+(low?'low':'high')+'"></span>'+(low?'Low tide':'High tide')+'</b> <span>&middot; '+(low?'high':'low')+' in '+_dur(tide)+'</span></div>'
+  sd.innerHTML='<div title="Fishing tide: the game hours 05:00 and 17:00 are low tide, every other hour is high. Clamming tides follow the moon instead."><b><span class="tide-dot '+(low?'low':'high')+'"></span>'+(low?'Low tide':'High tide')+'</b> <span>&middot; '+(low?'high':'low')+' in '+_dur(tide)+'</span></div>'
    +'<div><b>'+(want===4?'Full moon':'New moon')+'</b> <span>in '+_dur(moonS)+'</span></div>'
    +'<div><b>Guild reset</b> <span>in '+_dur(toReset)+'</span></div>'
    +'<div><b>Conquest tally</b> <span>in '+_dur(toTally)+'</span></div>';
@@ -259,8 +259,8 @@ function initChrome(){
    ];
    var gatherTools=[
     ['/fishing','Fishing Codex','fish'],
-    ['/gathering/gardening','Gardening Lookup','garden']
-    // ['/timers','Personal Timers','clock',1]  (turn on when the Timers page ships)
+    ['/gathering/gardening','Gardening Lookup','garden'],
+    ['/timers','Personal Timers','clock',1]
    ];
    var inlineIcons={clock:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg>'};
    var sh='<div class="sb-search"><input type="search" id="search" placeholder="Search items…" autocomplete="off" aria-label="Search items"><span class="kbd">/</span><div id="searchResults" class="search-results" hidden></div></div>';
@@ -288,8 +288,8 @@ function initChrome(){
     +'<ellipse cx="10.5" cy="14.5" rx="6" ry="4.8"/><circle cx="15" cy="8.2" r="3.2"/><path d="M18.1 7.8l2.6.9-2.5 1"/>'
     +'<circle cx="15.7" cy="7.6" r=".55" fill="currentColor" stroke="none"/><path d="M7.5 14c1.4 1.4 3.4 1.4 4.8 0"/><path d="M9.5 19.2v2M12.5 19.2v2"/></svg>';
    var guides=[
-    ['/guides/chocobo-raising','Chocobo Raising','guide']
-    // ['/chocobo-tracker','Chocobo Tracker','chick',1]  (turn on when the tracker page ships)
+    ['/guides/chocobo-raising','Chocobo Raising','guide'],
+    ['/chocobo-tracker','Chocobo Tracker','chick',1]
    ];
    sh+='<div class="sb-section"><div class="sb-heading">Chocobo</div>';
    for(var i=0;i<guides.length;i++){

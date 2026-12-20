@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Timers · Phoenix era 75</title>
+<meta name="description" content="Personal timers for Phoenix: when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
+<meta property="og:title" content="Personal Timers · Phoenix era 75">
+<meta property="og:description" content="Personal timers for Phoenix: when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ffxicrafting.com/timers">
+<meta name="theme-color" content="#0c1728">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.e50a91c0.css">
+<style>
+.tm-kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tm-hero{margin:6px 0 16px}
+.tm-hero h1{margin:4px 0 6px;font-family:var(--font-display);font-weight:400;font-size:2.4rem;line-height:1.05}
+.tm-hero p{margin:0;max-width:70ch;color:var(--ink-soft);line-height:1.5}
+.tm-row{border:1px solid var(--border);border-left:5px solid var(--c);border-radius:10px;background:var(--surface);margin-bottom:10px}
+.tm-row .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:100%;padding:10px 14px;background:none;border:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
+.tm-row .hd .ar{color:var(--c);font-weight:700;width:12px}
+.tm-row .hd .sum{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.tm-row .hd .rt{margin-left:auto;font:600 .82rem var(--font-mono);color:var(--c)}
+.tm-row .bd{display:none;padding:0 14px 12px 40px}
+.tm-row.open .bd{display:block}
+.tm-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.tm-chiprow .lb{width:62px;flex:0 0 62px;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.tm-c{border:1px solid var(--frame);border-radius:16px;padding:3px 11px;font:inherit;font-size:.84rem;background:var(--bg);color:var(--ink);cursor:pointer;--c:var(--accent)}
+.tm-c:hover{border-color:var(--c)}
+.tm-c.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
+.tm-c .st{font-size:.75em;opacity:.8}
+.tm-in{height:32px;box-sizing:border-box;background:var(--bg);border:1px solid var(--frame);border-radius:7px;color:var(--ink);font:inherit;font-size:.88rem;padding:0 9px}
+.tm-dim{color:var(--ink-faint)}
+.tm-it{color:var(--gold);font-weight:700}
+.tm-note{color:var(--ink-faint);font-size:.82rem;line-height:1.5;margin:6px 0 0}
+.tm-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;margin-top:4px}
+.tm-wrap{overflow-x:auto}
+.tm-t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:10px;overflow:clip}
+.tm-t th,.tm-t td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:left;font-size:.86rem;vertical-align:middle}
+.tm-t tbody tr:last-child td{border-bottom:none}
+.tm-t thead th{background:var(--panel-top);font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.tm-pots{display:flex;flex-wrap:wrap;gap:8px}
+.tm-pot{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:7px 10px;background:var(--bg);font-size:.88rem}
+.tm-pot.ready{border-color:#74d3a0;box-shadow:0 0 0 1px #74d3a0}
+.tm-x{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:.9rem}
+.tm-wx{font-size:.8rem;margin:2px 0 0 70px}
+.tm-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.tm-svg svg{min-width:760px}.tm-wx{margin-left:0}.tm-row .bd{padding-left:14px}.tm-chiprow .lb{width:100%;flex-basis:100%}.tm-row .hd .rt{margin-left:0}}
+</style>
+<script src="/site.187c5ff7.js"></script>
+<script>(function(){
+var u=new URL(location.href);
+if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
+else if(u.searchParams.get('sos')==='0')try{localStorage.removeItem('phoenix-pt')}catch(e){}
+try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
+})();</script>
+<script src="/timers.js" defer></script>
+</head>
+<body>
+<nav class="top-bar" id="topBar"></nav>
+<nav class="guild-bar" id="guildBar"></nav>
+<script>initChrome()</script>
+<div class="site-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<main class="main">
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Gathering Tools<span class="sep">&rsaquo;</span>Personal Timers</nav>
+<div class="tm-hero">
+ <div class="tm-kicker">Gathering tools</div>
+ <h1>Personal Timers</h1>
+ <p>When your fish bites best, today's guild turn-ins, digging windows, guild shop hours and your garden pots, all in your own time zone. Your picks save in this browser. Click a bar to open or close it.</p>
+</div>
+<section class="tm-row" data-k="fish" style="--c:#e3a75e"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🐟 Fish of the Day</b><span class="sum" id="tmFishSum"></span><span class="rt" id="tmFishRt"></span></button><div class="bd"><div id="tmFishCtl"></div><div id="tmFishOut"></div></div></section>
+<section class="tm-row" data-k="guild" style="--c:#7fd2ff"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>📜 Guild turn-ins today</b><span class="sum" id="tmGuildSum"></span><span class="rt" id="tmGuildRt"></span></button><div class="bd"><div id="tmGuildBd"></div></div></section>
+<section class="tm-row" data-k="dig" style="--c:#a371f7"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>⛏ Digging windows</b><span class="sum" id="tmDigSum"></span><span class="rt" id="tmDigRt"></span></button><div class="bd"><div id="tmDigBd"></div></div></section>
+<section class="tm-row" data-k="shops" style="--c:#74d3a0"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🏪 Guild shops</b><span class="sum" id="tmShopsSum"></span><span class="rt" id="tmShopsRt"></span></button><div class="bd"><div id="tmShopsBd"></div></div></section>
+<section class="tm-row" data-k="garden" style="--c:#fdd835"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🌱 Garden pots</b><span class="sum" id="tmGardenSum"></span><span class="rt" id="tmGardenRt"></span></button><div class="bd"><div id="tmGardenBd"></div></div></section>
+<footer id="siteFooter"></footer>
+</main>
+</div>
+<script>(function(){
+"use strict";
+var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
+window.AH=null;
+function load(){
+ try{
+  var c=JSON.parse(localStorage.getItem(CACHE_KEY));
+  if(c&&c.prices&&(Date.now()/1000-c.fetched)<MAX_AGE){window.AH=c.prices;show(c);return;}
+ }catch(e){}
+ var x=new XMLHttpRequest();
+ x.open('GET','/data/ah-prices.json');
+ x.onload=function(){
+  if(x.status===200){
+   try{
+    var d=JSON.parse(x.responseText);
+    window.AH=d.prices;
+    try{localStorage.setItem(CACHE_KEY,x.responseText);}catch(e){}
+    show(d);
+   }catch(e){}
+  }
+ };
+ x.send();
+}
+function show(d){
+ if(!window.PT)return;
+ var el=document.getElementById('ahStatus');
+ if(!el)return;
+ var ago=Math.floor((Date.now()/1000-d.fetched)/60);
+ var t=ago<60?ago+'m ago':Math.floor(ago/60)+'h ago';
+ el.innerHTML='<span class="ah-dot"></span>AH: '+d.count+' items ('+t+')';
+ el.title='Prices from PSXI.gg for PhoenixXI';
+ el.style.display='';
+}
+load();
+})();</script>
+<script>window._iconPos={};
+(function(){
+  var x=new XMLHttpRequest();
+  x.open('GET','/icon-positions.json',true);
+  x.onload=function(){if(x.status===200)try{window._iconPos=JSON.parse(x.responseText)}catch(e){}};
+  x.send();
+})();
+function iconSpan(id,sz){
+  sz=sz||20;
+  var p=window._iconPos[id];
+  if(!p)return '';
+  var s='--ic:'+p[1]+';--ir:'+p[2]+';--isz:'+sz+'px';
+  if(p[0])s+=';--is:'+p[0];
+  return '<span class="icon" style="'+s+'"></span> ';
+}</script>
+<script src="/table-tools.34610db5.js" defer></script>
+</body>
+</html>
