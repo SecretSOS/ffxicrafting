@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Guild shops: open or closed at a glance",
+    "desc": "The guild shops chart on the home page now shows each shop as Open or Closed with the time it next opens or closes, closed hours are marked in red on the chart, and a small legend replaces the note. Tenshodo is now white so red only ever means closed.",
+    "tags": [
+      "site"
+    ]
+  },
+  {
+    "date": "2026-12-20",
     "title": "Fix: guild turn-ins now match Phoenix",
     "desc": "Guild turn-ins on Personal Timers and the home page now show the same item for your rank as Phoenix's World Info page. Phoenix's list is by item tier, and each rank's tier rotates daily, so the site now works out which tier your rank uses today the same way the server does.",
     "tags": [

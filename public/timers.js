@@ -345,8 +345,11 @@ function renderDig(){
 // ── Guild shops ────────────────────────────────────────────────────────────────────────────────
 var MAIN_CITY=["Lower Jeuno","Upper Jeuno","Port Jeuno","Ru'Lude Gardens","Northern San d'Oria","Southern San d'Oria","Port San d'Oria",
   "Chateau d'Oraguille","Bastok Markets","Bastok Mines","Port Bastok","Metalworks","Windurst Waters","Windurst Walls","Windurst Woods","Port Windurst","Heavens Tower"];
-var LCOL={Fishing:'#6fb8ff',Cooking:'#e3a75e',Alchemy:'#5eb8a0',Woodworking:'#b08a5a',Smithing:'#8d94a3',Goldsmithing:'#e0b64c',Clothcraft:'#c98fb5',Leathercraft:'#b5763f',Bonecraft:'#d8ccb0',Tenshodo:'#e5534b'};
+var LCOL={Fishing:'#6fb8ff',Cooking:'#e3a75e',Alchemy:'#5eb8a0',Woodworking:'#b08a5a',Smithing:'#8d94a3',Goldsmithing:'#e0b64c',Clothcraft:'#c98fb5',Leathercraft:'#b5763f',Bonecraft:'#d8ccb0',Tenshodo:'var(--tensho,#f2f2f2)'};   // white (dark on light themes); red is kept for "closed"
 function shopOpen(s,v){return v.hour>=s.open&&v.hour<s.close;}
+// Open now? and the real time it next opens or closes (shops change state only on the game hour).
+function shopNext(s,now){var v=vt(now),open=shopOpen(s,v),sod=((now-VE)*25)%86400,tgt=open?s.close:(v.hour<s.open?s.open:24+s.open);
+  return {open:open,at:now+(tgt*3600-sod)/25};}
 function renderShops(){
   var el=$('tmShopsBd'),sum=$('tmShopsSum'),rt=$('tmShopsRt');if(!el||!GH)return;
   var labels=[];GH.shops.forEach(function(s){if(labels.indexOf(s.label)<0)labels.push(s.label);});labels.sort();
@@ -356,10 +359,15 @@ function renderShops(){
   var shops=GH.shops.filter(function(s){return S.shops.indexOf(s.label)>=0&&(all||s.zones.some(function(z){return MAIN_CITY.indexOf(z)>=0;}));});
   var c=cells(),now=nowS(),v=vt(now);
   if(shops.length){
+    var nOpen=0;
+    var dupe=function(s){return shops.filter(function(o){return o.label===s.label&&o.zones.join()===s.zones.join();}).length>1;};   // e.g. two Tenshodo counters in Lower Jeuno
+    t+='<div class="tm-shopst">'+shops.map(function(s){var n=shopNext(s,now);if(n.open)nOpen++;
+      return '<div class="tm-ss'+(n.open?' on':'')+'" title="'+h(s.npcs.join(' / ')+' · open '+pad(s.open)+':00–'+pad(s.close)+':00 game time')+'"><i style="background:'+(LCOL[s.label]||'#74d3a0')+'"></i><b>'+h(s.label)+'</b><span class="tm-dim">'+h(s.zones.join(', ')+(dupe(s)?' · '+s.npcs[0]:''))+'</span>'+
+        '<span class="tm-badge">'+(n.open?'OPEN':'CLOSED')+'</span><span class="tm-when">'+(n.open?'closes ':'opens ')+clock(n.at)+' · '+dur(n.at-now)+'</span></div>';}).join('')+'</div>';
     var row=34,top=16,bottom=24,H=top+16+shops.length*row+bottom,g=frame(c,H,top,bottom,{days:true,axis:true});
     shops.forEach(function(s,ri){var y0=top+16+ri*row+16;
       g+='<text x="'+(PL+2)+'" y="'+(y0-4)+'" font-size="10.5" fill="currentColor" opacity=".8" paint-order="stroke" stroke="var(--surface)" stroke-width="3">'+h(s.label+' · '+s.zones.join(', ')+' · '+s.npcs.join(' / ')+' · '+pad(s.open)+':00–'+pad(s.close)+':00')+'</text>';
-      g+='<rect x="'+PL+'" y="'+y0+'" width="'+(W-PL-PR)+'" height="12" rx="3" fill="currentColor" opacity=".07"/>';
+      g+='<rect x="'+PL+'" y="'+y0+'" width="'+(W-PL-PR)+'" height="12" rx="3" fill="var(--loss)" opacity=".5"><title>Closed</title></rect>';
       for(var i=0;i<N;i++){if(!shopOpen(s,c[i].v))continue;var j=i;while(j+1<N&&shopOpen(s,c[j+1].v))j++;
         g+='<rect x="'+(X(i)-CW/2)+'" y="'+y0+'" width="'+((j-i+1)*CW)+'" height="12" rx="3" fill="'+(LCOL[s.label]||'#74d3a0')+'" opacity=".85"><title>'+h(s.label+' ('+s.zones.join(', ')+') open '+clock(c[i].t)+' – '+clock(c[j].t+VH))+'</title></rect>';i=j;}
       var hd=DAYS.indexOf(s.holiday);
@@ -367,10 +375,11 @@ function renderShops(){
         g+='<rect x="'+(X(k)-CW/2)+'" y="'+(y0+12)+'" width="'+((m-k+1)*CW)+'" height="3" fill="#e0b64c"><title>'+h(s.holiday)+' is this shop\'s guild holiday. It only closes if the server has holidays on (unknown for Phoenix).</title></rect>';k=m;}
     });
     t+=svg(H,g);
-    var s0=shops[0],open=shopOpen(s0,v),nx=open?((s0.close*60-v.mod)*60/25):(((v.hour<s0.open?s0.open:24+s0.open)*60-v.mod)*60/25);
-    rt.textContent=s0.label+' ('+s0.zones[0]+') '+(open?'open · closes in '+dur(nx):'closed · opens in '+dur(nx));
+    rt.textContent=nOpen+' open · '+(shops.length-nOpen)+' closed';
   }else{t+='<p class="tm-dim">'+(S.shops.length&&!all?'None of those guilds has a shop in the main cities. Switch to All locations to see the rest.':'Click a guild above to show it.')+'</p>';rt.textContent='';}
-  t+='<p class="tm-note">Colored = open, in game time. A shop sells from its opening hour until its closing hour. The gold tick marks its guild holiday, which only closes it if the server has holidays turned on: that\'s off by default and Phoenix\'s setting isn\'t public.</p>';
+  var sw=shops.slice(0,4).map(function(s){return LCOL[s.label]||'#74d3a0';});if(sw.length===1)sw.push(sw[0]);
+  t+='<div class="tm-legend"><span><i class="sw" style="background:linear-gradient(90deg,'+(sw.length?sw.join(','):'#6fb8ff,#e3a75e')+')"></i>Open</span><span><i class="sw cl"></i>Closed</span>'+
+    '<span title="Guild holiday: the shop only closes that day if the server has guild holidays on. That is off by default, and Phoenix has not said."><i class="sw hol"></i>Guild holiday?</span><span><i class="sw now"></i>Now</span></div>';
   el.innerHTML=t;
   sum.innerHTML='<span class="tm-dim">click a guild to show or hide it</span>';
   Array.prototype.forEach.call(el.querySelectorAll('.tm-c[data-scope]'),function(b){b.onclick=function(){S.shopScope=this.dataset.scope;save();renderShops();};});
