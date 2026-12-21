@@ -4,7 +4,7 @@
 
    Rules used (phoenix-server):
    - Vana'diel time: 25x real time from 2002-01-01 00:00 JST (earth_time.h vanadiel_epoch); one game hour = 144 s.
-   - Fish of the Day: fishingutils.cpp CalculateHookChance. Each fish's hook chance has its own hour, moon and month
+   - Fish Tracker (also on /fishing): fishingutils.cpp CalculateHookChance. Each fish's hook chance has its own hour, moon and month
      pattern (fishingutils.h), plus bait power, skill penalties, rod size and rarity. Which fish bites is picked by
      hook chance among the fish at the spot that take that bait, so the graph shows the target's share of fish bites.
      Low tide (game hours 05 and 17) is hour pattern 3. Weather multiplies the fish weight as a whole, so it changes
@@ -183,7 +183,7 @@ function vlabel(x){return DAYN[x.v.dow]+' '+pad(x.v.hour)+':00 game time · '+cl
 function chips(lb,items,cls){return '<div class="tm-chiprow"><span class="lb">'+lb+'</span>'+items.join('')+'</div>';}
 function chip(on,label,data,title,color){return '<button type="button" class="tm-c'+(on?' on':'')+'" '+data+(title?' title="'+h(title)+'"':'')+(color?' style="--c:'+color+'"':'')+'>'+label+'</button>';}
 
-// ── Fish of the Day ────────────────────────────────────────────────────────────────────────────
+// ── Fish Tracker ────────────────────────────────────────────────────────────────────────────
 var FISH_COL='#e3a75e',RIVAL_COL=['#c98fb5','#7fd2ff','#74d3a0'];
 function fishIds(){return Object.keys(F.f).filter(function(id){return Object.keys(F.sp).some(function(k){return F.sp[k].indexOf(+id)>=0;})&&F.fb[id];})
   .sort(function(a,b){return F.f[a][0].localeCompare(F.f[b][0]);});}

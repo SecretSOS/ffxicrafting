@@ -182,6 +182,30 @@
 .tool-btn:hover .tb-name{color:var(--fish)}
 .tool-btn .tb-desc{font-size:.82rem;color:var(--ink-faint);line-height:1.4}
 .tool-pane{display:none}
+/* Fish Tracker (shared with /timers) */
+.tm-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.tm-chiprow .lb{width:62px;flex:0 0 62px;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.tm-c{border:1px solid var(--frame);border-radius:16px;padding:3px 11px;font:inherit;font-size:.84rem;background:var(--bg);color:var(--ink);cursor:pointer;--c:var(--accent)}
+.tm-c:hover{border-color:var(--c)}
+.tm-c.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
+.tm-c .st{font-size:.75em;opacity:.8}
+.tm-in{height:32px;box-sizing:border-box;background:var(--bg);border:1px solid var(--frame);border-radius:7px;color:var(--ink);font:inherit;font-size:.88rem;padding:0 9px}
+.tm-dim{color:var(--ink-faint)}
+.tm-sel{max-width:100%;min-width:190px;cursor:pointer}
+.tm-chiprow .tm-c{padding:2px 9px;font-size:.8rem}
+.tm-it{color:var(--gold);font-weight:700}
+.tm-note{color:var(--ink-faint);font-size:.82rem;line-height:1.5;margin:6px 0 0}
+.tm-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;margin-top:4px}
+.tm-wrap{overflow-x:auto}
+.tm-t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:10px;overflow:clip}
+.tm-t th,.tm-t td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:left;font-size:.86rem;vertical-align:middle}
+.tm-t tbody tr:last-child td{border-bottom:none}
+.tm-t thead th{background:var(--panel-top);font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.tm-x{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:.9rem}
+.tm-wx{font-size:.8rem;margin:2px 0 0 70px}
+.tm-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.tm-svg svg{min-width:760px}.tm-wx{margin-left:0}.tm-chiprow .lb{width:100%;flex-basis:100%}}
+
 .tool-pane.active{display:block}
 .tool-form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
 .tool-form label{font-size:.78rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
@@ -242,7 +266,7 @@
   .tool-tbl{font-size:.74rem}
 }
 </style>
-<script src="/site.187c5ff7.js"></script>
+<script src="/site.dd8db934.js"></script>
 <script>(function(){
 var u=new URL(location.href);
 if(u.searchParams.get('sos')==='1')try{localStorage.setItem('phoenix-pt','1')}catch(e){}
@@ -267,6 +291,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
 <div class="tool-nav" id="toolNav">
   <div class="tool-btn active" data-tool="codex"><span class="tb-name">Codex</span><span class="tb-desc">Browse all 138 fish, 39 baits, and 20 rods with zones, conditions, and recipes</span></div>
+  <div class="tool-btn" data-tool="tracker"><span class="tb-name">Fish Tracker</span><span class="tb-desc">When your fish bites best over the next 24 hours, with junk and monsters, for your bait, rod and skill</span></div>
   <div class="tool-btn" data-tool="pools"><span class="tb-name">Catch Pools</span><span class="tb-desc">See every fish in a zone and what bait to use — plan your fishing trips</span></div>
   <div class="tool-btn" data-tool="skillup"><span class="tb-name">Skill-Up Advisor</span><span class="tb-desc">Find the best fish to target at your skill level with break and skill-up rates</span></div>
   <div class="tool-btn" data-tool="profit"><span class="tb-name">Profit Calculator</span><span class="tb-desc">Compare gil per hour across fish using AH prices, stack sizes, and desynths</span></div>
@@ -384,6 +409,14 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 </div><!-- /tool-codex -->
 
+<!-- ═══ FISH TRACKER (timers.js: the same tool and saved picks as Personal Timers) ═══ -->
+<div class="tool-pane" id="tool-tracker">
+  <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 6px">Fish Tracker</h2>
+  <p style="margin:0 0 10px;font-size:.9rem"><span id="tmFishSum"></span><span id="tmFishRt" hidden></span></p>
+  <div id="tmFishCtl"></div><div id="tmFishOut"></div>
+  <p class="tm-note">Also on <a href="/timers">Personal Timers</a>. Your picks are shared between both.</p>
+</div>
+
 <!-- ═══ CATCH POOLS ═══ -->
 <div class="tool-pane" id="tool-pools">
   <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 6px">Catch Pools</h2>
@@ -443,6 +476,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 </div>
 
 <script src="/fishing-data.js"></script>
+<script src="/timers.js" defer></script>
 <script>(function(){
 "use strict";
 var CACHE_KEY='phoenix-ah-v1',MAX_AGE=86400;
@@ -1392,7 +1426,7 @@ renderBaitTab();
 renderRodTab();
 
 // Handle hash on load for tab/tool switching
-var toolHashes={pools:1,skillup:1,profit:1,isolate:1};
+var toolHashes={tracker:1,pools:1,skillup:1,profit:1,isolate:1};
 var initHash=location.hash.replace('#','');
 if(toolHashes[initHash]){
   var btn=document.querySelector('[data-tool="'+initHash+'"]');

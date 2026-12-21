@@ -220,7 +220,7 @@ function initChrome(){
   toolsDD+='<a href="/vendors"'+acl(isVendors)+'>Vendor Directory</a>';
   toolsDD+='<span class="nav-dd-sep"></span>';
   toolsDD+='<span class="nav-dd-label">Gathering Tools</span>';
-  toolsDD+='<a href="/fishing"'+acl(isFishCodex)+'>Fishing Codex</a>';
+  toolsDD+='<a href="/fishing"'+acl(isFishCodex)+'>Fishing Tracker</a>';
   toolsDD+='<a href="/gathering/gardening"'+acl(isGarden)+'>Gardening Lookup</a>';
   toolsDD+='<span class="nav-dd-sep"></span>';
   toolsDD+='<a href="/conquest"'+acl(isConquest)+'>Conquest</a>';
@@ -259,7 +259,7 @@ function initChrome(){
     ['/vendors','Vendor Directory','shop']
    ];
    var gatherTools=[
-    ['/fishing','Fishing Codex','fish'],
+    ['/fishing','Fishing Tracker','fish'],
     ['/gathering/gardening','Gardening Lookup','garden'],
     ['/timers','Personal Timers','clock',1]
    ];
