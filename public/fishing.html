@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fishing Codex — FFXI Crafting</title>
+<title>Fishing Tracker — FFXI Crafting</title>
 <meta name="description" content="Fishing intelligence: catch pools, skill-up advisor, profit calculator, isolation, and full codex for 138 fish, 39 baits, 20 rods.">
-<meta property="og:title" content="Fishing Codex — FFXI Crafting">
+<meta property="og:title" content="Fishing Tracker — FFXI Crafting">
 <meta property="og:description" content="Fishing intelligence for era-75 — catch pools, skill-up advisor, profit calc, isolation, and full codex.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ffxicrafting.com/fishing">
@@ -282,16 +282,18 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <aside class="sidebar" id="sidebar"></aside>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <main class="main">
-<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Fishing Codex</nav>
+<nav class="breadcrumbs"><a href="/">Home</a><span class="sep">&rsaquo;</span>Fishing Tracker</nav>
 
-<header class="panel pad" style="padding-bottom:18px">
-<h1 style="margin:0 0 4px;font-size:1.5rem">Fishing Codex</h1>
-<p style="color:var(--ink-faint);margin:0;font-size:.88rem">Fishing intelligence for era-75 &mdash; 138 fish, 20 rods, 39 baits across 95 zones</p>
-</header>
+<!-- ═══ FISHING TRACKER (timers.js: the same tool and saved picks as Personal Timers) ═══ -->
+<section class="panel pad" id="tracker" style="padding-bottom:16px">
+<h1 style="margin:0 0 6px;font-size:1.5rem">Fishing Tracker</h1>
+<p style="margin:0 0 10px;font-size:.9rem"><span id="tmFishSum"></span><span id="tmFishRt" hidden></span></p>
+<div id="tmFishCtl"></div><div id="tmFishOut"></div>
+<p class="tm-note">Also on <a href="/timers">Personal Timers</a> as Fish Tracker. Your picks are shared between both.</p>
+</section>
 
 <div class="tool-nav" id="toolNav">
   <div class="tool-btn active" data-tool="codex"><span class="tb-name">Codex</span><span class="tb-desc">Browse all 138 fish, 39 baits, and 20 rods with zones, conditions, and recipes</span></div>
-  <div class="tool-btn" data-tool="tracker"><span class="tb-name">Fish Tracker</span><span class="tb-desc">When your fish bites best over the next 24 hours, with junk and monsters, for your bait, rod and skill</span></div>
   <div class="tool-btn" data-tool="pools"><span class="tb-name">Catch Pools</span><span class="tb-desc">See every fish in a zone and what bait to use — plan your fishing trips</span></div>
   <div class="tool-btn" data-tool="skillup"><span class="tb-name">Skill-Up Advisor</span><span class="tb-desc">Find the best fish to target at your skill level with break and skill-up rates</span></div>
   <div class="tool-btn" data-tool="profit"><span class="tb-name">Profit Calculator</span><span class="tb-desc">Compare gil per hour across fish using AH prices, stack sizes, and desynths</span></div>
@@ -408,14 +410,6 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
   <div class="codex-list" id="rodList"></div>
 </div>
 </div><!-- /tool-codex -->
-
-<!-- ═══ FISH TRACKER (timers.js: the same tool and saved picks as Personal Timers) ═══ -->
-<div class="tool-pane" id="tool-tracker">
-  <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 6px">Fish Tracker</h2>
-  <p style="margin:0 0 10px;font-size:.9rem"><span id="tmFishSum"></span><span id="tmFishRt" hidden></span></p>
-  <div id="tmFishCtl"></div><div id="tmFishOut"></div>
-  <p class="tm-note">Also on <a href="/timers">Personal Timers</a>. Your picks are shared between both.</p>
-</div>
 
 <!-- ═══ CATCH POOLS ═══ -->
 <div class="tool-pane" id="tool-pools">
@@ -1426,7 +1420,7 @@ renderBaitTab();
 renderRodTab();
 
 // Handle hash on load for tab/tool switching
-var toolHashes={tracker:1,pools:1,skillup:1,profit:1,isolate:1};
+var toolHashes={pools:1,skillup:1,profit:1,isolate:1};
 var initHash=location.hash.replace('#','');
 if(toolHashes[initHash]){
   var btn=document.querySelector('[data-tool="'+initHash+'"]');

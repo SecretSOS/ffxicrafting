@@ -2,7 +2,7 @@
   {
     "date": "2026-12-20",
     "title": "Fish Tracker",
-    "desc": "Fish of the Day on Personal Timers is now called Fish Tracker, and it's also a tool on the fishing page, next to Catch Pools, Skill-Up Advisor and Isolation. Both places share your picks. The sidebar link to the fishing page is now Fishing Tracker. The home page's Fish of the Day card is unchanged.",
+    "desc": "Fish of the Day on Personal Timers is now called Fish Tracker, and it now opens the fishing page, renamed Fishing Tracker, with the Codex, Catch Pools, Skill-Up Advisor, Profit Calculator and Isolation below it. Both places share your picks. The home page's Fish of the Day card is unchanged.",
     "tags": [
       "tools",
       "site"
