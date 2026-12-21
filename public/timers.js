@@ -169,7 +169,7 @@ function frame(c,H,top,bottom,opt){
     t+='<line x1="'+xx+'" x2="'+xx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="'+ECOL[x.v.dow]+'" stroke-opacity=".7" stroke-dasharray="3 3"/>';
     var room=CW*24,nm=DAYN[x.v.dow].replace('sday','').replace('day','');
     if(opt.days&&room>=34)t+='<text x="'+(xx+3)+'" y="'+(top+11)+'" font-size="'+(room<60?9.5:11)+'" font-weight="700" fill="'+ECOL[x.v.dow]+'">'+(room<60?nm.slice(0,4):nm)+(opt.moon&&room>=110?' · moon '+x.v.pct+'%':opt.moon&&room>=60?' '+x.v.pct+'%':'')+'</text>';}});
-  var t0=c[0].t,t1=c[N-1].t,step=7200,tk=Math.ceil(t0/step)*step;
+  var t0=c[0].t,t1=c[N-1].t,step=N<=240?3600:7200,tk=Math.ceil(t0/step)*step;
   for(;tk<=t1;tk+=step){var x=PL+(tk-t0)/(t1-t0)*(W-PL-PR);
     t+='<line x1="'+x+'" x2="'+x+'" y1="'+(H-bottom)+'" y2="'+(H-bottom+4)+'" stroke="currentColor" opacity=".4"/>';
     if(opt.axis)t+='<text x="'+x+'" y="'+(H-bottom+16)+'" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">'+clock(tk)+'</text>';}
@@ -350,7 +350,10 @@ function shopOpen(s,v){return v.hour>=s.open&&v.hour<s.close;}
 // Open now? and the real time it next opens or closes (shops change state only on the game hour).
 function shopNext(s,now){var v=vt(now),open=shopOpen(s,v),sod=((now-VE)*25)%86400,tgt=open?s.close:(v.hour<s.open?s.open:24+s.open);
   return {open:open,at:now+(tgt*3600-sod)/25};}
-function renderShops(){
+// The shops chart covers the next 8 real hours (200 game hours, about 8 opening cycles) instead of 24, so the gaps read.
+var SHOP_N=200;
+function renderShops(){var N0=N;N=SHOP_N;CW=(W-PL-PR)/(N-1);try{renderShopsIn();}finally{N=N0;CW=(W-PL-PR)/(N-1);}}
+function renderShopsIn(){
   var el=$('tmShopsBd'),sum=$('tmShopsSum'),rt=$('tmShopsRt');if(!el||!GH)return;
   var labels=[];GH.shops.forEach(function(s){if(labels.indexOf(s.label)<0)labels.push(s.label);});labels.sort();
   var all=S.shopScope==='all';

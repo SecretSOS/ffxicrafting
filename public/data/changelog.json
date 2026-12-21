@@ -2,7 +2,7 @@
   {
     "date": "2026-12-20",
     "title": "Guild shops: open or closed at a glance",
-    "desc": "The guild shops chart on the home page now shows each shop as Open or Closed with the time it next opens or closes, closed hours are marked in red on the chart, and a small legend replaces the note. Tenshodo is now white so red only ever means closed.",
+    "desc": "The guild shops chart on the home page now shows each shop as Open or Closed with the time it next opens or closes, covers the next 8 hours so each opening is easy to see, marks closed hours in red, and has a small legend in place of the note. Tenshodo is now white so red only ever means closed.",
     "tags": [
       "site"
     ]
