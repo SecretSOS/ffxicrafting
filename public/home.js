@@ -48,7 +48,8 @@ function renderTimers(){
     '<div class="big">'+(fishName?'Fish of the day: <span class="hm-it">'+h(fishName)+'</span>':'Fish of the day: <a href="/timers">pick one</a>')+'</div>';
   var anyRank=false;
   GUILDS.forEach(function(g,i){var r=ranks[i];if(r==null||r==='')return;anyRank=true;
-    var mine=(by[i]||[]).filter(function(x){return x.rank==r;});
+    var slot=Math.max(3,Math.min(9,+r))-3,itemRank=Math.floor((((GP&&GP.fetchedAt)||now())-1009810800)/86400)%(slot+4);   // see timers.js gpItemRank
+    var mine=(by[i]||[]).filter(function(x){return x.rank==itemRank;});
     t+='<div class="row"><span><i class="gdot" style="background:var('+GCOL[i]+')"></i>'+g+'</span><b class="hm-it">'+
       (mine.length?mine.map(function(x){return h(x.itemName);}).join(' or '):GP?'<span class="hm-dim">nothing listed</span>':'<span class="hm-dim">'+(GPERR?'unavailable':'…')+'</span>')+'</b></div>';});
   if(!anyRank)t+='<div class="row"><span class="hm-dim">Set your guild ranks on the Timers page to see your turn-ins here.</span></div>';

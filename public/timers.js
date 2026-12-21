@@ -288,6 +288,11 @@ function renderFishOut(){
 // ── Guild turn-ins ─────────────────────────────────────────────────────────────────────────────
 var GUILDS=['Fishing','Woodworking','Smithing','Goldsmithing','Clothcraft','Leathercraft','Bonecraft','Alchemy','Cooking'];
 var RANKS=['Amateur','Recruit','Initiate','Novice','Apprentice','Journeyman','Craftsman','Artisan','Adept','Veteran'];
+// Which of the day's items your rank turns in (phoenix-server guild.cpp): ranks below Novice count as Novice, giving
+// 7 slots (Novice = 0 ... Veteran = 6). Slot i takes the pattern's item for rank D mod (i + 4), where D is the number of
+// Japan days since 2002-01-01 (set on server start, then +1 at each Japan midnight with the new pattern). The API's
+// "rank" is that item rank, not the player's rank. D is taken at fetch time so it always matches the fetched pattern.
+function gpItemRank(playerRank){var slot=Math.max(3,Math.min(9,+playerRank))-3,D=Math.floor((((GP&&GP.fetchedAt)||nowS())-VE)/86400);return D%(slot+4);}
 function toReset(){var j=nowS()+9*3600;return 86400-(j%86400);}
 function renderGuild(){
   var el=$('tmGuildBd'),sum=$('tmGuildSum'),rt=$('tmGuildRt');if(!el)return;
@@ -296,7 +301,7 @@ function renderGuild(){
   var picks=[];
   var t='<div class="tm-wrap"><table class="tm-t"><thead><tr><th>Guild</th><th>Your rank</th><th>Today\'s turn-in</th><th>Points each</th><th>Daily cap</th><th>To hit the cap</th></tr></thead><tbody>';
   GUILDS.forEach(function(gn,gi){
-    var r=S.ranks[gi],mine=(r!=null&&r!=='')?(by[gi]||[]).filter(function(x){return x.rank==r;}):[];
+    var r=S.ranks[gi],mine=(r!=null&&r!=='')?(by[gi]||[]).filter(function(x){return x.rank==gpItemRank(r);}):[];
     if(mine.length)picks.push(gn+': '+mine.map(function(x){return x.itemName;}).join(' or '));
     t+='<tr><td><b>'+gn+'</b></td><td><select class="tm-in" data-rank="'+gi+'"><option value="">—</option>'+RANKS.map(function(n,k){return '<option value="'+k+'"'+(r!=null&&r!==''&&+r===k?' selected':'')+'>'+n+'</option>';}).join('')+'</select></td>';
     if(r==null||r===''){t+='<td colspan="4" class="tm-dim">Set your rank</td></tr>';return;}

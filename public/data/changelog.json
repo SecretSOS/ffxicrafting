@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Fix: guild turn-ins now match Phoenix",
+    "desc": "Guild turn-ins on Personal Timers and the home page now show the same item for your rank as Phoenix's World Info page. Phoenix's list is by item tier, and each rank's tier rotates daily, so the site now works out which tier your rank uses today the same way the server does.",
+    "tags": [
+      "tools",
+      "fix"
+    ]
+  },
+  {
+    "date": "2026-12-20",
     "title": "Garden timer, guild shops on the home page",
     "desc": "Garden pots on Personal Timers now work like a real timer: pick the seed, press Planted now, and it tells you when to check your plants, stage by stage, using the server's own growth times (including crystal windows and the wilting rule). The Gardening Lookup shows your next check in its header and links to it. The guild shop hours chart moved to the home page under your timers and your chocobo, and Recent Updates now lives only on its own page.",
     "tags": [
