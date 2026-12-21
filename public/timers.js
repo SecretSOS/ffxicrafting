@@ -203,17 +203,19 @@ function renderFishCtl(){
     var f=F.f[fid];
     var opt=function(v,label,on){return '<option value="'+h(v)+'"'+(on?' selected':'')+'>'+label+'</option>';};
     var byZone={};Object.keys(spots).forEach(function(k){var z=k.split('|')[0];(byZone[z]=byZone[z]||[]).push(k);});
-    var spotSel='<select id="tmSpotSel" class="tm-in tm-sel">'+opt('','Best spot for the next '+span(),!S.spot)+Object.keys(byZone).sort().map(function(z){
+    var spotSel='<select id="tmSpotSel" class="tm-in tm-sel">'+opt('','↺ Auto: best spot for the next '+span(),!S.spot)+Object.keys(byZone).sort().map(function(z){
       var ks=byZone[z].sort();if(ks.length===1)return opt(ks[0],h(spotName(ks[0])),S.spot===ks[0]);
       return '<optgroup label="'+h(z)+'">'+ks.map(function(k){return opt(k,h(k.split('|')[1]),S.spot===k);}).join('')+'</optgroup>';}).join('')+'</select>';
-    var baitSel='<select id="tmBaitSel" class="tm-in tm-sel">'+opt('','Best bait',!S.bait)+Object.keys(baits).sort(function(a,b){return baits[b]-baits[a]||F.b[a][0].localeCompare(F.b[b][0]);}).map(function(b){
+    var baitSel='<select id="tmBaitSel" class="tm-in tm-sel">'+opt('','↺ Auto: best bait',!S.bait)+Object.keys(baits).sort(function(a,b){return baits[b]-baits[a]||F.b[a][0].localeCompare(F.b[b][0]);}).map(function(b){
       return opt(b,h(F.b[b][0])+' '+stars(baits[b]),S.bait==b);}).join('')+'</select>';
     var rods=F.r.filter(function(r){return r[3]>=f[3];});
-    var rodSel='<select id="tmRodSel" class="tm-in tm-sel">'+opt('0','Smallest rod that lands it',!S.rod)+rods.map(function(r){
+    var rodSel='<select id="tmRodSel" class="tm-in tm-sel">'+opt('0','↺ Auto: smallest rod that lands it',!S.rod)+rods.map(function(r){
       return opt(r[0],h(r[1].replace(' Fishing Rod',''))+' ('+r[2]+(r[4]?', legendary':'')+')',S.rod==r[0]);}).join('')+'</select>';
     var wx=S.weather||1,wxSel='<select id="tmWxSel" class="tm-in tm-sel" style="min-width:150px" title="Rain x1.1 and squalls x1.2 to the fish weight (GetWeatherModifier). Weather isn\'t forecast, so pick what you see. Indoors there is no weather.">'+
       opt('1','Weather: normal',wx===1)+opt('1.1','Weather: rain',wx===1.1)+opt('1.2','Weather: squall',wx===1.2)+'</select>';
-    t+='<div class="tm-chiprow"><span class="lb">Where</span>'+spotSel+baitSel+rodSel+wxSel+'</div>';
+    t+='<div class="tm-chiprow"><span class="lb">Where</span>'+spotSel+wxSel+'</div>';
+    t+='<div class="tm-chiprow"><span class="lb">Bait</span>'+baitSel+'</div>';
+    t+='<div class="tm-chiprow"><span class="lb">Rod</span>'+rodSel+'</div>';
     t+=chips('Gear',GEAR.map(function(g){return chip(!!S.gear[g.k],h(g.n)+' <span class="st">+'+g.b+'</span>','data-gear="'+g.k+'"','+'+g.b+' fishing skill');})
       .concat([chip(!!S.apron,"Fisherman's Apron / Smock <span class=\"st\">junk → nothing</span>",'data-apron="1"','A quarter of the junk weight becomes "nothing bites"')]));
   }
@@ -247,6 +249,11 @@ function renderFishOut(){
     return {cb:cb,sr:sr,avg:sr.reduce(function(a,o){return a+o.fish[fid];},0)/N};});
   runs.sort(function(a,b){return b.avg-a.avg;});
   var R=runs[0],sr=R.sr,ts=sr.map(function(o){return o.fish[fid];}),hi=Math.max.apply(null,ts),lo=Math.min.apply(null,ts);
+  // Left on Auto, a dropdown shows the pick itself (spot, bait or rod name); it updates with the chart.
+  var autoLbl=function(id,on,txt){var e=$(id);if(e&&on&&e.options.length)e.options[0].text=txt;};
+  autoLbl('tmSpotSel',!S.spot,spotName(R.cb.key));
+  autoLbl('tmBaitSel',!S.bait,F.b[R.cb.bid][0]);
+  autoLbl('tmRodSel',!S.rod,rod?rod[1]:'No rod lands it');
   var others=R.cb.rivals.slice().sort(function(a,b){var sa=0,sb=0;sr.forEach(function(o){sa+=o.fish[a];sb+=o.fish[b];});return sb-sa;});
   var layers=[{n:'Monsters',col:OUT_COL.mob,g:function(o){return o.mob;},solid:1},{n:'Junk items',col:OUT_COL.item,g:function(o){return o.item;},solid:1},
     {n:'Nothing bites',col:OUT_COL.nothing,g:function(o){return o.nothing;},solid:1},{n:f[0],col:FISH_COL,g:function(o){return o.fish[fid];},t:1}];
@@ -265,7 +272,10 @@ function renderFishOut(){
   if(!flat&&bi>=0)g+='<rect x="'+(X(bi)-CW/2)+'" y="'+top+'" width="'+((bj-bi+1)*CW)+'" height="'+(H-top-bottom)+'" fill="none" stroke="'+FISH_COL+'" stroke-width="2" stroke-dasharray="4 3"><title>Best stretch</title></rect>';
   g+=hover(c,H,top,bottom,function(x,i){var o=sr[i];return vlabel(x)+' · moon '+x.v.pct+'%\n'+layers.slice().reverse().map(function(L){return L.n+': '+(L.g(o)*100).toFixed(1)+'%';}).join('\n')+(o.nm>0.0005?'\n(NM within monsters: '+(o.nm*100).toFixed(2)+'%)':'');});
   var bname=F.b[R.cb.bid][0],where=spotName(R.cb.key),z=(F.z&&F.z[R.cb.key])||null;
-  var t='<div class="tm-dim" style="font-size:.85rem;margin:8px 0 4px">Showing <b style="color:var(--ink)">'+h(bname)+'</b> at <b style="color:var(--ink)">'+h(where)+'</b> with <b style="color:var(--ink)">'+h(rod?rod[1]:'no rod')+'</b>, skill '+sk+(S.spot&&S.bait?'':' (best '+(!S.spot&&!S.bait?'spot and bait':!S.spot?'spot':'bait')+' for the next '+span()+')')+'. Each band is a share of all casts; junk, monsters and "nothing" step when the moon changes phase.</div>';
+  var kv=function(k,v){return '<span style="white-space:nowrap"><span class="tm-dim">'+k+'</span> <b>'+h(v)+'</b></span>';};
+  var t='<div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:10px 0 2px">'+kv(S.spot?'Location':'Best location',where)+kv(S.bait?'Bait':'Best bait',bname)+
+    kv(S.rod?'Rod':'Smallest rod',rod?rod[1]:'none lands it')+kv('Skill',sk)+'</div>'+
+    '<div class="tm-dim" style="font-size:.82rem;margin:0 0 4px">"Best" is over the next '+span()+'. Each band is a share of all casts; junk, monsters and "nothing" step when the moon changes phase.</div>';
   t+=svg(H,g);
   var mean=function(fn){return sr.reduce(function(a,o){return a+fn(o);},0)/N;};
   t+='<div class="tm-legend">'+layers.slice().reverse().map(function(L){return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+L.col+';opacity:'+(L.t?1:.75)+';vertical-align:-1px"></i> '+(L.t?'<b>':'')+h(L.n)+(L.t?'</b>':'')+' '+(mean(L.g)*100).toFixed(1)+'%</span>';}).join('')+'</div>';

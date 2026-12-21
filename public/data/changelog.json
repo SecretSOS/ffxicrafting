@@ -2,7 +2,7 @@
   {
     "date": "2026-12-20",
     "title": "Fish Tracker",
-    "desc": "Fish of the Day on Personal Timers is now called Fish Tracker, and it now opens the fishing page, renamed Fishing Tracker, with the Codex, Catch Pools, Skill-Up Advisor, Profit Calculator and Isolation below it. Both places share your picks. The home page's Fish of the Day card is unchanged.",
+    "desc": "Fish of the Day on Personal Timers is now called Fish Tracker, and it now opens the fishing page, renamed Fishing Tracker, with the Codex, Catch Pools, Skill-Up Advisor, Profit Calculator and Isolation below it. Both places share your picks, and Where, Bait and Rod each have their own row. Left on auto, each dropdown simply shows the spot, bait or rod it picked, and the line under them reads Best location, Best bait and Smallest rod. The home page's Fish of the Day card is unchanged.",
     "tags": [
       "tools",
       "site"
