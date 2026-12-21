@@ -479,7 +479,10 @@ def build_gardening():
     gd_link = lambda i: item_link(i) if i in ITEMS else esc(G.EXTRA_NAMES.get(i, f'Item #{i}'))
     approx = False
 
-    body = '<header class="panel pad gd-hero"><h1>Gardening</h1>'
+    # Garden pot countdowns live on the home page (timers.js, saved in localStorage); this chip shows the next one.
+    body = ('<header class="panel pad gd-hero">'
+            '<a class="gd-pots" id="gdPots" href="/timers#garden" title="Your garden timer, on Personal Timers">&#127793; <span id="gdPotsT">Garden timer</span> &rarr;</a>'
+            '<h1>Gardening</h1>')
     body += (f'<p class="gd-sub">8 seeds &middot; {n_mix} seed-and-crystal mixes &middot; exact harvest odds, '
              'worked out from Phoenix&rsquo;s server code</p>')
     body += ('<p class="gd-intro">Plant a seed in a flowerpot in your Mog House, feed it a crystal while it grows, '
@@ -540,6 +543,7 @@ def build_gardening():
     body += '</section>\n'
 
     gd_scripts = '\n<script src="/gardening-data.js"></script>\n<script src="/gardening-tool.js"></script>\n'
+    gd_scripts += "<script>(function(){var el=document.getElementById('gdPotsT');if(!el)return;function d(s){s=Math.max(0,Math.floor(s));var a=Math.floor(s/86400),b=Math.floor(s%86400/3600),c=Math.floor(s%3600/60);return a?a+'d '+b+'h':b?b+'h '+(c<10?'0':'')+c+'m':c+'m';}function r(){var g=[];try{g=(JSON.parse(localStorage.getItem('ffxic-timers')||'{}')||{}).gardens||[];}catch(e){}var n=Date.now()/1000,live=g.filter(function(x){return !x.wilted&&x.due;}).sort(function(a,b){return a.due-b.due;}),x=live[0];el.textContent=!x?'Garden timer':x.mature?x.seed+' ready to harvest':n>=x.due?'Check your plants now':x.crystal?'Crystal window: feed one':'Check your plants in '+d(x.due-n);}r();setInterval(r,30000);})();</script>\n"
     out = page('Gardening', 'FFXI gardening: every seed and crystal mix with exact harvest odds for Phoenix (era 75).',
                'gardening', body, extra_css_append=TOOL_CSS + GARDEN_CSS, extra_scripts=gd_scripts)
     fp = os.path.join(OUT, 'gardening.html')
@@ -550,6 +554,8 @@ def build_gardening():
 
 GARDEN_CSS = """
 .gd-hero{padding:18px 22px}
+.gd-pots{float:right;margin:0 0 8px 12px;font-size:.82rem;font-weight:700;color:var(--gil);text-decoration:none;border:1px solid color-mix(in srgb,var(--gil) 45%,var(--border));background:color-mix(in srgb,var(--gil) 8%,var(--surface));border-radius:16px;padding:4px 12px}
+.gd-pots:hover{text-decoration:none;border-color:var(--gil)}
 .gd-hero h1{font-size:24px;margin:0 0 4px}
 .gd-sub{margin:0;color:var(--ink-soft);font-size:.86rem}
 .gd-intro{margin:.7em 0 0;font-size:.92rem;line-height:1.55}

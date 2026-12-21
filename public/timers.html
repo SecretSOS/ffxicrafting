@@ -44,6 +44,13 @@
 .tm-t tbody tr:last-child td{border-bottom:none}
 .tm-t thead th{background:var(--panel-top);font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .tm-pots{display:flex;flex-wrap:wrap;gap:8px}
+.tm-row .tm-pot{display:block;max-width:640px;margin:6px 0;padding:10px 12px}
+.tm-pothd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tm-potline{font-size:1.05rem;margin:4px 0 2px}
+.tm-potacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.tm-potacts .tm-x{margin-left:auto}
+.tm-potadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.tm-potadd #tmPotSeed{min-width:220px}
 .tm-pot{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:7px 10px;background:var(--bg);font-size:.88rem}
 .tm-pot.ready{border-color:#74d3a0;box-shadow:0 0 0 1px #74d3a0}
 .tm-x{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:.9rem}
@@ -72,13 +79,12 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="tm-hero">
  <div class="tm-kicker">Gathering tools</div>
  <h1>Personal Timers</h1>
- <p>When your fish bites best, today's guild turn-ins, digging windows, guild shop hours and your garden pots, all in your own time zone. Your picks save in this browser. Click a bar to open or close it.</p>
+ <p>When your fish bites best, today's guild turn-ins, digging windows and when to check your garden pots, all in your own time zone. Guild shop hours are on the <a href="/">home page</a>. Your picks save in this browser. Click a bar to open or close it.</p>
 </div>
 <section class="tm-row" data-k="fish" style="--c:#e3a75e"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🐟 Fish of the Day</b><span class="sum" id="tmFishSum"></span><span class="rt" id="tmFishRt"></span></button><div class="bd"><div id="tmFishCtl"></div><div id="tmFishOut"></div></div></section>
 <section class="tm-row" data-k="guild" style="--c:#7fd2ff"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>📜 Guild turn-ins today</b><span class="sum" id="tmGuildSum"></span><span class="rt" id="tmGuildRt"></span></button><div class="bd"><div id="tmGuildBd"></div></div></section>
 <section class="tm-row" data-k="dig" style="--c:#a371f7"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>⛏ Digging windows</b><span class="sum" id="tmDigSum"></span><span class="rt" id="tmDigRt"></span></button><div class="bd"><div id="tmDigBd"></div></div></section>
-<section class="tm-row" data-k="shops" style="--c:#74d3a0"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🏪 Guild shops</b><span class="sum" id="tmShopsSum"></span><span class="rt" id="tmShopsRt"></span></button><div class="bd"><div id="tmShopsBd"></div></div></section>
-<section class="tm-row" data-k="garden" style="--c:#fdd835"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🌱 Garden pots</b><span class="sum" id="tmGardenSum"></span><span class="rt" id="tmGardenRt"></span></button><div class="bd"><div id="tmGardenBd"></div></div></section>
+<section class="tm-row" id="garden" data-k="garden" style="--c:#fdd835"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🌱 Garden pots</b><span class="sum" id="tmGardenSum"></span><span class="rt" id="tmGardenRt"></span></button><div class="bd"><div id="tmGardenBd"></div></div></section>
 <footer id="siteFooter"></footer>
 </main>
 </div>

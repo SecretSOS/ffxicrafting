@@ -60,8 +60,7 @@ h2{border-left:none;padding-left:0}
 .hm-craft .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .hm-craft input{width:100%;box-sizing:border-box;background:transparent;border:none;color:var(--ink);font:600 1.4rem var(--font-mono);padding:0}
 .hm-craft .bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}.hm-craft .bar i{display:block;height:100%;background:var(--c)}
-.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 1.4em;align-items:start}
-.hm-col{display:flex;flex-direction:column;gap:16px}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 1.4em;align-items:stretch}
 .hm-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
 .hm-card .k{font:700 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .hm-card .big{font:800 1.55rem var(--font-mono);margin:4px 0 8px;line-height:1.2}
@@ -71,7 +70,18 @@ h2{border-left:none;padding-left:0}
 .hm-it{color:var(--gold);font-weight:700}
 .hm-foot{margin:8px 0 0;font-size:.85rem}
 .hm-btn{display:inline-block;background:var(--accent);color:#1a1206!important;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
-.hm-latest p{margin:0;color:var(--ink-soft);line-height:1.5;font-size:.92rem}
+.hm-shops{margin:0 0 1.4em}
+.hm-shops-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:4px}
+.hm-shops-rt{font:600 .82rem var(--font-mono);color:var(--c)}
+.tm-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.tm-chiprow .lb{width:62px;flex:0 0 62px;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.tm-c{border:1px solid var(--frame);border-radius:16px;padding:2px 9px;font:inherit;font-size:.8rem;background:var(--bg);color:var(--ink);cursor:pointer;--c:var(--accent)}
+.tm-c:hover{border-color:var(--c)}
+.tm-c.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
+.tm-dim{color:var(--ink-faint)}
+.tm-note{color:var(--ink-faint);font-size:.82rem;line-height:1.5;margin:6px 0 0}
+.tm-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.tm-svg svg{min-width:760px}.tm-chiprow .lb{width:100%;flex-basis:100%}}
 @media(max-width:1000px){.hm-crafts{grid-template-columns:repeat(4,minmax(0,1fr))}.hm-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.hm-crafts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wip-banner{flex-direction:column;text-align:center}.wip-banner img{max-width:200px}.update-entry{flex-direction:column;gap:2px}.update-date{min-width:0}}'''
@@ -90,59 +100,25 @@ BODY = '''\
 
  <div class="hm-grid">
   <section class="hm-card" id="hmTimers" style="--c:#7fd2ff"></section>
-  <div class="hm-col">
-   <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
-   <section class="panel pad hm-latest">
-    <h3 class="hm-h3">Recent update <span class="hm-sub">{latest_title}</span></h3>
-    <p>{latest_desc} <a href="/changelog">All updates &rarr;</a></p>
-   </section>
-  </div>
+  <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
  </div>
 
- <section class="panel pad">
-  <h2>Recent Updates</h2>
-  <div class="updates-list">
-{updates}
-  </div>
-  <p style="margin-top:1em;font-size:.85rem"><a href="/changelog">View full changelog &rarr;</a></p>
+ <section class="hm-card hm-shops" style="--c:#74d3a0">
+  <div class="hm-shops-head"><span class="k">🏪 Guild shops · next 24 hours</span><span class="hm-shops-rt" id="tmShopsRt"></span></div>
+  <span id="tmShopsSum" hidden></span>
+  <div id="tmShopsBd"></div>
+  <p class="hm-foot"><a href="/timers">All timers &rarr;</a> &middot; <a href="/changelog">Recent updates &rarr;</a></p>
  </section>
  <script src="/home.js" defer></script>
+ <script src="/timers.js" defer></script>
 '''
 
-
-def _build_updates(limit=8):
-    cl_path = os.path.join(ROOT, 'public', 'data', 'changelog.json')
-    with open(cl_path, encoding='utf-8') as f:
-        entries = json.load(f)
-    rows = []
-    for e in entries[:limit]:
-        tags = ''.join(f'<span class="update-tag">{escape(t)}</span>' for t in e.get('tags', []))
-        rows.append(
-            f'   <div class="update-entry">'
-            f'<span class="update-date">{escape(e["date"])}</span>'
-            f'<div class="update-body"><strong>{escape(e["title"])}</strong>'
-            f'<p>{escape(e["desc"])}</p>'
-            f'<div class="update-tags">{tags}</div></div></div>'
-        )
-    return '\n'.join(rows)
-
-
-
-def _latest():
-    cl_path = os.path.join(ROOT, 'public', 'data', 'changelog.json')
-    with open(cl_path, encoding='utf-8') as f:
-        e = json.load(f)[0]
-    desc = e['desc']
-    if len(desc) > 220:   # first sentences that fit, else a clean word break
-        part = desc[:220]
-        desc = part[:part.rfind('. ') + 1] if part.rfind('. ') > 60 else part[:part.rfind(' ')] + '…'
-    return {'latest_title': escape(e['title']), 'latest_desc': escape(desc)}
 
 page = full_page(
     title='FFXI Crafting Tools — calculator, profit finder, guides for era-75',
     description='FFXI era-75 crafting calculator, profit finder, and reference tools. Data pulled from the LandSandBoat server source.',
     og_url='https://ffxicrafting.com/',
-    body_html=BODY.format(updates=_build_updates(), **_latest()),
+    body_html=BODY,
     active='',
     crumbs=None,
     lsb_commit=LSB_COMMIT,

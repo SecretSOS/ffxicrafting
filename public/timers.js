@@ -27,7 +27,7 @@ function nowS(){return Date.now()/1000;}
 var KEY='ffxic-timers';
 function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}s=s||{};
   s.open=s.open||{fish:true,guild:false,dig:true,shops:true,garden:false};s.gear=s.gear||{};s.ranks=s.ranks||{};
-  s.shops=s.shops||['Fishing','Cooking'];s.pots=s.pots||[];return s;}
+  s.shops=s.shops||['Fishing','Cooking'];s.gardens=s.gardens||[];delete s.pots;return s;}
 var S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var F=null,GH=null,GP=null,GPERR=null;
@@ -373,26 +373,87 @@ function renderShops(){
 }
 
 // ── Garden pots ────────────────────────────────────────────────────────────────────────────────
+// Garden pots, the same rules as PowerTool's garden timers (phoenix-server src/map/utils/gardenutils.cpp):
+//  * 1 Vana'diel day = 3456 s. Stage lengths are in Vana'diel days (GetStageDuration): [stage, unfed, fed].
+//  * A plant only grows when you enter your Mog House, one stage per entry, once that stage's time is up;
+//    the next stage starts at that entry.
+//  * Examine every stage. A stage not examined wilts when it advances if its unfed length is over 36 days
+//    (or length + days late is over 36), and anything over 180 days late wilts.
+//  * Crystal windows (FC/SC): feeding ends the window at once and the next stage uses its fed length.
+var GVD=3456;
+var GSTAGE={I:'Seeded',FS:'First sprouts',FS2:'First sprouts',FC:'Crystal window',SS:'Second sprouts',SS2:'Second sprouts',SC:'Crystal window',SS3:'Second sprouts',T:'Third sprouts',M:'Mature'};
+var GSEEDS={
+  'Tree Saplings':  [['I',48],['FS',62],['FS2',74],['FC',80],['SS',22,60],['SS2',80],['SC',86],['SS3',26,64],['T',108],['M',187]],
+  'Tree Cuttings':  [['I',30],['FS',40],['FS2',74],['FC',72],['SS',8,48],['SS2',52],['SC',72],['SS3',8,54],['T',60],['M',187]],
+  'Cactus Stems':   [['I',26],['FS',42],['FS2',74],['FC',72],['SS',4,40],['SS2',48],['SC',72],['SS3',4,52],['T',72],['M',187]],
+  'Fruit Seeds':    [['I',8],['FS',10],['FS2',12],['FC',50],['SS',4,18],['SS2',14],['SC',52],['SS3',4,16],['T',20],['M',187]],
+  'Wildgrass Seeds':[['I',12],['FS',18],['SS2',28],['SC',62],['SS3',4,36],['T',46],['M',187]],
+  'Herb Seeds':     [['I',9],['FS',4],['SS2',12],['SC',50],['SS3',4,24],['T',30],['M',187]],
+  'Grain Seeds':    [['I',1],['FS',2],['SS2',6],['SC',62],['SS3',4,24],['T',36],['M',187]],
+  'Vegetable Seeds':[['I',18],['FS',4],['SS2',2],['SC',56],['SS3',1,16],['T',30],['M',187]]};
+var SEEDS=Object.keys(GSEEDS).sort();
+var CRYST=['Fire','Ice','Wind','Earth','Lightning','Water','Light','Dark'];
+function gSt(t){return GSEEDS[t.seed][t.i];}
+function gLen(t){var x=gSt(t);return t.fed&&x[2]!=null?x[2]:x[1];}
+function gDue(t){return t.start+gLen(t)*GVD;}
+function gCry(t){var k=gSt(t)[0];return k==='FC'||k==='SC';}
+function gEnter(t,now){   // one Mog House entry, like UpdateGardening
+  if(t.wilted||now<gDue(t))return '';
+  var x=gSt(t),late=Math.floor(Math.max(0,now-gDue(t))/GVD);
+  if((!t.ex&&(x[1]>36||x[1]+late>36))||late>180){t.wilted=now;return 'wilted';}
+  if(x[0]!=='M'){t.i++;t.fed=false;}t.start=now;t.ex=false;return 'advanced';
+}
+function gEta(t){   // harvest, if every stage is entered on time and crystals are fed at once
+  var st=GSEEDS[t.seed],at=gDue(t);if(st[t.i][0]==='M')return t.start;
+  for(var j=t.i+1;j<st.length;j++){var k=st[j][0];if(k==='M')return at;if(k==='FC'||k==='SC')continue;
+    var fedNext=st[j-1][0]==='FC'||st[j-1][0]==='SC';at+=(fedNext&&st[j][2]!=null?st[j][2]:st[j][1])*GVD;}
+  return at;
+}
+function gStamp(t){t.due=gDue(t);t.stage=GSTAGE[gSt(t)[0]];t.mature=gSt(t)[0]==='M';t.crystal=gCry(t);}   // read by the Gardening Lookup chip
+function gWhen(sec){return new Date(sec*1000).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});}
 function renderGarden(){
   var el=$('tmGardenBd'),sum=$('tmGardenSum'),rt=$('tmGardenRt');if(!el)return;
-  var now=nowS(),pots=S.pots.slice().sort(function(a,b){return a.at-b.at;});
-  var t=pots.length?'<div class="tm-pots">'+pots.map(function(p){var left=p.at-now;
-    return '<div class="tm-pot'+(left<=0?' ready':'')+'"><b>'+h(p.name)+'</b><span>'+(left<=0?'Ready':'ready in '+dur(left))+'</span><span class="tm-dim">'+new Date(p.at*1000).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})+'</span><button type="button" class="tm-x" data-del="'+p.id+'" title="Remove">✕</button></div>';}).join('')+'</div>':'<p class="tm-dim">No pots yet.</p>';
-  t+='<div class="tm-chiprow" style="margin-top:8px"><span class="lb">Add</span><input id="tmPotName" class="tm-in" placeholder="Pot name, e.g. Pot 1: Wildgrass" style="min-width:220px">'+
-    '<label class="tm-dim">ready in <input id="tmPotD" class="tm-in" type="number" min="0" max="30" value="0" style="width:56px"> d <input id="tmPotH" class="tm-in" type="number" min="0" max="23" value="0" style="width:56px"> h</label>'+
-    '<button type="button" class="tm-c on" style="--c:#fdd835" id="tmPotAdd">Add pot</button></div>';
-  t+='<p class="tm-note">Enter how long the pot has left and it counts down here. Saved in this browser only.</p>';
+  var now=nowS();S.gardens=(S.gardens||[]).filter(function(t){return GSEEDS[t.seed];});
+  var t='';
+  S.gardens.forEach(function(g){
+    var x=gSt(g),due=gDue(g),line,sub,acts='';
+    if(g.wilted){line='<b style="color:var(--loss)">Wilted</b> by the rules';sub='A stage ran out without being examined. Check in game; start over if it\'s gone.';}
+    else if(x[0]==='M'){line='<b style="color:#74d3a0">Ready to harvest</b>';sub='Harvest it, or keep examining it: a mature plant wilts after 187 game days (about 7½ real days).';}
+    else if(now>=due){line='<b style="color:var(--gil)">Check your plants now</b>';sub='The '+GSTAGE[x[0]].toLowerCase()+' stage is done: go into your Mog House and examine the pots.';}
+    else if(gCry(g)){line='<b style="color:#c9a0ff">Feed a crystal now</b>, or wait it out';sub='The crystal window closes in '+dur(due-now)+' ('+gWhen(due)+').';}
+    else{line='Check your plants in <b>'+dur(due-now)+'</b>';sub=gWhen(due)+' · '+GSTAGE[x[0]]+(g.fed?' (fed)':'')+(!g.ex&&x[1]>36?' · <b style="color:var(--loss)">examine before it ends or it wilts</b>':'');}
+    if(!g.wilted){
+      acts='<button type="button" class="tm-c" data-gchk="'+g.id+'" title="You went into your Mog House and examined the pots">✓ I checked them</button>';
+      if(gCry(g)&&now<due)acts+='<select class="tm-in" data-gfeed="'+g.id+'" style="height:28px"><option value="">Fed a crystal…</option>'+CRYST.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select>';
+      if(x[0]==='M')acts+='<button type="button" class="tm-c" data-gdel="'+g.id+'">🧺 Harvested</button>';
+    }
+    acts+='<button type="button" class="tm-x" data-gdel="'+g.id+'" title="Remove this timer">✕</button>';
+    var eta=!g.wilted&&x[0]!=='M'?gEta(g):null;
+    t+='<div class="tm-pot"><div class="tm-pothd"><b>'+h(g.seed)+'</b><span class="tm-dim">stage '+(g.i+1)+' of '+GSEEDS[g.seed].length+(eta?' · harvest about '+gWhen(eta):'')+'</span></div>'+
+      '<div class="tm-potline">'+line+'</div><div class="tm-dim" style="font-size:.82rem">'+sub+'</div><div class="tm-potacts">'+acts+'</div></div>';
+  });
+  if(!S.gardens.length)t+='<p class="tm-dim" style="margin:4px 0">No pots planted yet.</p>';
+  t+='<div class="tm-potadd"><input id="tmPotSeed" class="tm-in" list="tmSeedList" placeholder="Seed: start typing…" autocomplete="off"><datalist id="tmSeedList">'+
+    SEEDS.map(function(x){return '<option value="'+x+'">';}).join('')+'</datalist><button type="button" class="tm-c on" style="--c:#74d3a0" id="tmPotAdd">🌱 Planted now</button></div>';
+  t+='<p class="tm-note">Pick the seed and press Planted now: it tells you when to go back in. Press "I checked them" each time you examine the pots, and pick the crystal when you feed one. Same rules as the server: a plant only grows when you enter your Mog House, one stage at a time.</p>';
   el.innerHTML=t;
-  var growing=pots.filter(function(p){return p.at>now;});
-  sum.innerHTML='<span class="tm-dim">'+(pots.length?growing.length+' growing'+(pots.length>growing.length?', '+(pots.length-growing.length)+' ready':''):'no pots yet')+'</span>';
-  rt.textContent=growing.length?growing[0].name+' ready in '+dur(growing[0].at-now):(pots.length?'ready to harvest':'');
-  $('tmPotAdd').onclick=function(){var n=$('tmPotName').value.trim()||('Pot '+(S.pots.length+1)),d=+$('tmPotD').value||0,hh=+$('tmPotH').value||0;
-    if(d<=0&&hh<=0)return;S.pots.push({id:Date.now(),name:n,at:Math.floor(nowS()+d*86400+hh*3600)});save();renderGarden();};
-  Array.prototype.forEach.call(el.querySelectorAll('[data-del]'),function(b){b.onclick=function(){var id=+this.dataset.del;S.pots=S.pots.filter(function(p){return p.id!==id;});save();renderGarden();};});
+  var live=S.gardens.filter(function(g){return !g.wilted;}).sort(function(a,b){return gDue(a)-gDue(b);}),n=live[0];
+  if(sum)sum.innerHTML='<span class="tm-dim">'+(S.gardens.length?S.gardens.length+' planted':'pick a seed and start a timer')+'</span>';
+  if(rt)rt.textContent=n?(gSt(n)[0]==='M'?n.seed+' ready to harvest':now>=gDue(n)?'check your plants now':'check plants in '+dur(gDue(n)-now)):'';
+  $('tmPotAdd').onclick=function(){
+    var v=$('tmPotSeed').value.trim().toLowerCase(),seed=null;SEEDS.forEach(function(x){if(x.toLowerCase()===v||x.toLowerCase().replace(' seeds','')===v)seed=x;});
+    if(!seed){$('tmPotSeed').focus();$('tmPotSeed').style.borderColor='var(--loss)';return;}
+    var g={id:Date.now(),seed:seed,i:0,start:nowS(),ex:false,fed:false,planted:nowS()};gStamp(g);S.gardens.push(g);save();renderGarden();};
+  var find=function(id){return S.gardens.filter(function(g){return g.id==id;})[0];};
+  Array.prototype.forEach.call(el.querySelectorAll('[data-gchk]'),function(b){b.onclick=function(){var g=find(this.dataset.gchk),now2=nowS();if(!g)return;gEnter(g,now2);if(!g.wilted)g.ex=true;gStamp(g);save();renderGarden();};});
+  Array.prototype.forEach.call(el.querySelectorAll('[data-gfeed]'),function(sel){sel.onchange=function(){var g=find(this.dataset.gfeed),now2=nowS();if(!g||!this.value)return;gEnter(g,now2);
+    if(gCry(g)){g.i++;g.fed=true;g.start=now2;g.ex=true;}gStamp(g);save();renderGarden();};});
+  Array.prototype.forEach.call(el.querySelectorAll('[data-gdel]'),function(b){b.onclick=function(){var id=this.dataset.gdel;S.gardens=S.gardens.filter(function(g){return g.id!=id;});save();renderGarden();};});
 }
 
 // ── Bars ───────────────────────────────────────────────────────────────────────────────────────
 function bars(){
+  if(location.hash==='#garden'){S.open.garden=true;setTimeout(function(){var g=$('garden');if(g)g.scrollIntoView({block:'start'});},50);}
   Array.prototype.forEach.call(document.querySelectorAll('.tm-row'),function(row){
     var k=row.dataset.k,hd=row.querySelector('.hd');
     function set(){row.classList.toggle('open',!!S.open[k]);hd.setAttribute('aria-expanded',S.open[k]?'true':'false');hd.querySelector('.ar').textContent=S.open[k]?'▾':'▸';}
@@ -404,15 +465,14 @@ window.TM_SUMMARY=function(){return S;};
 
 bars();
 renderGuild();renderDig();renderGarden();
-Promise.all([
-  fetch('/data/timers-fish.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-  fetch('/data/guild-hours.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-]).then(function(a){
+// The home page shows only the guild shop chart, so each part loads only what its section needs.
+var getJ=function(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});};
+Promise.all([$('tmFishCtl')?getJ('/data/timers-fish.json'):null,$('tmShopsBd')?getJ('/data/guild-hours.json'):null]).then(function(a){
   F=a[0];GH=a[1];
-  if(F)renderFish();else{$('tmFishOut').innerHTML='<p class="tm-dim">Fishing data didn\'t load. Try reloading the page.</p>';}
+  if(F)renderFish();else if($('tmFishOut'))$('tmFishOut').innerHTML='<p class="tm-dim">Fishing data didn\'t load. Try reloading the page.</p>';
   renderShops();
 });
-fetch('/api/guild-patterns').then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(d){if(d&&d.guilds)GP=d;else GPERR=1;renderGuild();})
+if($('tmGuildBd'))fetch('/api/guild-patterns').then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(d){if(d&&d.guilds)GP=d;else GPERR=1;renderGuild();})
   .catch(function(){GPERR=1;renderGuild();});
-setInterval(function(){if(F)refresh();else{renderGuild();renderDig();renderGarden();}},20000);
+setInterval(function(){if(F)refresh();else{renderGuild();renderDig();renderShops();renderGarden();}},20000);
 })();

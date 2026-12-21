@@ -53,8 +53,6 @@ function renderTimers(){
       (mine.length?mine.map(function(x){return h(x.itemName);}).join(' or '):GP?'<span class="hm-dim">nothing listed</span>':'<span class="hm-dim">'+(GPERR?'unavailable':'…')+'</span>')+'</b></div>';});
   if(!anyRank)t+='<div class="row"><span class="hm-dim">Set your guild ranks on the Timers page to see your turn-ins here.</span></div>';
   t+='<div class="row"><span>New turn-ins in</span><b>'+dur(toReset())+'</b></div>';
-  var pots=(T.pots||[]).slice().sort(function(a,b){return a.at-b.at;});
-  if(pots.length){var p=pots[0],left=p.at-now();t+='<div class="row"><span>'+h(p.name)+'</span><b>'+(left<=0?'ready':'ready in '+dur(left))+'</b></div>';}
   t+='<p class="hm-foot"><a href="/timers">All timers →</a></p>';
   el.innerHTML=t;
 }

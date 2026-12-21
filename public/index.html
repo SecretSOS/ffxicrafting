@@ -64,8 +64,7 @@ h2{border-left:none;padding-left:0}
 .hm-craft .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .hm-craft input{width:100%;box-sizing:border-box;background:transparent;border:none;color:var(--ink);font:600 1.4rem var(--font-mono);padding:0}
 .hm-craft .bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}.hm-craft .bar i{display:block;height:100%;background:var(--c)}
-.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 1.4em;align-items:start}
-.hm-col{display:flex;flex-direction:column;gap:16px}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 1.4em;align-items:stretch}
 .hm-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
 .hm-card .k{font:700 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .hm-card .big{font:800 1.55rem var(--font-mono);margin:4px 0 8px;line-height:1.2}
@@ -75,7 +74,18 @@ h2{border-left:none;padding-left:0}
 .hm-it{color:var(--gold);font-weight:700}
 .hm-foot{margin:8px 0 0;font-size:.85rem}
 .hm-btn{display:inline-block;background:var(--accent);color:#1a1206!important;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
-.hm-latest p{margin:0;color:var(--ink-soft);line-height:1.5;font-size:.92rem}
+.hm-shops{margin:0 0 1.4em}
+.hm-shops-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:4px}
+.hm-shops-rt{font:600 .82rem var(--font-mono);color:var(--c)}
+.tm-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.tm-chiprow .lb{width:62px;flex:0 0 62px;font:700 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.tm-c{border:1px solid var(--frame);border-radius:16px;padding:2px 9px;font:inherit;font-size:.8rem;background:var(--bg);color:var(--ink);cursor:pointer;--c:var(--accent)}
+.tm-c:hover{border-color:var(--c)}
+.tm-c.on{background:var(--c);border-color:var(--c);color:#111;font-weight:700}
+.tm-dim{color:var(--ink-faint)}
+.tm-note{color:var(--ink-faint);font-size:.82rem;line-height:1.5;margin:6px 0 0}
+.tm-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.tm-svg svg{min-width:760px}.tm-chiprow .lb{width:100%;flex-basis:100%}}
 @media(max-width:1000px){.hm-crafts{grid-template-columns:repeat(4,minmax(0,1fr))}.hm-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.hm-crafts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wip-banner{flex-direction:column;text-align:center}.wip-banner img{max-width:200px}.update-entry{flex-direction:column;gap:2px}.update-date{min-width:0}}
@@ -109,30 +119,17 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 
  <div class="hm-grid">
   <section class="hm-card" id="hmTimers" style="--c:#7fd2ff"></section>
-  <div class="hm-col">
-   <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
-   <section class="panel pad hm-latest">
-    <h3 class="hm-h3">Recent update <span class="hm-sub">Fish of the Day shows every cast, plus Christmas colors and a smaller welcome note</span></h3>
-    <p>Fish of the Day now charts what each cast brings up over the next 8 hours, the same way the server rolls it: monsters, junk, nothing, your fish and the other fish at the spot, with weather and a Fisherman&#x27;s Apron… <a href="/changelog">All updates &rarr;</a></p>
-   </section>
-  </div>
+  <section class="hm-card" id="hmChoco" style="--c:#fdd835"></section>
  </div>
 
- <section class="panel pad">
-  <h2>Recent Updates</h2>
-  <div class="updates-list">
-   <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Fish of the Day shows every cast, plus Christmas colors and a smaller welcome note</strong><p>Fish of the Day now charts what each cast brings up over the next 8 hours, the same way the server rolls it: monsters, junk, nothing, your fish and the other fish at the spot, with weather and a Fisherman&#x27;s Apron option. Spot, bait and rod are now dropdowns, and rods and baits you can&#x27;t get on Phoenix (Judge&#x27;s Rod, Lu Shang&#x27;s +1, Ebisu, Maze Monger and others) are gone. Guild turn-ins now show how many items reach the daily cap. In the Christmas theme, prices and highlighted numbers are gold instead of red; red stays as trim. The top-bar clock uses the site&#x27;s own fonts, and the home page welcome note is one short line with a gold minimize button.</p><div class="update-tags"><span class="update-tag">tools</span><span class="update-tag">fishing</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Clocks and Chocobos: Chocobo Tracker, Personal Timers and a new home page</strong><p>New Chocobo Tracker: pick a Cheap, Middle of the Road or High Roller plan for a digging chocobo, enter when you traded your egg, and it tells you each day&#x27;s care plan, what to feed and which walks to take, with a shopping list at the latest AH prices. New Personal Timers page under Gathering Tools: set your Fish of the Day and see when it bites best over the next 8 hours, today&#x27;s guild turn-ins for your rank (live from Phoenix), digging windows, guild shop hours and your garden pots. The home page is now yours: a welcome note you can minimize, your craft levels, your timers and your chocobo. The sidebar&#x27;s Guides section is now Chocobo.</p><div class="update-tags"><span class="update-tag">tools</span><span class="update-tag">chocobo</span><span class="update-tag">fishing</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>New top-bar clock and calendar</strong><p>The top bar is now a Vana&#x27;diel clock and 8-day calendar: game time and date, day or night, and how long until the next game day in real time, then each coming day&#x27;s element and moon. On the right are countdowns to the next tide change, the next full or new moon, the guild turn-in reset and the weekly conquest tally. Moon phases and tides follow the server&#x27;s own math: low tide is the 05:00 and 17:00 game hours, which 59 fish bite better at, including Bluetail, Moat Carp, Silver Shark and Emperor Fish. Guild shop hours have left the top bar for now and will return on a Personal Timers page. Recent Updates now sits at the top of the sidebar.</p><div class="update-tags"><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-20</span><div class="update-body"><strong>Chocobo Raising guide: faster Bore, and stories don&#x27;t carry over</strong><p>Retiring or giving up a chocobo deletes every story key item you hold, so a story can&#x27;t be saved for the next bird: teach it first. New Bore strategy: from Day 29, Basic Care instead of a paid plan leaves energy for two long walks a day, so Bore usually comes around Day 40 instead of Day 55. Feeding 2 Zegham Carrots a day through the hunt brings it about a day sooner. Also added: the Vomp Carrot switch to finish First-class Strength and Endurance, a Digging bird column for every food, Chocolixir timing (a completely full bird gets no energy from it), walk energy and weather, choosing which story to tell, inherited abilities and Lethe soup, Dietmund, and why sickness and injury don&#x27;t matter on Phoenix.</p><div class="update-tags"><span class="update-tag">guides</span><span class="update-tag">chocobo</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-19</span><div class="update-body"><strong>HD zone maps with vendor locations, tidier zone pages</strong><p>104 zone pages now show Remapster&#x27;s hand-drawn HD maps (CC BY-SA 4.0), with every floor for multi-floor zones and a red dot on each vendor. Each vendor shows its map square, and hovering a vendor&#x27;s name highlights it on the map. Zone page sections are now tiles that open in place instead of one long scroll. The Vendor Directory categories are now tiles with icons, and regional merchants show their city and map square. Also fixed: chocobo digging weights showed 0, some vendors appeared twice, and 15 vendors had no location (now filled from Phoenix&#x27;s server data).</p><div class="update-tags"><span class="update-tag">zones</span><span class="update-tag">maps</span><span class="update-tag">vendors</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-18</span><div class="update-body"><strong>New: Chocobo Raising guide, and a tidier menu</strong><p>A full chocobo raising guide built from the Phoenix server code: what each stat does, how chocobo colors work and the odds for every color, Parasite Worms, breeding, feeding, care plans, walks and ability stories, Bore and Burrow digging tables, and three digging chocobo plans (cheap, middle of the road, high roller). It sits in a new Guides section of the sidebar. Conquest moved to the top of the sidebar, and the Seasonal menu and event guides were retired.</p><div class="update-tags"><span class="update-tag">guides</span><span class="update-tag">chocobo</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-12</span><div class="update-body"><strong>New: Crafting Recipes and Crafting Planner</strong><p>Crafting Recipes lists every Phoenix synthesis with your own odds (success, HQ and skill-up chance from the levels you enter), every subcraft requirement, and where to buy each ingredient with its map square. Crafting Planner builds a route from your skill to your goal: which recipe to make at each step, about how many synths, the guild rank tests on the way, and a shopping list per step. Recipes were also audited against the craftbook addon and now include Phoenix&#x27;s era reversions (Fuma Shuriken makes 3, Lu Shang&#x27;s repair needs Woodworking 80).</p><div class="update-tags"><span class="update-tag">crafting</span><span class="update-tag">tools</span><span class="update-tag">site</span></div></div></div>
-   <div class="update-entry"><span class="update-date">2026-12-11</span><div class="update-body"><strong>Vendor data rebuilt from the Phoenix server</strong><p>Map grid squares are now worked out per zone from each NPC&#x27;s server position, so vendor locations match the in-game map. Guild shops were listed under the wrong crafts and are corrected, with Tenshodo merchants in their own group. Added Gathweeda in Whitegate and Mep Nhapopoluko in Bibiki Bay, and Mendoline now shows the stock she shares with Graegham. Removed the fixed-price, rank-gated guild merchant lists, which Phoenix replaced with regular guild shops. Clicking a region on the Conquest map now lists its regional goods and where to buy them, conquest overseer items are grouped by nation, and NPC dots on zone maps now line up with the map. Map positions use data from the craftbook addon by Frankie-hz. Next up: reworking the item and crafting pages.</p><div class="update-tags"><span class="update-tag">vendors</span><span class="update-tag">conquest</span><span class="update-tag">site</span></div></div></div>
-  </div>
-  <p style="margin-top:1em;font-size:.85rem"><a href="/changelog">View full changelog &rarr;</a></p>
+ <section class="hm-card hm-shops" style="--c:#74d3a0">
+  <div class="hm-shops-head"><span class="k">🏪 Guild shops · next 24 hours</span><span class="hm-shops-rt" id="tmShopsRt"></span></div>
+  <span id="tmShopsSum" hidden></span>
+  <div id="tmShopsBd"></div>
+  <p class="hm-foot"><a href="/timers">All timers &rarr;</a> &middot; <a href="/changelog">Recent updates &rarr;</a></p>
  </section>
  <script src="/home.js" defer></script>
+ <script src="/timers.js" defer></script>
 <footer id="siteFooter"></footer>
 </main>
 </div>

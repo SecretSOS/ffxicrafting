@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Garden timer, guild shops on the home page",
+    "desc": "Garden pots on Personal Timers now work like a real timer: pick the seed, press Planted now, and it tells you when to check your plants, stage by stage, using the server's own growth times (including crystal windows and the wilting rule). The Gardening Lookup shows your next check in its header and links to it. The guild shop hours chart moved to the home page under your timers and your chocobo, and Recent Updates now lives only on its own page.",
+    "tags": [
+      "tools",
+      "site"
+    ]
+  },
+  {
+    "date": "2026-12-20",
     "title": "Personal Timers: 24-hour charts and a main-cities switch",
     "desc": "Every chart on the Personal Timers page now covers the next 24 hours, so Fish of the Day shows the steps where junk, monsters and \"nothing\" change with the moon phase. Guild shops can now show just the main cities (Jeuno, San d'Oria, Bastok and Windurst) or all locations.",
     "tags": [
