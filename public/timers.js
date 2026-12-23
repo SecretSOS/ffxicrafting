@@ -1,6 +1,7 @@
 /* timers.js — the Personal Timers page (/timers). Everything runs in the browser; picks are saved in localStorage
    ('ffxic-timers'). Data: /data/timers-fish.json (tools/build_timers_data.py), /data/guild-hours.json, and today's
    guild turn-ins from /api/guild-patterns (a pass-through of Phoenix's public endpoint).
+   The day planner is the player's own blocks on their local clock (S.plan), with optional browser notifications.
 
    Rules used (phoenix-server):
    - Vana'diel time: 25x real time from 2002-01-01 00:00 JST (earth_time.h vanadiel_epoch); one game hour = 144 s.
@@ -27,7 +28,7 @@ function nowS(){return Date.now()/1000;}
 var KEY='ffxic-timers';
 function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}s=s||{};
   s.open=s.open||{fish:true,guild:false,dig:true,shops:true,garden:false};s.gear=s.gear||{};s.ranks=s.ranks||{};
-  s.shops=s.shops||['Fishing','Cooking'];s.gardens=s.gardens||[];delete s.pots;return s;}
+  s.shops=s.shops||['Fishing','Cooking'];s.gardens=s.gardens||[];delete s.pots;if(s.open.plan===undefined)s.open.plan=true;return s;}
 var S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var F=null,GH=null,GP=null,GPERR=null;
@@ -478,6 +479,111 @@ function renderGarden(){
   Array.prototype.forEach.call(el.querySelectorAll('[data-gdel]'),function(b){b.onclick=function(){var id=this.dataset.gdel;S.gardens=S.gardens.filter(function(g){return g.id!=id;});save();renderGarden();};});
 }
 
+// ── Day planner ────────────────────────────────────────────────────────────────────────────────
+// Your own day as time blocks on your local clock, saved with your other picks. "Ping me" sends a browser notification
+// at the start of each block while this page is open. The bar marks the guild turn-in reset (Japan midnight).
+var PK={relist:['Relist','#74d3a0'],craft:['Craft','#e3a75e'],fish:['Fish','#7fd2ff'],dig:['Dig','#a371f7'],guild:['Guild','#fdd835'],
+  xp:['EXP','#f47174'],sleep:['Sleep','#5b6b82'],other:['Other','#c9b8f5']};
+var PEX=[['07:00',10,'Check guild turn-ins, buy from the AH','guild','Both'],['07:10',30,'Chocobo digging, sort items','dig',''],
+  ['07:40',60,'Relist + craft','relist','Main'],['08:40',15,'Guild point turn-ins','guild',''],['08:55',5,'Fishing buff (Windurst)','fish',''],
+  ['09:00',180,'Fish in Nashmau','fish',''],['12:00',60,'Relist + craft, check the garden','relist','Main + Alt'],
+  ['15:00',60,'Relist + craft before EXP','relist','Main'],['16:00',360,'EXP','xp',''],['22:00',60,'Relist + craft after EXP','relist','Main + Alt'],
+  ['00:00',420,'Sleep','sleep','']];
+function planS(){var p=S.plan;if(!p||!p.blocks)p=S.plan={blocks:[],dayStart:420,ping:false};return p;}
+function pmin(s){var m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null;}
+function phm(m){m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60);}
+function pclk(m){m=((Math.round(m)%1440)+1440)%1440;var hh=Math.floor(m/60);return (hh%12||12)+':'+pad(m%60)+(hh<12?'a':'p');}
+function pdur(m){m=Math.round(m);var hh=Math.floor(m/60),mm=m%60;return hh?(hh+'h'+(mm?' '+mm+'m':'')):mm+'m';}
+function prel(m){return ((m-planS().dayStart)%1440+1440)%1440;}
+function pnow(){var d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;}
+function plist(){return planS().blocks.filter(function(b){return pmin(b.start)!=null&&b.min>0;})
+  .sort(function(a,b){return prel(pmin(a.start))-prel(pmin(b.start));});}
+function pstate(){
+  var L=plist(),n=prel(pnow()),cur=null,next=null,wait=0;
+  L.forEach(function(b){var s=prel(pmin(b.start));if(s<=n&&n<s+b.min)cur=b;if(next==null&&s>n){next=b;wait=s-n;}});
+  if(!next&&L.length){next=L[0];wait=prel(pmin(L[0].start))+1440-n;}
+  return {L:L,n:n,cur:cur,next:next,wait:wait};
+}
+function planFromHash(){
+  if(location.hash.indexOf('#plan=')!==0)return;
+  try{var p=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/')))));
+    if(p&&p.blocks&&(!planS().blocks.length||confirm('Replace your day plan with the one in this link?'))){S.plan={blocks:p.blocks,dayStart:p.dayStart!=null?p.dayStart:420,ping:!!planS().ping};S.open.plan=true;save();}
+  }catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+}
+function planPing(st){
+  var p=planS();if(!p.ping||typeof Notification==='undefined'||Notification.permission!=='granted')return;
+  var d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  st.L.forEach(function(b){var s=prel(pmin(b.start)),k=day+'|'+b.id;
+    if(st.n>=s&&st.n-s<1.5&&p.lastPing!==k){p.lastPing=k;save();try{new Notification(pclk(pmin(b.start))+' · '+(b.label||PK[b.kind][0]),{body:pdur(b.min)+(b.who?' · '+b.who:''),tag:'ffxic-plan'});}catch(e){}}});
+}
+function renderPlan(){
+  var el=$('tmPlanBd'),sum=$('tmPlanSum'),rt=$('tmPlanRt');if(!el)return;
+  var p=planS(),st=pstate(),L=st.L,ds=p.dayStart;
+  planPing(st);
+  if(sum)sum.innerHTML=!L.length?'<span class="tm-dim">add the blocks of your day, or load the example</span>':
+    (st.cur?'<span class="tm-dim">Now</span> <b>'+h(st.cur.label||PK[st.cur.kind][0])+'</b> <span class="tm-dim">until '+pclk(pmin(st.cur.start)+st.cur.min)+' ·</span> ':'<span class="tm-dim">Free now ·</span> ')+
+    (st.next?'<span class="tm-dim">Next</span> <b>'+h(st.next.label||PK[st.next.kind][0])+'</b> <span class="tm-dim">at '+pclk(pmin(st.next.start))+'</span>':'');
+  if(rt)rt.textContent=st.next?'next in '+dur(st.wait*60):'';
+  // the 24-hour bar, from your day start
+  var t='<div class="tm-plan-bar">';
+  L.forEach(function(b){var s=prel(pmin(b.start)),w=Math.min(b.min,1440-s),k=PK[b.kind]||PK.other;
+    t+='<div class="tm-plan-blk'+(b===st.cur?' cur':'')+'" style="--c:'+k[1]+';left:'+(s/14.4)+'%;width:'+(w/14.4)+'%" title="'+h(pclk(pmin(b.start))+'–'+pclk(pmin(b.start)+b.min)+' '+(b.label||k[0])+(b.who?' ('+b.who+')':''))+'">'+h(b.label||k[0])+'</div>';});
+  var rs=new Date((nowS()+toReset())*1000),rm=prel(rs.getHours()*60+rs.getMinutes());
+  t+='<div class="tm-plan-rst" style="left:'+(rm/14.4)+'%" title="Guild turn-in reset (Japan midnight), '+pclk(rs.getHours()*60+rs.getMinutes())+' your time"></div>';
+  t+='<div class="tm-plan-now" style="left:'+(st.n/14.4)+'%" title="Now"></div></div><div class="tm-plan-ticks">';
+  for(var i=0;i<=8;i++)t+='<span'+(i%2?' class="od"':'')+' style="left:'+(i*12.5)+'%">'+pclk(ds+i*180)+'</span>';
+  t+='</div>';
+  // totals
+  var tot={},used=0;L.forEach(function(b){tot[b.kind]=(tot[b.kind]||0)+b.min;used+=b.min;});
+  t+='<div class="tm-plan-tot">'+Object.keys(PK).filter(function(k){return tot[k];}).map(function(k){return '<span class="tm-plan-sw" style="--c:'+PK[k][1]+'"></span>'+PK[k][0]+' '+pdur(tot[k]);}).join(' &nbsp; ')+
+    (L.length?' &nbsp; <span class="tm-dim">free '+pdur(Math.max(0,1440-used))+'</span>':'')+'</div>';
+  // the editable list
+  t+='<div class="tm-wrap"><table class="tm-t tm-plan-t"><thead><tr><th>Start</th><th>Length (min)</th><th>Ends</th><th>What</th><th>Kind</th><th>Who</th><th></th></tr></thead><tbody>';
+  var prevEnd=null,prevLb='';
+  L.forEach(function(b){var s=prel(pmin(b.start)),ov=prevEnd!=null&&s<prevEnd;
+    t+='<tr'+(ov?' class="ov" title="Overlaps '+h(prevLb)+'"':'')+' data-pid="'+b.id+'"><td><input class="tm-in" type="time" step="300" data-pf="start" value="'+phm(pmin(b.start))+'"></td>'+
+      '<td><input class="tm-in" type="number" min="5" max="1440" step="5" style="width:80px" data-pf="min" value="'+b.min+'"></td>'+
+      '<td class="tm-dim">'+pclk(pmin(b.start)+b.min)+(ov?' ⚠':'')+'</td>'+
+      '<td><input class="tm-in" style="min-width:220px;width:100%" data-pf="label" value="'+h(b.label)+'" placeholder="'+h(PK[b.kind][0])+'"></td>'+
+      '<td><select class="tm-in" data-pf="kind">'+Object.keys(PK).map(function(k){return '<option value="'+k+'"'+(k===b.kind?' selected':'')+'>'+PK[k][0]+'</option>';}).join('')+'</select></td>'+
+      '<td><input class="tm-in" style="width:110px" data-pf="who" value="'+h(b.who||'')+'" placeholder="—"></td>'+
+      '<td><button type="button" class="tm-x" data-pdel="'+b.id+'" title="Remove">✕</button></td></tr>';
+    prevEnd=Math.max(prevEnd||0,s+b.min);prevLb=b.label||PK[b.kind][0];});
+  if(!L.length)t+='<tr><td colspan="7" class="tm-dim">No blocks yet.</td></tr>';
+  t+='</tbody></table></div><div class="tm-plan-ctl"><button type="button" class="tm-c" id="tmPlanAdd">+ Add block</button>'+
+    '<label class="tm-dim">Day starts <input class="tm-in" type="time" step="300" id="tmPlanDs" value="'+phm(ds)+'"></label>'+
+    '<label><input type="checkbox" id="tmPlanPing"'+(p.ping?' checked':'')+'> Ping me at each block</label>'+
+    '<button type="button" class="tm-c" id="tmPlanEx">Load example day</button><button type="button" class="tm-c" id="tmPlanLink">Copy plan link</button>'+
+    '<button type="button" class="tm-c" id="tmPlanClr">Clear</button><span class="tm-dim" id="tmPlanMsg"></span></div>'+
+    '<p class="tm-note">Times are your own clock. Pings only fire while this page is open in a tab. "Copy plan link" puts your plan in a link you can open on another device. '+
+    'The yellow tick on the bar is the guild turn-in reset (Japan midnight, '+pclk(rs.getHours()*60+rs.getMinutes())+' your time). AH relists: listings stay up for days, so a relist hour is for re-posting what sold.</p>';
+  var fo=document.activeElement&&el.contains(document.activeElement)?document.activeElement:null;
+  if(fo&&fo.tagName!=='BUTTON')return;   // don't redraw under someone typing
+  el.innerHTML=t;
+  var byId=function(id){return p.blocks.filter(function(b){return b.id==id;})[0];};
+  Array.prototype.forEach.call(el.querySelectorAll('[data-pf]'),function(inp){inp.onchange=function(){
+    var b=byId(this.closest('tr').dataset.pid),f=this.dataset.pf;if(!b)return;
+    if(f==='start'){if(pmin(this.value)==null)return;b.start=this.value.slice(0,5);}
+    else if(f==='min'){var v=Math.round(+this.value);if(!(v>0))return;b.min=Math.min(1440,v);}
+    else b[f]=this.value.slice(0,80);
+    save();this.blur();renderPlan();};});
+  Array.prototype.forEach.call(el.querySelectorAll('[data-pdel]'),function(x){x.onclick=function(){var id=this.dataset.pdel;p.blocks=p.blocks.filter(function(b){return b.id!=id;});save();renderPlan();};});
+  $('tmPlanAdd').onclick=function(){var last=L[L.length-1],s=last?pmin(last.start)+last.min:pmin('12:00');
+    p.blocks.push({id:Date.now(),start:phm(s),min:60,label:'',kind:'craft',who:''});save();renderPlan();};
+  $('tmPlanDs').onchange=function(){var m=pmin(this.value);if(m!=null){p.dayStart=m;save();}this.blur();renderPlan();};
+  $('tmPlanPing').onchange=function(){var on=this.checked;this.blur();
+    if(on&&typeof Notification!=='undefined'&&Notification.permission!=='granted')Notification.requestPermission().then(function(r){p.ping=r==='granted';save();renderPlan();
+      if(r!=='granted')$('tmPlanMsg').textContent='Notifications are blocked for this site in your browser settings.';});
+    else{p.ping=on&&typeof Notification!=='undefined';save();renderPlan();}};
+  $('tmPlanEx').onclick=function(){if(p.blocks.length&&!confirm('Replace your blocks with the example day?'))return;
+    var id=Date.now();p.blocks=PEX.map(function(x,i){return {id:id+i,start:x[0],min:x[1],label:x[2],kind:x[3],who:x[4]};});p.dayStart=420;save();renderPlan();};
+  $('tmPlanLink').onclick=function(){var s=btoa(unescape(encodeURIComponent(JSON.stringify({blocks:p.blocks,dayStart:p.dayStart})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    var u=location.origin+location.pathname+'#plan='+s,m=$('tmPlanMsg');
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){m.textContent='Link copied.';},function(){m.textContent=u;});else m.textContent=u;};
+  $('tmPlanClr').onclick=function(){if(!p.blocks.length||!confirm('Remove every block?'))return;p.blocks=[];save();renderPlan();};
+}
+
 // ── Bars ───────────────────────────────────────────────────────────────────────────────────────
 function bars(){
   if(location.hash==='#garden'){S.open.garden=true;setTimeout(function(){var g=$('garden');if(g)g.scrollIntoView({block:'start'});},50);}
@@ -487,11 +593,12 @@ function bars(){
     hd.onclick=function(){S.open[k]=!S.open[k];save();set();};set();
   });
 }
-function refresh(){renderFishOut();renderGuild();renderDig();renderShops();renderGarden();}
+function refresh(){renderPlan();renderFishOut();renderGuild();renderDig();renderShops();renderGarden();}
 window.TM_SUMMARY=function(){return S;};
 
+planFromHash();
 bars();
-renderGuild();renderDig();renderGarden();
+renderPlan();renderGuild();renderDig();renderGarden();
 // The home page shows only the guild shop chart, so each part loads only what its section needs.
 var getJ=function(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});};
 Promise.all([$('tmFishCtl')?getJ('/data/timers-fish.json'):null,$('tmShopsBd')?getJ('/data/guild-hours.json'):null]).then(function(a){
@@ -501,5 +608,5 @@ Promise.all([$('tmFishCtl')?getJ('/data/timers-fish.json'):null,$('tmShopsBd')?g
 });
 if($('tmGuildBd'))fetch('/api/guild-patterns').then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(d){if(d&&d.guilds)GP=d;else GPERR=1;renderGuild();})
   .catch(function(){GPERR=1;renderGuild();});
-setInterval(function(){if(F)refresh();else{renderGuild();renderDig();renderShops();renderGarden();}},20000);
+setInterval(function(){if(F)refresh();else{renderPlan();renderGuild();renderDig();renderShops();renderGarden();}},20000);
 })();

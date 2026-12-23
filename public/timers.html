@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Personal Timers · Phoenix era 75</title>
-<meta name="description" content="Personal timers for Phoenix: when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
+<meta name="description" content="Personal timers for Phoenix: plan your day, see when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
 <meta property="og:title" content="Personal Timers · Phoenix era 75">
-<meta property="og:description" content="Personal timers for Phoenix: when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
+<meta property="og:description" content="Personal timers for Phoenix: plan your day, see when your fish bites best, today's guild turn-ins, chocobo digging windows, guild shop hours and garden pots, in your own time zone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ffxicrafting.com/timers">
 <meta name="theme-color" content="#0c1728">
@@ -56,7 +56,19 @@
 .tm-x{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:.9rem}
 .tm-wx{font-size:.8rem;margin:2px 0 0 70px}
 .tm-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media(max-width:700px){.tm-svg svg{min-width:760px}.tm-wx{margin-left:0}.tm-row .bd{padding-left:14px}.tm-chiprow .lb{width:100%;flex-basis:100%}.tm-row .hd .rt{margin-left:0}}
+.tm-plan-bar{position:relative;height:46px;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden;margin:8px 0 2px}
+.tm-plan-blk{position:absolute;top:0;bottom:0;background:var(--c);opacity:.8;color:#111;font:600 11px var(--font-mono);padding:4px 5px;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-right:1px solid var(--bg)}
+.tm-plan-blk.cur{opacity:1;box-shadow:inset 0 0 0 2px #fff}
+.tm-plan-now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #000}
+.tm-plan-rst{position:absolute;top:0;height:10px;width:3px;margin-left:-1px;background:#fdd835;box-shadow:0 0 2px #000}
+.tm-plan-ticks{position:relative;height:18px;margin:0 14px;font:11px var(--font-mono);color:var(--ink-faint)}
+.tm-plan-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tm-plan-tot{font-size:.82rem;color:var(--ink-soft);margin:4px 0 8px}
+.tm-plan-sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:4px;vertical-align:middle}
+.tm-plan-t .tm-in{height:28px}
+.tm-plan-t tr.ov td{background:rgba(244,113,116,.08)}
+.tm-plan-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 0;font-size:.86rem}
+@media(max-width:700px){.tm-plan-ticks .od{display:none}.tm-svg svg{min-width:760px}.tm-wx{margin-left:0}.tm-row .bd{padding-left:14px}.tm-chiprow .lb{width:100%;flex-basis:100%}.tm-row .hd .rt{margin-left:0}}
 </style>
 <script src="/site.3162ea90.js"></script>
 <script>(function(){
@@ -79,8 +91,9 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <div class="tm-hero">
  <div class="tm-kicker">Gathering tools</div>
  <h1>Personal Timers</h1>
- <p>When your fish bites best, today's guild turn-ins, digging windows and when to check your garden pots, all in your own time zone. Guild shop hours are on the <a href="/">home page</a>. Your picks save in this browser. Click a bar to open or close it.</p>
+ <p>Your own day planner, when your fish bites best, today's guild turn-ins, digging windows and when to check your garden pots, all in your own time zone. Guild shop hours are on the <a href="/">home page</a>. Your picks save in this browser. Click a bar to open or close it.</p>
 </div>
+<section class="tm-row" id="plan" data-k="plan" style="--c:#74d3a0"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🗓 Day planner</b><span class="sum" id="tmPlanSum"></span><span class="rt" id="tmPlanRt"></span></button><div class="bd"><div id="tmPlanBd"></div></div></section>
 <section class="tm-row" data-k="fish" style="--c:#e3a75e"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>🐟 Fish Tracker</b><span class="sum" id="tmFishSum"></span><span class="rt" id="tmFishRt"></span></button><div class="bd"><div id="tmFishCtl"></div><div id="tmFishOut"></div></div></section>
 <section class="tm-row" data-k="guild" style="--c:#7fd2ff"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>📜 Guild turn-ins today</b><span class="sum" id="tmGuildSum"></span><span class="rt" id="tmGuildRt"></span></button><div class="bd"><div id="tmGuildBd"></div></div></section>
 <section class="tm-row" data-k="dig" style="--c:#a371f7"><button class="hd" type="button" aria-expanded="false"><span class="ar">▸</span><b>⛏ Digging windows</b><span class="sum" id="tmDigSum"></span><span class="rt" id="tmDigRt"></span></button><div class="bd"><div id="tmDigBd"></div></div></section>

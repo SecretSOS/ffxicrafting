@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Day planner",
+    "desc": "Personal Timers has a new Day planner at the top. Lay out your day as time blocks on your own clock (relists, crafting, fishing, digging, guild turn-ins, EXP, sleep), and the bar shows what you should be doing now, what's next and how long until it, with the guild turn-in reset marked. Overlapping blocks are flagged, totals show how your day splits up, and you can turn on a browser ping at the start of each block while the page is open. Load the example day to start from, and use Copy plan link to open your plan on another device.",
+    "tags": [
+      "tools"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "title": "Sidebar tidy-up",
     "desc": "The Phoenix card with Buy Me a Coffee and the Discord link now sits at the top of the sidebar, above the item search. The Recent Updates link at the top is gone, since updates are on the home page and in the sidebar footer.",
