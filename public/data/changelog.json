@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-23",
+    "title": "Chocobo guide: looks, cards and retired birds",
+    "desc": "The Chocobo Raising guide now explains what a bird looks like: one of five colors plus up to three body features (large talons from Strength, full tail from Endurance, large beak from Discernment), set on Day 29 by the highest stat. There are no highlights or second colors in the code. A new breeding section covers one bird per character, getting chococards from a retired bird's registration card, riding a retired bird, which cards and eggs can be traded, and that whoever trades Finbarr the cards gets the egg.",
+    "tags": [
+      "guides",
+      "chocobo"
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "title": "Day planner",
     "desc": "Personal Timers has a new Day planner at the top. Lay out your day as time blocks on your own clock (relists, crafting, fishing, digging, guild turn-ins, EXP, sleep), and the bar shows what you should be doing now, what's next and how long until it, with the guild turn-in reset marked. Overlapping blocks are flagged, totals show how your day splits up, and you can turn on a browser ping at the start of each block while the page is open. Load the example day to start from, and use Copy plan link to open your plan on another device.",
     "tags": [

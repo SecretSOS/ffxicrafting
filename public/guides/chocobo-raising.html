@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chocobo Raising · FFXI Crafting</title>
-<meta name="description" content="Chocobo raising on Phoenix (FFXI era 75), from the server code: stats, color genetics and odds, Parasite Worms, breeding, feeding, care plans, walks and stories, Bore and Burrow digging, and three digging chocobo plans.">
+<meta name="description" content="Chocobo raising on Phoenix (FFXI era 75), from the server code: stats, color genetics and odds, looks, Parasite Worms, breeding, feeding, care plans, walks and stories, Bore and Burrow digging, and three digging chocobo plans.">
 <meta property="og:title" content="Chocobo Raising · FFXI Crafting">
-<meta property="og:description" content="Chocobo raising on Phoenix (FFXI era 75), from the server code: stats, color genetics and odds, Parasite Worms, breeding, feeding, care plans, walks and stories, Bore and Burrow digging, and three digging chocobo plans.">
+<meta property="og:description" content="Chocobo raising on Phoenix (FFXI era 75), from the server code: stats, color genetics and odds, looks, Parasite Worms, breeding, feeding, care plans, walks and stories, Bore and Burrow digging, and three digging chocobo plans.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ffxicrafting.com/guides/chocobo-raising">
 <meta name="theme-color" content="#0c1728">
@@ -255,6 +255,23 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <div class="col-card"><h4>Days 1–18: Egg and Chick</h4><p>The game always shows the bird as yellow. A Parasite Worm can still change the real color underneath, unseen.</p></div>
    <div class="col-card"><h4>Day 19 Onward</h4><p>The real color shows and never changes again. Later gene changes only affect what chicks inherit.</p></div>
   </div>
+  <h3 class="sec-h3">What the Bird Looks Like</h3>
+  <p>The server stores only two things about a chocobo's look: its color and up to three body features. There is no second color, tint or highlight anywhere in the code, so a "blue with pink highlights" bird is a blue bird. Its looks also say nothing about hidden genes.</p>
+  <table class="route-tbl">
+   <thead><tr><th>Feature</th><th>Comes from</th></tr></thead>
+   <tbody>
+    <tr><td class="sk">Large talons</td><td>Strength</td></tr>
+    <tr><td class="sk">Full tail</td><td>Endurance</td></tr>
+    <tr><td class="sk">Large beak</td><td>Discernment</td></tr>
+   </tbody>
+  </table>
+  <ul class="mech-list">
+   <li><b>Set on Day 29</b>, when the bird becomes an adult, and never changes after.</li>
+   <li><b>Only the highest stat counts.</b> The bird gets the feature for whichever of its four stats is highest, if that stat is at least Average (C). Ties give each tied feature, so a bird can show two or all three.</li>
+   <li><b>Receptivity on top means no feature</b>, because Receptivity has none.</li>
+   <li><b>Not inherited.</b> Features don't pass from the parents' looks. A breeding plan's +8 at hatching can tip which stat ends up highest, but only the stats on Day 29 decide.</li>
+   <li><b>Looks only, for now.</b> A note in the code says each feature should also add a hidden stat point, but that isn't written yet.</li>
+  </ul>
  </div>
 </section>
 
@@ -322,10 +339,10 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
  <div class="prose">
   <p>Breeding takes two adult, named birds of opposite sex, a 3,500 gil ticket and two 300 gil chococards. Finbarr is in Upper Jeuno (G-7).</p>
   <ol>
-   <li>Ask each bird's trainer for <b>Request documentation</b> to buy its chococard (Day 29 or older, named).</li>
+   <li>Ask each bird's trainer for <b>Request documentation</b> to buy its chococard (Day 29 or older, named). A retired bird's card comes from its registration card instead (below).</li>
    <li>Buy a <b>VCS Honeymoon Ticket</b> from Finbarr and choose a plan.</li>
    <li>Trade Finbarr the ticket and both chococards. <b>All three are used up.</b></li>
-   <li>Talk to Finbarr after the next Japan midnight (7:00 AM Pacific) for the egg.</li>
+   <li>Talk to Finbarr after the next Japan midnight (7:00 AM Pacific, 8:00 AM during daylight saving) for the egg.</li>
   </ol>
   <table class="route-tbl">
    <thead><tr><th>Plan</th><th>Male chance</th><th>Stat bonus at hatching</th><th>Ability lean</th></tr></thead>
@@ -342,6 +359,14 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
    <li><b>A chick born with an ability</b> can still learn one more from a story. Born with one you don't want? Erase it with Lethe soup before learning anything: once two are learned, the soup picks one at random.</li>
   </ul>
   <div class="guide-protip"><b>A Bore chick.</b> If a parent carries Treasure Finder, which does nothing on Phoenix, skip the Sports ticket. Want Bore in the bloodline? Teach it to the parent before it retires. A learned ability can pass to the chick; a story you're holding can't, because retiring a bird deletes every story key item you have.</div>
+  <h3 class="sec-h3">Cards, Trades and Retired Birds</h3>
+  <ul class="mech-list">
+   <li><b>One bird per character.</b> The server keeps one raised chocobo per character, and every stable refuses a second egg while you have one. A second bird means a second character.</li>
+   <li><b>Retiring keeps your bird's cards.</b> Retiring through the trainer hands you a VCS Registration Card and a plaque; giving the bird up hands you nothing. Trade the registration card to any stable and pick <b>Chococard</b> for 300 gil. You keep the registration card, so a retired bird can parent chicks for good.</li>
+   <li><b>You keep riding it.</b> The bird your whistle calls is stored apart from the bird you raise, so retiring doesn't change it. Registering a new bird replaces it, and trading the old registration card back re-registers it for 250 gil.</li>
+   <li><b>Chococards aren't Ex.</b> They can't go on the auction house, but players can hand them over in a normal trade. The ticket and every egg are Ex, though both can be sent to your other characters on the same account.</li>
+   <li><b>Finbarr doesn't check whose cards they are.</b> Whoever trades him the ticket and both cards gets the egg, so let the character who will raise the chick trade them in.</li>
+  </ul>
   <div class="guide-note"><b>From the code:</b> the mutation rate, ability chances, plan leans and male chances are developer guesses.</div>
  </div>
 </section>
@@ -647,7 +672,7 @@ try{window.PT=localStorage.getItem('phoenix-pt')==='1'}catch(e){window.PT=false}
 <section class="chapter" id="ch14">
  <div class="chapter-hdr"><span class="chapter-num">Fine Print</span><h2>Guesses &amp; Sources</h2></div>
  <div class="prose">
-  <div class="guide-note"><b>Where these numbers come from.</b> Phoenix's server code, read on commit adfb8a4 (beta branch, 2026-12-17). Its chocobo raising folder is identical to LandSandBoat's (commit a4b7b04); Phoenix changes only digging.</div>
+  <div class="guide-note"><b>Where these numbers come from.</b> Phoenix's server code, read on commit adfb8a4 (beta branch, 2026-12-17). Its chocobo raising folder is identical to LandSandBoat's (commit a4b7b04); Phoenix changes only digging. Looks, cards, trades and retirement were checked on commit 91af9ef (beta, 2026-12-19): <code>model.lua</code>, <code>whistle.lua</code>, <code>retirement.lua</code>, <code>breeding.lua</code>, <code>char_chocobos.sql</code> and <code>item_basic.sql</code>.</div>
   <ul class="mech-list">
    <li><b>Developer guesses:</b> Parasite Worm gene changes; breeding mutation, ability odds, plan leans and male chances; story learning at 25% and DSC needs; points per arrow, poor-day halving and the Day 64 rule; the 639 cap; walk rates; Bore and Burrow's 30%.</li>
    <li><b>Retail captures or tables:</b> egg color odds, stage days, energy costs, walk pairings. Food effects follow the Guild Master's Guide.</li>
